@@ -4177,8 +4177,8 @@
   },
   {
     "id": "334",
-    "name": "Cursed Mini Miku",
-    "fullName": "Cursed Mini Miku Sprite",
+    "name": "cursed Mini Miku",
+    "fullName": "cursed Mini Miku Sprite",
     "parent": "DaffodilChurn",
     "rarity": "Special",
     "variant": "Cursed",
@@ -4193,8 +4193,8 @@
   },
   {
     "id": "335",
-    "name": "Fortune Mini Miku",
-    "fullName": "Fortune Mini Miku Sprite",
+    "name": "jeweled Mini Miku",
+    "fullName": "jeweled Mini Miku Sprite",
     "parent": "DaffodilChurn",
     "rarity": "Special",
     "variant": "Jeweled",
