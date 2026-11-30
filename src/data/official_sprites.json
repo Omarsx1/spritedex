@@ -2944,6 +2944,50 @@
     "lanzamientoManual": true
   },
   {
+    "id": "piratecalamari_basic",
+    "name": "Calamarín",
+    "theme": "Basic",
+    "rarity": "Epic",
+    "unreleased": false,
+    "isNew": false,
+    "gen": 3,
+    "releaseDate": "2026-11-13T11:00:00.000Z",
+    "lanzamientoManual": true
+  },
+  {
+    "id": "piratecalamari_jeweled",
+    "name": "Calamarín Afortunado",
+    "theme": "jeweled",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": false,
+    "gen": 3,
+    "releaseDate": "2026-11-13T11:00:00.000Z",
+    "lanzamientoManual": true
+  },
+  {
+    "id": "piratecalamari_cursed",
+    "name": "Calamarín Maldito",
+    "theme": "cursed",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": false,
+    "gen": 3,
+    "releaseDate": "2026-11-13T11:00:00.000Z",
+    "lanzamientoManual": true
+  },
+  {
+    "id": "piratecalamari_gold",
+    "name": "Calamarín Dorado",
+    "theme": "Gold",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": false,
+    "gen": 3,
+    "releaseDate": "2026-11-13T11:00:00.000Z",
+    "lanzamientoManual": true
+  },
+  {
     "id": "playmakerbrewery_basic",
     "name": "Playmakerbrewery",
     "theme": "Basic",
@@ -3026,111 +3070,6 @@
     "lanzamientoManual": true
   },
   {
-    "id": "coinpile_basic",
-    "name": "Coinpile",
-    "theme": "Basic",
-    "rarity": "Mythic",
-    "unreleased": false,
-    "isNew": false,
-    "gen": 3,
-    "releaseDate": "2026-11-01"
-  },
-  {
-    "id": "coinpile_jeweled",
-    "name": "Coinpile jeweled",
-    "theme": "jeweled",
-    "rarity": "Special",
-    "unreleased": false,
-    "isNew": false,
-    "gen": 3,
-    "releaseDate": "2026-11-01"
-  },
-  {
-    "id": "coinpile_cursed",
-    "name": "Coinpile cursed",
-    "theme": "cursed",
-    "rarity": "Special",
-    "unreleased": false,
-    "isNew": false,
-    "gen": 3,
-    "releaseDate": "2026-11-01"
-  },
-  {
-    "id": "coinpile_gold",
-    "name": "Saqueacofres Dorado",
-    "theme": "Gold",
-    "rarity": "Special",
-    "unreleased": false,
-    "isNew": false,
-    "gen": 3,
-    "releaseDate": "2026-11-13T11:00:00.000Z",
-    "lanzamientoManual": true
-  },
-  {
-    "id": "feedjet_basic",
-    "name": "Feedjet",
-    "theme": "Basic",
-    "rarity": "Legendary",
-    "unreleased": false,
-    "isNew": false,
-    "gen": 3,
-    "releaseDate": "2026-11-01"
-  },
-  {
-    "id": "starlight_basic",
-    "name": "Starlight",
-    "theme": "Basic",
-    "rarity": "Mythic",
-    "unreleased": false,
-    "isNew": false,
-    "gen": 3,
-    "releaseDate": "2026-11-01"
-  },
-  {
-    "id": "piratecalamari_basic",
-    "name": "Squiplash",
-    "theme": "Basic",
-    "rarity": "Epic",
-    "unreleased": false,
-    "isNew": false,
-    "gen": 3,
-    "releaseDate": "2026-11-13T11:00:00.000Z",
-    "lanzamientoManual": true
-  },
-  {
-    "id": "piratecalamari_jeweled",
-    "name": "Squiplash Afortunado",
-    "theme": "jeweled",
-    "rarity": "Special",
-    "unreleased": false,
-    "isNew": false,
-    "gen": 3,
-    "releaseDate": "2026-11-13T11:00:00.000Z",
-    "lanzamientoManual": true
-  },
-  {
-    "id": "piratecalamari_cursed",
-    "name": "Squiplash Maldito",
-    "theme": "cursed",
-    "rarity": "Special",
-    "unreleased": false,
-    "isNew": false,
-    "gen": 3,
-    "releaseDate": "2026-11-13T11:00:00.000Z",
-    "lanzamientoManual": true
-  },
-  {
-    "id": "piratecalamari_gold",
-    "name": "Squiplash Dorado",
-    "theme": "Gold",
-    "rarity": "Special",
-    "unreleased": false,
-    "isNew": false,
-    "gen": 3,
-    "releaseDate": "2026-11-13T11:00:00.000Z",
-    "lanzamientoManual": true
-  },
-  {
     "id": "whitetiger_basic",
     "name": "Sir Óscar el Segundo",
     "theme": "Basic",
@@ -3166,6 +3105,47 @@
   {
     "id": "whitetiger_gold",
     "name": "Sir Óscar el Segundo Dorado",
+    "theme": "Gold",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": false,
+    "gen": 3,
+    "releaseDate": "2026-11-13T11:00:00.000Z",
+    "lanzamientoManual": true
+  },
+  {
+    "id": "coinpile_basic",
+    "name": "Coinpile",
+    "theme": "Basic",
+    "rarity": "Mythic",
+    "unreleased": false,
+    "isNew": false,
+    "gen": 3,
+    "releaseDate": "2026-11-01"
+  },
+  {
+    "id": "coinpile_jeweled",
+    "name": "Coinpile jeweled",
+    "theme": "jeweled",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": false,
+    "gen": 3,
+    "releaseDate": "2026-11-01"
+  },
+  {
+    "id": "coinpile_cursed",
+    "name": "Coinpile cursed",
+    "theme": "cursed",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": false,
+    "gen": 3,
+    "releaseDate": "2026-11-01"
+  },
+  {
+    "id": "coinpile_gold",
+    "name": "Saqueacofres Dorado",
     "theme": "Gold",
     "rarity": "Special",
     "unreleased": false,
@@ -3229,6 +3209,26 @@
     "releaseDate": "2026-11-15T08:00:00.000Z",
     "artSource": "spritehelp",
     "gen": 2
+  },
+  {
+    "id": "feedjet_basic",
+    "name": "Feedjet",
+    "theme": "Basic",
+    "rarity": "Legendary",
+    "unreleased": false,
+    "isNew": false,
+    "gen": 3,
+    "releaseDate": "2026-11-01"
+  },
+  {
+    "id": "starlight_basic",
+    "name": "Starlight",
+    "theme": "Basic",
+    "rarity": "Mythic",
+    "unreleased": false,
+    "isNew": false,
+    "gen": 3,
+    "releaseDate": "2026-11-01"
   },
   {
     "id": "yortmelee_basic",

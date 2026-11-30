@@ -30,6 +30,7 @@ test('las familias de Buscatesoros ya traducidas conservan su nombre acordado', 
   assert.equal(FAMILY_NAMES_MAP.treasurechest, 'Gatisoro');
   assert.equal(FAMILY_NAMES_MAP.barreloffish, 'Barry');
   assert.equal(FAMILY_NAMES_MAP.squibbly, 'Tintonio pequeño');
+  assert.equal(FAMILY_NAMES_MAP.piratecalamari, 'Calamarín');
 });
 
 test('la variante jeweled se llama Afortunado en español', () => {

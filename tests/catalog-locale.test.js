@@ -43,6 +43,13 @@ test('los nombres son los del juego: variante primero y sin el sufijo " Sprite"'
   assert.equal(generado.ghost_gem, 'Gem Ghost');
 });
 
+// El nombre español de la familia PirateCalamari es Calamarín; en inglés se conserva
+// el nombre original del juego.
+test('Calamarín se traduce solo al español: el inglés sigue siendo Squiplash', () => {
+  assert.equal(generado.piratecalamari_basic, 'Squiplash');
+  assert.equal(familias.piratecalamari, 'Squiplash');
+});
+
 test('ningun nombre arrastra el sufijo " Sprite" ni el id tecnico', () => {
   const raros = Object.entries(generado)
     .filter(([id, nombre]) => (/Sprite/i.test(nombre) && !Object.values(NOMBRE_EN_REAL).includes(nombre)) || nombre.includes(id) || nombre.includes('_'))

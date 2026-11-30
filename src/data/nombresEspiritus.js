@@ -70,7 +70,7 @@ export const FAMILY_NAMES_MAP = {
   feedjet: 'Caracol Transmisor',
   // Familias anunciadas en la temporada Buscatesoros. Los nombres propios se conservan;
   // solo Sir Oscar tiene una forma natural en español.
-  piratecalamari: 'Squiplash',
+  piratecalamari: 'Calamarín',
   whitetiger: 'Sir Óscar el Segundo',
   daffodilchurn: 'Mini Miku',
   yortmelee: 'Zee'
@@ -97,5 +97,6 @@ export const THEME_NAMES_ES = {
   Quack: 'Patito',
   // Temporada Buscatesoros (Chapter 7 Season 4).
   cursed: 'Maldito',
-  jeweled: 'Afortunado'
+  jeweled: 'Afortunado',
+  Fortune: 'Afortunado'
 };

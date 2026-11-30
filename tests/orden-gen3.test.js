@@ -19,10 +19,14 @@ const ORDEN_GEN3 = [
   'unbotheredfish', // Mar
   'treasuremap', // Buscarrutas
   'squibbly', // Tintonio pequeño
+  'piratecalamari', // Squiplash
   'playmakerbrewery', // Lil' Flacko
   'rookgecko', // Lil' Uzi Vert Jr.
+  'whitetiger', // Sir Óscar el Segundo
   'coinpile', // Saqueacofres
-  'feedjet' // Caracol Transmisor
+  'daffodilchurn', // Mini Miku
+  'feedjet', // Caracol Transmisor
+  'starlight' // Sweet Dreams
 ];
 
 test('las familias de la 3ª generación siguen el orden pedido', () => {
