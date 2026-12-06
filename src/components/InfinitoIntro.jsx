@@ -189,11 +189,11 @@ export function InfinitoIntro() {
           >
             <defs>
               <linearGradient id="infinito-intro-grad" x1="0" y1="0" x2="58" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stopColor="#3b82f6" />
-                <stop offset="0.34" stopColor="#7c3aed" />
-                <stop offset="0.58" stopColor="#c026d3" />
-                <stop offset="0.82" stopColor="#ec4899" />
-                <stop offset="1" stopColor="#ff2d9b" />
+                <stop offset="0" stopColor="#93c5fd" />
+                <stop offset="0.28" stopColor="#c4b5fd" />
+                <stop offset="0.5" stopColor="#ffffff" />
+                <stop offset="0.72" stopColor="#fbcfe8" />
+                <stop offset="1" stopColor="#a5f3fc" />
               </linearGradient>
               <filter id="infinito-intro-glow" x="-40%" y="-60%" width="180%" height="220%">
                 <feGaussianBlur stdDeviation="1.4" />
