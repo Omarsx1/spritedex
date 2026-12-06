@@ -87,7 +87,8 @@ export function InfinitoIntro() {
 
       const esquirlas = root.querySelectorAll('.infinito-intro__shard');
       const infinito = root.querySelector('.infinito-intro__infinity-stage');
-      const trazos = root.querySelectorAll('.infinito-intro__infinity-trazo');
+      const trazos = [...root.querySelectorAll('.infinito-intro__infinity-trazo')]
+        .filter((trazo) => getComputedStyle(trazo).display !== 'none');
       const trazoCaliente = root.querySelector('.infinito-intro__infinity-hot');
       const estallido = root.querySelector('.infinito-intro__infinity-burst');
       const flash = root.querySelector('.infinito-intro__flash');

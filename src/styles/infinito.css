@@ -1189,3 +1189,50 @@ html.motion-disabled .infinito-intro * {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   MOVIL: misma silueta, menos capas de blur y filtros.
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .infinito-intro__infinity-stage {
+    width: min(96vmin, 560px);
+  }
+
+  /* Un solo halo exterior en vez de tres drop-shadows encadenados. */
+  .infinito-intro__infinity-svg {
+    filter: drop-shadow(0 0 14px rgba(196, 181, 253, 0.55));
+  }
+
+  .infinito-intro__infinity-glow {
+    stroke-width: 9;
+    filter: blur(10px);
+  }
+
+  /* Las hebras extra se ocultan: en pantalla pequena se funden y cuestan GPU. */
+  .infinito-intro__infinity-strand {
+    display: none;
+  }
+
+  .infinito-intro__infinity-stage::before {
+    filter: blur(16px);
+    opacity: 0.72;
+  }
+
+  .infinito-intro__infinity-orb {
+    filter: blur(10px);
+    opacity: 0.82;
+  }
+
+  .infinito-intro__infinity-stars {
+    animation: none;
+  }
+
+  .infinito-intro__shard {
+    box-shadow: none;
+  }
+
+  .infinito-intro__crack {
+    filter: none;
+  }
+}
