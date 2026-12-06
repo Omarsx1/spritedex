@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Search, SlidersHorizontal, X, RotateCcw } from 'lucide-react';
+import { BorderBeam } from 'border-beam';
 import { THEMES_LIST, ALL_SPRITES, pickFamilyName, pickThemeName } from '../data/spritesData';
 import { t } from '../i18n';
 import { safeStorage } from '../utils/safeStorage';
@@ -295,6 +296,15 @@ export function MobileLiquidFilterBar({
         {(() => {
           const slot = typeof document !== 'undefined' ? document.getElementById('buscador-movil-slot') : null;
           const pill = (
+        <BorderBeam
+          size="line"
+          colorVariant="colorful"
+          duration={3.1}
+          borderRadius={25}
+          theme="dark"
+          className="search-beam search-beam--mobile"
+          style={{ width: '100%', maxWidth: '380px' }}
+        >
         <div className={`mobile-glass-search-pill ${isFocused ? 'is-focused' : ''} ${activeFiltersCount > 0 ? 'has-active-filters' : ''}`}>
           
           {/* Left: Search icon */}
@@ -346,6 +356,7 @@ export function MobileLiquidFilterBar({
             )}
           </button>
         </div>
+        </BorderBeam>
           );
           return slot ? createPortal(pill, slot) : pill;
         })()}

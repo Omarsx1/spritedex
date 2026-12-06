@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Search, Grid, List, ChevronDown, X, GalleryHorizontal } from 'lucide-react';
+import { BorderBeam } from 'border-beam';
 import { THEMES_LIST, THEME_STYLES, ALL_SPRITES, pickFamilyName, pickThemeName } from '../data/spritesData';
 import { t } from '../i18n';
 import { MobileLiquidFilterBar } from './MobileLiquidFilterBar';
@@ -223,16 +224,26 @@ export function FilterBar({
       {/* Main Filter Controls (Compact Inline Row) */}
       <div className="filter-controls-row">
         {/* Search */}
-        <div className="filter-search-box">
-          <Search size={14} className="search-icon" />
-          <input
-            type="text"
-            placeholder={t('filtrosMovil.buscarEspiritu')}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="search-input-field"
-          />
-        </div>
+        <BorderBeam
+          size="line"
+          colorVariant="colorful"
+          duration={3.1}
+          borderRadius={21}
+          theme="dark"
+          className="search-beam"
+          style={{ width: '100%', maxWidth: '242px' }}
+        >
+          <div className="filter-search-box">
+            <Search size={14} className="search-icon" />
+            <input
+              type="text"
+              placeholder={t('filtrosMovil.buscarEspiritu')}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="search-input-field"
+            />
+          </div>
+        </BorderBeam>
 
         {/* Variante Dropdown */}
         <div className="filter-dropdown-wrap">
