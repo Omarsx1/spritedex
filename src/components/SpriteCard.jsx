@@ -3,6 +3,7 @@ import { fireConfetti } from '../utils/confetti';
 import { Lock } from 'lucide-react';
 import { GemaNivel } from './icons/GemaNivel';
 import { InfinitoMax } from './icons/InfinitoMax';
+import { AstroNivel } from './icons/AstroNivel';
 import { cofreMaxDe } from '../utils/cofreMax';
 import { RARITIES, getSpriteCardStyle, getRarityInfo, pickName, tinteDeTemporada } from '../data/spritesData';
 import { t } from '../i18n';
@@ -172,10 +173,12 @@ function SpriteCardBase({
                   {[1, 2, 3, 4, 5].map((num) => (
                     <button
                       key={num}
-                      className={`star-btn-sm ${level >= num ? 'active' : ''} ${sprite.gen === 3 ? 'is-gema gema-' + num : ''}`}
+                      className={`star-btn-sm ${level >= num ? 'active' : ''} ${sprite.gen === 3 ? 'is-gema gema-' + num : ''} ${sprite.gen === 4 ? 'is-astro astro-' + num : ''}`}
                       onClick={(e) => handleLevelClick(e, num)}
                     >
-                      {sprite.gen === 2 ? (
+                      {sprite.gen === 4 ? (
+                        <AstroNivel nivel={num} size={18} />
+                      ) : sprite.gen === 2 ? (
                         <SonicRing active={level >= num} mastered={isMastered && num === 5} size={14} />
                       ) : sprite.gen === 3 ? (
                         <GemaNivel nivel={num} size={17} />
@@ -351,12 +354,14 @@ function SpriteCardBase({
           {[1, 2, 3, 4, 5].map((num) => (
             <button
               key={num}
-              className={`star-btn ${level >= num ? 'active' : ''} ${isMastered && num === 5 ? 'mastered-star' : ''} ${sprite.gen === 2 ? 'is-sonic-ring-btn' : ''} ${sprite.gen === 3 ? 'is-gema gema-' + num : ''}`}
+              className={`star-btn ${level >= num ? 'active' : ''} ${isMastered && num === 5 ? 'mastered-star' : ''} ${sprite.gen === 2 ? 'is-sonic-ring-btn' : ''} ${sprite.gen === 3 ? 'is-gema gema-' + num : ''} ${sprite.gen === 4 ? 'is-astro astro-' + num : ''}`}
               onClick={(e) => handleLevelClick(e, num)}
               style={isFriendView ? { pointerEvents: 'none' } : {}}
               title={level === 1 && num === 1 ? t('carta.tocaDesmarcar') : t('carta.nivel', { n: num })}
             >
-              {sprite.gen === 2 ? (
+              {sprite.gen === 4 ? (
+                <AstroNivel nivel={num} size={20} />
+              ) : sprite.gen === 2 ? (
                 <SonicRing active={level >= num} mastered={isMastered && num === 5} size={19} />
               ) : sprite.gen === 3 ? (
                 <GemaNivel nivel={num} size={21} />
