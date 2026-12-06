@@ -109,6 +109,36 @@ html.theme-infinito::after {
 }
 
 /* ==========================================================================
+   FILTROS FUERA DEL PANEL (Infinito)
+   En la temporada nueva la barra flota sobre la galaxia, antes del cristal.
+   ========================================================================== */
+
+html.theme-infinito .filtros-fuera {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 6px;
+  padding: 0 24px;
+  position: relative;
+  z-index: 30;
+}
+
+html.theme-infinito .filtros-fuera .filter-bar-container {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  html.theme-infinito .filtros-fuera {
+    padding: 0 12px;
+    margin-bottom: 2px;
+  }
+
+  html.theme-infinito .filtros-fuera .filter-bar-container {
+    margin-bottom: 4px;
+  }
+}
+
+/* ==========================================================================
    SUPERFICIE PRINCIPAL: cristal del vacio
    ========================================================================== */
 

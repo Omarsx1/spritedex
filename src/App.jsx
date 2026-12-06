@@ -1569,7 +1569,35 @@ function AppShell() {
       {/* Hueco del buscador movil: vive fuera del papiro, sobre la playa. */}
       <div id="buscador-movil-slot" className="buscador-movil-slot" />
 
+      {/* En Infinito la barra de filtros flota fuera del panel de cartas. */}
+      {activeGen === 4 && (
+        <div className="filtros-fuera">
+          <FilterBar
+            isMobile={isMobile}
+            activeGen={activeGen}
+            newSpiritsCount={novedadesVista.length}
+            newSpiritsKey={newSpiritsKey}
+            setActiveGen={setActiveGen}
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            baseFilter={baseFilter}
+            setBaseFilter={setBaseFilter}
+            spriteFilter={spriteFilter}
+            setSpriteFilter={setSpriteFilter}
+            statusFilter={statusFilter}
+            setStatusFilter={setStatusFilter}
+            sortBy={sortBy}
+            setSortBy={setSortBy}
+            showUnreleased={showUnreleased}
+            setShowUnreleased={setShowUnreleased}
+            viewMode={viewMode}
+            setViewMode={setViewMode}
+          />
+        </div>
+      )}
+
       <main className="main-content">
+        {activeGen !== 4 && (
         <FilterBar
           isMobile={isMobile}
           activeGen={activeGen}
@@ -1591,6 +1619,7 @@ function AppShell() {
           viewMode={viewMode}
           setViewMode={setViewMode}
         />
+        )}
 
         {isMobile && (
           <section className="stats-bar" aria-label={t('app.progresoAria')}>
