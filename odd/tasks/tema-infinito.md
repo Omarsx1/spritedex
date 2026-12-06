@@ -23,7 +23,9 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **S16.** On generation 4 the filter bar sits above the card container and outside it: status pills, search and controls float over the galaxy with no extra aura behind them, while the glass panel below holds only the cards with a 44 px gap. Cazatesoros keeps its filters inside the parchment.
 - **S17.** A mastered generation-4 spirit replaces the five stars with a galactic infinity icon (46 px grid, 30 px list, 52 px mobile) surrounded by a static cosmic aura. Colours follow the Infinito Magisterial reference: electric blue on the left loop, violet in the middle, vivid magenta on the right loop. No particles and no animation.
 - **S18.** Generation-4 level markers use celestial bodies instead of stars: star (1), shooting star (2), comet (3), spiral galaxy (4) and black hole (5). Each icon uses gradient fills, highlights and a coloured glow so it reads with volume rather than as line art; inactive markers stay faint. Generations 1-3 keep their stars, Sonic rings and gems.
-- **S19.** Coloured auras live in sections, not across the whole page: the hero carries a soft blue/magenta aura that fades before its edges, the filter strip a small blue/magenta glow and the card panel corner auras. The fixed background keeps only a dark nebula and a non-repeating scattered star field generated as `public/estrellas-infinito.svg`.
+- **S19.** The fixed background is continuous and carries the nebula plus the non-repeating scattered star field generated as `public/estrellas-infinito.svg`. The hero paints no aura or edge of its own, so no divider appears where it ends; the card panel keeps subtle corner auras and the filter strip none.
+- **S20.** The mobile filter sheet uses the Infinito glass language: violet gradient surface, violet borders, violet active chips and lavender APPLY button, instead of the grey/teal generic sheet.
+- **S21.** On generation 4 the mobile bottom bar shows the galactic infinity icon in the Inicio slot instead of the Cazatesoros skull. Generation 3 keeps the skull.
 
 ## Tasks
 

@@ -10308,6 +10308,15 @@ html.theme-fortnitemares:is([data-fnm-phase='glow'],[data-fnm-phase='settle'],:n
   flex: 0 0 auto;
 }
 
+/* Infinito de la temporada nueva en la pestana Inicio. */
+.czs-navbar__infinito {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  transform: translateY(1px);
+}
+
 /* Deja aire al final del documento para que la barra no tape contenido. */
 body.has-czs-navbar {
   padding-bottom: calc(76px + env(safe-area-inset-bottom));

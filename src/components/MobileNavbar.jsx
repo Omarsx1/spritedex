@@ -5,10 +5,12 @@ import { conIdioma } from '../i18n/core';
 import { getLang } from '../i18n/texto';
 import { t } from '../i18n';
 import { BadgeSolicitudes } from './BadgeSolicitudes';
+import { InfinitoMax } from './icons/InfinitoMax';
 
 // Barra de navegacion movil. Vive en la raiz de la app (no en el hero) para que
 // aparezca en todas las rutas: inicio, amigos, compartir y guia.
 export function MobileNavbar({
+  activeGen = 4,
   solicitudesNuevas = 0,
   onOpenCompareModal,
   onOpenShareModal,
@@ -60,7 +62,11 @@ export function MobileNavbar({
         onClick={handleInicioClick}
       >
         <span className="czs-navbar__icon-slot">
-          <img className="czs-navbar__skull" src="/calavera.svg" alt="" aria-hidden="true" />
+          {Number(activeGen) === 4 ? (
+            <InfinitoMax size={34} className="czs-navbar__infinito" />
+          ) : (
+            <img className="czs-navbar__skull" src="/calavera.svg" alt="" aria-hidden="true" />
+          )}
         </span>
         <span>{t('nav.tabInicio')}</span>
       </a>

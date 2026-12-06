@@ -1351,6 +1351,7 @@ function AppShell() {
           onBack={() => irA('/')}
         />
         <MobileNavbar
+          activeGen={activeGen}
           solicitudesNuevas={avisosAmigos}
           onOpenCompareModal={() => irA('/amigos')}
           onOpenShareModal={() => irA('/compartir')}
@@ -1423,6 +1424,7 @@ function AppShell() {
         />
         <Suspense fallback={null}>{modalAuth}</Suspense>
         <MobileNavbar
+          activeGen={activeGen}
           solicitudesNuevas={avisosAmigos}
           onOpenCompareModal={() => irA('/amigos')}
           onOpenShareModal={() => irA('/compartir')}
@@ -1444,6 +1446,7 @@ function AppShell() {
         />
         {modales}
         <MobileNavbar
+          activeGen={activeGen}
           solicitudesNuevas={avisosAmigos}
           onOpenCompareModal={() => irA('/amigos')}
           onOpenShareModal={() => irA('/compartir')}
@@ -1463,6 +1466,7 @@ function AppShell() {
         <GuiaPage lang={getLang()} />
         {modales}
         <MobileNavbar
+          activeGen={activeGen}
           solicitudesNuevas={avisosAmigos}
           onOpenCompareModal={() => irA('/amigos')}
           onOpenShareModal={() => irA('/compartir')}
@@ -1710,6 +1714,7 @@ function AppShell() {
       {modales}
 
       <MobileNavbar
+        activeGen={activeGen}
         solicitudesNuevas={avisosAmigos}
         onOpenCompareModal={() => irA('/amigos')}
         onOpenShareModal={() => irA('/compartir')}
