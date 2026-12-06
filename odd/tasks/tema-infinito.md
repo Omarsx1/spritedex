@@ -26,7 +26,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **S19.** The fixed background is continuous and carries the nebula plus the non-repeating scattered star field generated as `public/estrellas-infinito.svg`. The hero paints no aura or edge of its own, so no divider appears where it ends; the card panel keeps subtle corner auras and the filter strip none.
 - **S20.** The mobile filter sheet uses the Infinito glass language: violet gradient surface, violet borders, violet active chips and lavender APPLY button, instead of the grey/teal generic sheet.
 - **S21.** On generation 4 the mobile bottom bar shows the galactic infinity icon in the Inicio slot instead of the Cazatesoros skull. Generation 3 keeps the skull.
-- **S22.** Development builds show a temporary sparkle button in the top navbar (generation 4 only) that replays the Infinito transition on demand. It bypasses the once-per-session flag but still respects reduced motion and the animation setting. Production builds never render it.
+- **S22.** The temporary development replay control was removed before launch: no sparkle button or manual replay event ships in production. The transition only plays from the session logic in S7.
 - **S23.** The transition centrepiece is the infinity itself, not a circular portal: broad, soft pearl-white bands draw with a blue → violet → pink iridescence, a wide blurred aura, pastel blue/violet/pink filaments, a subtle hot core, a central starburst, coloured orbs inside each loop and a star halo. Colours follow the Infinito wordmark rather than the saturated red/magenta key art, and the sequence fully unmounts at the end.
 - **S24.** On screens up to 768 px the transition keeps the same silhouette with fewer GPU layers: the extra filaments are hidden, the SVG keeps one drop-shadow instead of three, the aura/orb/stage blurs are reduced, the star halo stops spinning, and the shards drop their filters. The GSAP timeline also skips the hidden strand tweens.
 - **S25.** The internal pages follow the Infinito language: Amigos (violet tabs, radar panel, inputs and send button), Ajustes (violet glass blocks, lavender titles, violet primary rows) and Compartir (violet control groups, segmented buttons, dropdowns, preview frame and actions, with the gold house palette overridden).
@@ -50,7 +50,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 | T12 | S17, S9 | inline | done | 9d29359 |
 | T13 | S18, S9 | inline | done | 061281f |
 | T14 | S19, S9 | inline | done | a267e94 |
-| T15 | S20-S22, S9 | inline | done | — |
+| T15 | S20-S22, S9 | inline | done | d09de62 |
 | T16 | S23, S9 | inline | done | — |
 | T17 | S24, S9 | inline | done | — |
 | T18 | S7, S9 | inline | done | — |

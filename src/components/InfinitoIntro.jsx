@@ -52,15 +52,6 @@ export function InfinitoIntro() {
     if (introHabilitada()) setVisible(true);
   }, []);
 
-  // Boton de pruebas del navbar: relanza la cinematica aunque ya se haya visto.
-  useEffect(() => {
-    const alPedirIntro = () => {
-      if (puedeReproducirIntro()) setVisible(true);
-    };
-    window.addEventListener('spritedex:play-infinito-intro', alPedirIntro);
-    return () => window.removeEventListener('spritedex:play-infinito-intro', alPedirIntro);
-  }, []);
-
   useEffect(() => {
     if (!visible || !rootRef.current) return undefined;
 
