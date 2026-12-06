@@ -23,14 +23,14 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 
 | ID | Specs | Route | Status | Commit |
 |----|-------|-------|--------|--------|
-| T1 | S1, S3, S9 | inline | done | — |
-| T2 | S2, S5, S9 | inline | done | — |
-| T3 | S4, S6, S9 | inline | done | — |
-| T4 | S7, S8, S9 | inline | done | — |
-| T5 | S10, S9 | inline | done | — |
-| T6 | S11, S9 | inline | done | — |
-| T7 | S12, S9 | inline | done | — |
-| T8 | S13, S9 | inline | done | — |
+| T1 | S1, S3, S9 | inline | done | 5df6029 |
+| T2 | S2, S5, S9 | inline | done | 5df6029 |
+| T3 | S4, S6, S9 | inline | done | 5df6029 |
+| T4 | S7, S8, S9 | inline | done | 5df6029 |
+| T5 | S10, S9 | inline | done | 5df6029 |
+| T6 | S11, S9 | inline | done | 61d1ec0 |
+| T7 | S12, S9 | inline | done | 5df6029 |
+| T8 | S13, S9 | inline | done | 5df6029 |
 
 ## Log
 
