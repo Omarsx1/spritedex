@@ -7,7 +7,6 @@ import { usuarioDeSesion, esCorreoSintetico } from '../utils/usuario';
 import { GENERATIONS } from '../data/spritesData';
 import { t, conIdioma, getLang } from '../i18n';
 import { RUTA_GUIA } from '../utils/rutaGuia.js';
-import { RUTA_COFRES } from '../utils/rutaCofres.js';
 
 // Un clic normal: boton izquierdo, sin modificadores y sin target. Cualquier otra cosa
 // (cmd/ctrl-clic, clic central, "abrir en pestaña nueva") deja que el navegador siga el href
@@ -211,17 +210,6 @@ export function Navbar({
       {/* Acciones derechas: Avatar + Menú Hamburguesa. El idioma vive en Ajustes:
           un ajuste, una puerta. El interruptor de animaciones, igual. */}
       <div className="app-navbar__right">
-        {/* Atajo al contador de cofres: pegado al avatar, como una acción más de la barra. */}
-        <a
-          className="app-navbar__cofres"
-          href={conIdioma(RUTA_COFRES, getLang())}
-          onClick={(evento) => navegarEnApp(evento, RUTA_COFRES)}
-          title={t('nav.cofresAviso')}
-          aria-label={t('nav.cofres')}
-        >
-          <img src="/cofre-max-oro.webp" alt="" width="30" height="27" draggable="false" />
-        </a>
-
         {/* Avatar / Usuario (Solo Foto o Inicial Circular) */}
         <div ref={userDropdownRef} style={{ position: 'relative' }}>
           <button
@@ -390,20 +378,6 @@ export function Navbar({
                   <div className="action-btn-left">
                     <BookOpen size={15} color="var(--nav-accent, #00F0E8)" />
                     <span>{t('nav.guiaEspiritus')}</span>
-                  </div>
-                </a>
-
-                {/* Herramienta propia: pagina Beta interna, no una ruta externa. El icono
-                    crece al pasar el raton (hover). */}
-                <a
-                  className="app-navbar__menu-action-btn app-navbar__cofres"
-                  href={conIdioma(RUTA_COFRES, getLang())}
-                  title={t('nav.cofresAviso')}
-                  onClick={(evento) => navegarEnApp(evento, RUTA_COFRES)}
-                >
-                  <div className="action-btn-left">
-                    <img className="cc-nav-icon" src="/cofre-max-oro.webp" alt="" width="18" height="18" />
-                    <span>{t('nav.cofres')}</span>
                   </div>
                 </a>
 
