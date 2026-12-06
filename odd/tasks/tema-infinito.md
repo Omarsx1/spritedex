@@ -38,7 +38,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 | T9 | S14, S9 | inline | done | 8ebd758 |
 | T10 | S15, S9 | inline | done | 8ebd758 |
 | T11 | S16, S9 | inline | done | 3107550 |
-| T12 | S17, S9 | inline | done | — |
+| T12 | S17, S9 | inline | done | 9d29359 |
 
 ## Log
 
