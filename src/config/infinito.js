@@ -60,3 +60,13 @@ export function applyInfinitoTheme(active) {
     body?.classList.remove(INFINITO_CLASS);
   }
 }
+
+/**
+ * Reproduce la transicion a mano. Es la puerta que usa el boton de pruebas del
+ * navbar; ignora la marca de sesion pero la intro sigue respetando el movimiento
+ * reducido y el ajuste de animaciones.
+ */
+export function playInfinitoIntro() {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new CustomEvent('spritedex:play-infinito-intro'));
+}

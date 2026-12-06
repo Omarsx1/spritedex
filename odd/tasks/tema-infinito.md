@@ -26,6 +26,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **S19.** The fixed background is continuous and carries the nebula plus the non-repeating scattered star field generated as `public/estrellas-infinito.svg`. The hero paints no aura or edge of its own, so no divider appears where it ends; the card panel keeps subtle corner auras and the filter strip none.
 - **S20.** The mobile filter sheet uses the Infinito glass language: violet gradient surface, violet borders, violet active chips and lavender APPLY button, instead of the grey/teal generic sheet.
 - **S21.** On generation 4 the mobile bottom bar shows the galactic infinity icon in the Inicio slot instead of the Cazatesoros skull. Generation 3 keeps the skull.
+- **S22.** Development builds show a temporary sparkle button in the top navbar (generation 4 only) that replays the Infinito transition on demand. It bypasses the once-per-session flag but still respects reduced motion and the animation setting. Production builds never render it.
 
 ## Tasks
 
@@ -45,6 +46,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 | T12 | S17, S9 | inline | done | 9d29359 |
 | T13 | S18, S9 | inline | done | 061281f |
 | T14 | S19, S9 | inline | done | a267e94 |
+| T15 | S20-S22, S9 | inline | done | — |
 
 ## Log
 

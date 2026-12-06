@@ -423,6 +423,32 @@ html.theme-infinito .czs-navbar__item.is-active {
   background: rgba(139, 92, 246, 0.18);
 }
 
+/* Boton temporal de desarrollo: repetir la transicion de Infinito. */
+.app-navbar__dev-intro {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 15, 54, 0.78);
+  border: 1px solid rgba(139, 92, 246, 0.42);
+  color: #c4b5fd;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.app-navbar__dev-intro:hover {
+  background: rgba(124, 58, 237, 0.42);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
+}
+
+.app-navbar__dev-intro:active {
+  transform: scale(0.94);
+}
+
 /* ==========================================================================
    HOJA DE FILTROS MOVIL: cristal violeta de Infinito
    ========================================================================== */

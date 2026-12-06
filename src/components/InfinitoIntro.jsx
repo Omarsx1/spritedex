@@ -20,7 +20,7 @@ const GRIETAS = [
 // Esquirlas: ocho triangulos que cubren la pantalla y salen despedidos.
 const ESQUIRLAS = [0, 1, 2, 3, 4, 5, 6, 7];
 
-function introHabilitada() {
+function puedeReproducirIntro() {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
   if (!document.documentElement.classList.contains(INFINITO_CLASS)) return false;
   if (!leerAnimaciones()) return false;
@@ -29,6 +29,11 @@ function introHabilitada() {
   } catch {
     return false;
   }
+  return true;
+}
+
+function introHabilitada() {
+  if (!puedeReproducirIntro()) return false;
 
   const params = new URLSearchParams(window.location.search || '');
   if (params.get('infinito-intro') === '0') return false;
@@ -54,6 +59,15 @@ export function InfinitoIntro() {
 
   useEffect(() => {
     if (introHabilitada()) setVisible(true);
+  }, []);
+
+  // Boton de pruebas del navbar: relanza la cinematica aunque ya se haya visto.
+  useEffect(() => {
+    const alPedirIntro = () => {
+      if (puedeReproducirIntro()) setVisible(true);
+    };
+    window.addEventListener('spritedex:play-infinito-intro', alPedirIntro);
+    return () => window.removeEventListener('spritedex:play-infinito-intro', alPedirIntro);
   }, []);
 
   useEffect(() => {

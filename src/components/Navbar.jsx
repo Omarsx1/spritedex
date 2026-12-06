@@ -7,6 +7,7 @@ import { usuarioDeSesion, esCorreoSintetico } from '../utils/usuario';
 import { GENERATIONS } from '../data/spritesData';
 import { t, conIdioma, getLang } from '../i18n';
 import { RUTA_GUIA } from '../utils/rutaGuia.js';
+import { playInfinitoIntro } from '../config/infinito';
 
 // Un clic normal: boton izquierdo, sin modificadores y sin target. Cualquier otra cosa
 // (cmd/ctrl-clic, clic central, "abrir en pestaña nueva") deja que el navegador siga el href
@@ -37,6 +38,8 @@ export function Navbar({
 }) {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isNavMenuOpen, setIsNavMenuOpen] = useState(false);
+  // Boton temporal de desarrollo para repetir la transicion de Infinito.
+  const mostrarBotonIntro = Boolean(import.meta.env?.DEV) && Number(activeGen) === 4;
 
   // Sesion anonima (acceso rapido 1-clic): su progreso solo vive en este dispositivo.
   // Debe verlo claro y tener a mano el camino para vincular su cuenta.
@@ -210,6 +213,18 @@ export function Navbar({
       {/* Acciones derechas: Avatar + Menú Hamburguesa. El idioma vive en Ajustes:
           un ajuste, una puerta. El interruptor de animaciones, igual. */}
       <div className="app-navbar__right">
+        {mostrarBotonIntro && (
+          <button
+            type="button"
+            className="app-navbar__dev-intro"
+            onClick={playInfinitoIntro}
+            title="Probar transición de Infinito"
+            aria-label="Probar transición de Infinito"
+          >
+            <Sparkles size={16} strokeWidth={2.2} aria-hidden="true" />
+          </button>
+        )}
+
         {/* Avatar / Usuario (Solo Foto o Inicial Circular) */}
         <div ref={userDropdownRef} style={{ position: 'relative' }}>
           <button
