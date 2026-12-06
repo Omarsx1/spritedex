@@ -651,36 +651,49 @@ html.theme-infinito .mobile-glass-search-pill {
 }
 
 @keyframes inf-search-travel {
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(270%);
+    opacity: 0;
+  }
 }
 
-/* Aura interior que recorre la capsula, sin borde: un arco de color difuminado. */
+/* Aura interior que recorre la capsula de izquierda a derecha, sin borde. */
 html.theme-infinito .filter-search-box::before,
 html.theme-infinito .mobile-glass-search-pill::before {
   content: '';
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 230%;
-  aspect-ratio: 1;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 58%;
   z-index: -2;
   pointer-events: none;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0 52%,
-    rgba(255, 50, 100, 0.20) 58%,
-    rgb(255, 50, 100) 66%,
-    rgb(40, 140, 255) 74%,
-    rgb(50, 200, 80) 81%,
-    rgb(255, 120, 40) 88%,
-    rgb(240, 50, 180) 94%,
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 50, 100, 0.16) 22%,
+    rgba(255, 50, 100, 0.62) 36%,
+    rgba(40, 140, 255, 0.60) 50%,
+    rgba(50, 200, 80, 0.42) 62%,
+    rgba(255, 120, 40, 0.46) 74%,
+    rgba(240, 50, 180, 0.55) 86%,
     transparent 100%
   );
-  filter: blur(20px);
-  opacity: 0.55;
-  transform: translate(-50%, -50%) rotate(0deg);
-  animation: inf-search-travel 3.4s linear infinite;
-  will-change: transform;
+  filter: blur(16px);
+  opacity: 0.65;
+  transform: translateX(-110%);
+  animation: inf-search-travel 3.8s linear infinite;
+  will-change: transform, opacity;
 }
 
 /* Velo oscuro encima del aura: mantiene el texto legible sin tapar el brillo. */
@@ -705,8 +718,8 @@ html.theme-infinito .filter-search-box {
 
 html.theme-infinito .filter-search-box:focus-within::before,
 html.theme-infinito .mobile-glass-search-pill.is-focused::before {
-  animation-duration: 1.8s;
-  opacity: 0.75;
+  animation-duration: 2s;
+  opacity: 0.8;
 }
 
 html.theme-infinito .filter-search-box:focus-within,
