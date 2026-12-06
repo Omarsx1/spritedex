@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import { ArrowLeft, Download, Share2, Copy, Check, ChevronDown } from 'lucide-react';
 import { pickName, THEMES_LIST, THEME_STYLES, pickThemeName, pickFamilyName } from '../data/spritesData';
 import { generateSpritedexCardImage, encodeCanvasToImage, globalCanvasCache, getCanvasCacheKey, readCachedCapture, writeCachedCapture, getOrStartCapture, marcarEsperaActiva, crearCacheAcotada, DEFAULT_EXPORT_FORMAT, DEFAULT_EXPORT_BG_STYLE } from '../utils/canvasExporter';
-import { sounds } from '../utils/audio';
 import { safeStorage } from '../utils/safeStorage';
 import { CLAVE_USUARIO, CLAVE_MOSTRAR_USUARIO, LARGO_USUARIO, usuarioGuardado, mostrarUsuarioGuardado } from '../utils/firmaUsuario';
 import gsap from 'gsap';
@@ -516,7 +515,6 @@ export function SharePage({ filteredSprites, allSprites, userState, activeFilter
 
   const handleDownload = async () => {
     if (!dataUrl && !cachedBlob) return;
-    sounds.playBeep();
 
     try {
       let blobToUse = cachedBlob;
@@ -568,7 +566,6 @@ export function SharePage({ filteredSprites, allSprites, userState, activeFilter
 
   const handleNativeShare = async () => {
     if (!dataUrl && !cachedFile) return;
-    sounds.playBeep();
     try {
       let fileToShare = cachedFile;
       if (!fileToShare && dataUrl) {
@@ -601,7 +598,6 @@ export function SharePage({ filteredSprites, allSprites, userState, activeFilter
   };
 
   const handleCopyText = () => {
-    sounds.playBeep();
     navigator.clipboard.writeText(getShareableText());
     setCopiedText(true);
     setTimeout(() => setCopiedText(false), 2000);

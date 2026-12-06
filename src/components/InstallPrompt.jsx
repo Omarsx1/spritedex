@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Download, X, Share, PlusSquare, Smartphone, Check } from 'lucide-react';
-import { sounds } from '../utils/audio';
 import { safeStorage } from '../utils/safeStorage';
 import { t } from '../i18n';
 
@@ -63,14 +62,12 @@ export function InstallPrompt() {
   }, []);
 
   const handleDismiss = () => {
-    sounds.playBeep?.();
     setShowPrompt(false);
     setManualChromeGuide(false);
     safeStorage.setItem(STORAGE_KEY, 'true');
   };
 
   const handleInstallClick = async () => {
-    sounds.playBeep?.();
     if (deferredPrompt) {
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;

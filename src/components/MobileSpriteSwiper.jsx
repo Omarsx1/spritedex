@@ -9,7 +9,6 @@ import { Lock } from 'lucide-react';
 import { getSpriteCardStyle, getRarityInfo, pickName, tinteInterior, tinteDeTemporada } from '../data/spritesData';
 import { prioridadVariante } from '../utils/ordenVariantes';
 import { t } from '../i18n';
-import { sounds } from '../utils/audio';
 import { rutaBasicoFamilia, rutaFallbackEspiritu } from '../utils/spriteAssets';
 import { SonicRing } from './SonicRing';
 import spriteMobileScale from '../data/sprite_mobile_scale.json';
@@ -270,7 +269,6 @@ function FamilySpotlightRow({
       if (isFriendView) return;
       const nextOwned = !isOwned;
       onToggleOwned(sprite.id);
-      sounds.playToggle(nextOwned, sprite.gen);
       if (nextOwned) fireConfetti({ particleCount: 30, spread: 50, origin: { y: 0.8 } });
     };
 
@@ -281,16 +279,12 @@ function FamilySpotlightRow({
       if (!isOwned) {
         onToggleOwned(sprite.id);
         onSetLevel(sprite.id, newLevel);
-        sounds.playToggle(true, sprite.gen);
-        sounds.playLevelUp(newLevel, sprite.gen);
         if (newLevel === 5) fireConfetti({ particleCount: 60, spread: 70, origin: { y: 0.7 }, maxeo: true });
         else fireConfetti({ particleCount: 30, spread: 50, origin: { y: 0.8 } });
       } else if (level === 1 && newLevel === 1) {
         onToggleOwned(sprite.id);
-        sounds.playToggle(false, sprite.gen);
       } else {
         onSetLevel(sprite.id, newLevel);
-        sounds.playLevelUp(newLevel, sprite.gen);
         if (newLevel === 5) fireConfetti({ particleCount: 60, spread: 70, origin: { y: 0.7 }, maxeo: true });
       }
     };

@@ -7,7 +7,6 @@ import { AstroNivel } from './icons/AstroNivel';
 import { cofreMaxDe } from '../utils/cofreMax';
 import { RARITIES, getSpriteCardStyle, getRarityInfo, pickName, tinteDeTemporada } from '../data/spritesData';
 import { t } from '../i18n';
-import { sounds } from '../utils/audio';
 import { rutaBasicoFamilia, rutaFallbackEspiritu } from '../utils/spriteAssets';
 import { SonicRing } from './SonicRing';
 
@@ -46,7 +45,6 @@ function SpriteCardBase({
 
     const nextOwned = !isOwned;
     onToggleOwned(sprite.id);
-    sounds.playToggle(nextOwned, sprite.gen);
     if (nextOwned) {
       fireConfetti({ particleCount: 30, spread: 50, origin: { y: 0.8 } });
     }
@@ -77,7 +75,6 @@ function SpriteCardBase({
     if (sprite.unreleased) return;
     if (isFriendView) return; // Only adjust levels in my view
     onSetLevel(sprite.id, newLevel);
-    sounds.playLevelUp(newLevel, sprite.gen);
     if (newLevel === 5) {
       fireConfetti({ particleCount: 60, spread: 70, origin: { y: 0.7 }, maxeo: true });
     }

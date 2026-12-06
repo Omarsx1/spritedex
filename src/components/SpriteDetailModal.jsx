@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { SPRITE_FAMILIES, getSpriteCardStyle, getRarityInfo, pickName, pickThemeName, pickTexto } from '../data/spritesData';
 import { t } from '../i18n';
-import { sounds } from '../utils/audio';
 import { rutaBasicoFamilia, rutaFallbackEspiritu } from '../utils/spriteAssets';
 import gsap from 'gsap';
 import { Modal } from './ui/Modal';
@@ -235,7 +234,6 @@ export function SpriteDetailModal({ sprite, userState, onToggleOwned, onSetLevel
                         className={`sdm__vlvl ${vLevel >= lvl ? (vMastered ? 'sdm__vlvl--gold' : 'sdm__vlvl--active') : ''}`}
                         onClick={() => {
                           onSetLevel(v.id, lvl);
-                          sounds.playLevelUp(lvl, v.gen);
                         }}
                       >
                         {lvl}

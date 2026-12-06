@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 import { X, Download, Upload, Trash2 } from 'lucide-react';
-import { sounds } from '../utils/audio';
 import { Modal } from './ui/Modal';
 import { t } from '../i18n';
 
@@ -8,7 +7,6 @@ export function BackupModal({ userState, setUserState, onClose }) {
   const fileInputRef = useRef(null);
 
   const handleExportJSON = () => {
-    sounds.playBeep();
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(userState, null, 2));
     const dlAnchor = document.createElement('a');
     dlAnchor.setAttribute("href", dataStr);
@@ -26,7 +24,6 @@ export function BackupModal({ userState, setUserState, onClose }) {
         const imported = JSON.parse(event.target.result);
         if (typeof imported === 'object') {
           setUserState(imported);
-          sounds.playLevelUp(5);
           alert(t('backup.importada'));
           onClose();
         }
@@ -40,7 +37,6 @@ export function BackupModal({ userState, setUserState, onClose }) {
   const handleReset = () => {
     if (window.confirm(t('backup.confirmarReinicio'))) {
       setUserState({});
-      sounds.playBeep();
       onClose();
     }
   };

@@ -1,6 +1,5 @@
 import React from 'react';
 import { GENERATIONS } from '../data/spritesData';
-import { sounds } from '../utils/audio';
 
 export function GenerationFilter({ activeGen, setActiveGen, spritesList, userState }) {
   const getGenProgress = (genId) => {
@@ -13,7 +12,7 @@ export function GenerationFilter({ activeGen, setActiveGen, spritesList, userSta
     <div className="gen-pills-row">
       <button
         className={`gen-pill-btn ${activeGen === 0 ? 'active' : ''}`}
-        onClick={() => { setActiveGen(0); sounds.playBeep(); }}
+        onClick={() => { setActiveGen(0); }}
       >
         <span>🌐 Todas las Generaciones</span>
         <span style={{ fontSize: '0.78rem', background: 'rgba(255,255,255,0.15)', padding: '2px 8px', borderRadius: '10px' }}>
@@ -29,7 +28,7 @@ export function GenerationFilter({ activeGen, setActiveGen, spritesList, userSta
           <button
             key={gen.id}
             className={`gen-pill-btn ${isActive ? 'active' : ''}`}
-            onClick={() => { setActiveGen(gen.id); sounds.playBeep(); }}
+            onClick={() => { setActiveGen(gen.id); }}
           >
             <span style={{ color: isActive ? gen.badgeColor : undefined }}>
               ● {gen.name}: {gen.title}
