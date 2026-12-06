@@ -666,14 +666,17 @@ html.theme-infinito .mobile-glass-search-pill::before {
   z-index: -2;
   background: conic-gradient(
     from 0deg,
-    #67e8f9 0deg,
-    #818cf8 70deg,
-    #c084fc 150deg,
-    #f472b6 230deg,
-    #67e8f9 360deg
+    transparent 0 58%,
+    rgba(255, 50, 100, 0.15) 65%,
+    rgb(255, 50, 100) 73%,
+    rgb(40, 140, 255) 81%,
+    rgb(50, 200, 80) 89%,
+    rgb(255, 120, 40) 95%,
+    rgb(240, 50, 180) 98%,
+    transparent 100%
   );
   transform: translate(-50%, -50%) rotate(0deg);
-  animation: inf-search-beam 4.2s linear infinite;
+  animation: inf-search-beam 3.1s linear infinite;
   will-change: transform;
 }
 
