@@ -298,7 +298,7 @@ function FamilySpotlightRow({
     return (
       <div
         key={sprite.id}
-        className={`ms-spotlight-card ${isActive ? 'is-active' : 'is-inactive'} sprite-card ${isOwned ? 'is-owned' : ''} ${isMastered ? ('is-mastered ' + (sprite.gen === 2 ? 'is-glitch-mastered' : 'is-classic-mastered')) : ''} ${tinte3 ? 'is-gen3' : ''}`}
+        className={`ms-spotlight-card ${isActive ? 'is-active' : 'is-inactive'} sprite-card ${isOwned ? 'is-owned' : ''} ${isMastered ? ('is-mastered ' + (sprite.gen === 2 ? 'is-glitch-mastered' : sprite.gen === 4 ? 'is-infinito-mastered' : 'is-classic-mastered')) : ''} ${tinte3 ? 'is-gen3' : ''}`}
         data-familia={String(sprite?.id || '').split('_')[0]}
         style={{
           width: `${cardWidth}px`,

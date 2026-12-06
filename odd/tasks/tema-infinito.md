@@ -31,6 +31,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **S24.** On screens up to 768 px the transition keeps the same silhouette with fewer GPU layers: the extra filaments are hidden, the SVG keeps one drop-shadow instead of three, the aura/orb/stage blurs are reduced, the star halo stops spinning, and the shards drop their filters. The GSAP timeline also skips the hidden strand tweens.
 - **S25.** The internal pages follow the Infinito language: Amigos (violet tabs, radar panel, inputs and send button), Ajustes (violet glass blocks, lavender titles, violet primary rows) and Compartir (violet control groups, segmented buttons, dropdowns, preview frame and actions, with the gold house palette overridden).
 - **S26.** The desktop and mobile search bars use the exact Flow `border-beam` package (`size="line"`, `colorVariant="colorful"`, `duration=3.1`, `theme="dark"`) inside a violet translucent capsule (not black): 42/50 px, backdrop blur, subtle violet inner edge, and the package's bottom-only travelling glow, breathe and spike animation.
+- **S27.** A maxed generation-4 card is visually distinct: `is-infinito-mastered` replaces the gold classic finish with cosmic violet glass, scattered star dots, a cyan → violet → pink aurora border, an outer violet glow, a violet MAX badge and the galactic infinity icon. The list row receives the same treatment. Generations 1-3 keep their existing maxed finishes.
 
 ## Tasks
 
@@ -56,6 +57,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 | T18 | S7, S9 | inline | done | — |
 | T19 | S25, S9 | inline | done | — |
 | T20 | S26, S9 | inline | done | — |
+| T21 | S27, S9 | inline | done | — |
 
 ## Log
 

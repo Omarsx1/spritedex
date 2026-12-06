@@ -87,7 +87,7 @@ function SpriteCardBase({
   if (viewMode === 'list') {
     return (
       <div
-        className={`sprite-list-item ${isOwned ? 'is-owned' : ''} ${isMastered ? ('is-mastered ' + (sprite.gen === 2 ? 'is-glitch-mastered' : 'is-classic-mastered')) : ''}`}
+        className={`sprite-list-item ${isOwned ? 'is-owned' : ''} ${isMastered ? ('is-mastered ' + (sprite.gen === 2 ? 'is-glitch-mastered' : sprite.gen === 4 ? 'is-infinito-mastered' : 'is-classic-mastered')) : ''}`}
         onClick={isFriendView ? undefined : handleToggleClick}
         style={{ cursor: (sprite.unreleased || isFriendView) ? 'default' : 'pointer' }}
       >
@@ -216,7 +216,7 @@ function SpriteCardBase({
   // Vista cuadrícula (estilo fortnite.gg)
   return (
     <div
-      className={`sprite-card ${isOwned ? 'is-owned' : ''} ${isMastered ? ('is-mastered ' + (sprite.gen === 2 ? 'is-glitch-mastered' : 'is-classic-mastered')) : ''} ${tinte3 ? 'is-gen3' : ''}`}
+      className={`sprite-card ${isOwned ? 'is-owned' : ''} ${isMastered ? ('is-mastered ' + (sprite.gen === 2 ? 'is-glitch-mastered' : sprite.gen === 4 ? 'is-infinito-mastered' : 'is-classic-mastered')) : ''} ${tinte3 ? 'is-gen3' : ''}`}
       data-familia={String(sprite?.id || '').split('_')[0]}
       style={{
         background: styleInfo.background,
