@@ -11,7 +11,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **S4.** `index.html` applies `theme-infinito` before the first paint (no flash) and ships a `.infinito-scene` layer before the React root, mirroring the config like the existing seasonal boot does.
 - **S5.** With no `gen` in the URL and the Infinito theme active, the app opens on generation 4. A `gen` in the URL always wins.
 - **S6.** The theme is a deep-space layer: nebula gradients, star field, violet/cyan glow, glass surfaces for the page, cards, navbar, filters, and mobile bar. Brand structure stays untouched: the SPRITEDEX line remains and generation 4 swaps the FORTNITE line for the supplied Infinito wordmark (S10), with only the seasonal accent colour changing.
-- **S7.** First entry per browser session shows an epic transition: the screen cracks, shatters into shards, and a galactic portal opens before revealing the interface. It runs only when the Infinito theme is active, never on generation 3, and respects `prefers-reduced-motion`, the app animation setting, and `?infinito-intro=0`. `sessionStorage` avoids replaying it in the same session.
+- **S7.** First entry per browser session shows an epic transition: the screen cracks, shatters into shards, and a luminous infinity symbol draws itself across the centre before revealing the interface. It runs only when the Infinito theme is active, never on generation 3, and respects `prefers-reduced-motion`, the app animation setting, and `?infinito-intro=0`. `sessionStorage` avoids replaying it in the same session.
 - **S8.** The transition never blocks the app after it ends, leaves no timers or listeners behind, and is `aria-hidden` (decorative only).
 - **S9.** Tests pin the new resolver, the generation contract, the boot mirror in `index.html`, and the unchanged Cazatesoros precedence. `npm test`, `npm run lint`, and `npm run build` stay green.
 - **S10.** Generation 4 renders the supplied Infinito wordmark instead of the FORTNITE text: `public/Infinito/infinito-es.webp` for Spanish/Portuguese and `public/Infinito/infinito-en.webp` for English. SPRITEDEX stays below it.
@@ -27,6 +27,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **S20.** The mobile filter sheet uses the Infinito glass language: violet gradient surface, violet borders, violet active chips and lavender APPLY button, instead of the grey/teal generic sheet.
 - **S21.** On generation 4 the mobile bottom bar shows the galactic infinity icon in the Inicio slot instead of the Cazatesoros skull. Generation 3 keeps the skull.
 - **S22.** Development builds show a temporary sparkle button in the top navbar (generation 4 only) that replays the Infinito transition on demand. It bypasses the once-per-session flag but still respects reduced motion and the animation setting. Production builds never render it.
+- **S23.** The transition centrepiece is the infinity itself, not a circular portal: gradient-stroked loops draw in blue → violet → magenta, with an outer glow, a hot white core and a star halo. The sequence stays smooth and fully unmounts at the end.
 
 ## Tasks
 
@@ -47,6 +48,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 | T13 | S18, S9 | inline | done | 061281f |
 | T14 | S19, S9 | inline | done | a267e94 |
 | T15 | S20-S22, S9 | inline | done | — |
+| T16 | S23, S9 | inline | done | — |
 
 ## Log
 
