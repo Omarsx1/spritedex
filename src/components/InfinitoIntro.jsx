@@ -203,22 +203,22 @@ export function InfinitoIntro() {
             <path
               className="infinito-intro__infinity-trazo infinito-intro__infinity-strand infinito-intro__infinity-strand--red"
               d={INFINITO_PATH}
-              transform="translate(0 0.55)"
+              transform="translate(0 1.15)"
             />
             <path
               className="infinito-intro__infinity-trazo infinito-intro__infinity-strand infinito-intro__infinity-strand--pink"
               d={INFINITO_PATH}
-              transform="translate(0 0.28)"
+              transform="translate(0 0.6)"
             />
             <path
               className="infinito-intro__infinity-trazo infinito-intro__infinity-strand infinito-intro__infinity-strand--blue"
               d={INFINITO_PATH}
-              transform="translate(0 -0.28)"
+              transform="translate(0 -0.6)"
             />
             <path
               className="infinito-intro__infinity-trazo infinito-intro__infinity-strand infinito-intro__infinity-strand--red"
               d={INFINITO_PATH}
-              transform="translate(0 -0.55)"
+              transform="translate(0 -1.15)"
             />
             <path className="infinito-intro__infinity-trazo" d={INFINITO_PATH} />
             <path className="infinito-intro__infinity-hot" d={INFINITO_PATH} />

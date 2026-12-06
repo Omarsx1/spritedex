@@ -27,7 +27,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **S20.** The mobile filter sheet uses the Infinito glass language: violet gradient surface, violet borders, violet active chips and lavender APPLY button, instead of the grey/teal generic sheet.
 - **S21.** On generation 4 the mobile bottom bar shows the galactic infinity icon in the Inicio slot instead of the Cazatesoros skull. Generation 3 keeps the skull.
 - **S22.** Development builds show a temporary sparkle button in the top navbar (generation 4 only) that replays the Infinito transition on demand. It bypasses the once-per-session flag but still respects reduced motion and the animation setting. Production builds never render it.
-- **S23.** The transition centrepiece is the infinity itself, not a circular portal: several gradient-stroked strands draw in blue → violet → magenta, with an outer glow, red/pink/blue filaments, a hot white core, a central starburst, coloured orbs inside each loop and a star halo. The sequence stays smooth and fully unmounts at the end.
+- **S23.** The transition centrepiece is the infinity itself, not a circular portal: broad, soft gradient bands draw in blue → violet → magenta, with a wide blurred aura, red/pink/blue filaments, a subtle hot core, a central starburst, coloured orbs inside each loop and a star halo. The strokes read as galactic light rather than thin neon lines, and the sequence fully unmounts at the end.
 
 ## Tasks
 
