@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import { allSprites as defaultAllSprites } from '../data/spritesData';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { rutaFallbackEspiritu } from '../utils/spriteAssets';
-import { t } from '../i18n';
+import { t, getLang } from '../i18n';
 import { BadgeSolicitudes } from './BadgeSolicitudes';
 import { isFortnitemaresActive } from '../config/seasonalEvent';
 
@@ -27,6 +27,9 @@ export function Header({
 }) {
   // Generacion activa normalizada: el menu puede entregar el id como texto.
   const genActual = Number(activeGen);
+  // El logo de Infinito existe en dos versiones: español/portugués e inglés.
+  const idiomaActual = getLang();
+  const logoInfinitoEn = idiomaActual === 'en';
 
   // Pool of sprites for hero rotation
   const spritePool = useMemo(() => {
@@ -276,8 +279,18 @@ export function Header({
           <h1 className="hero__title">
             <span className="hero__title-line-wrap">
               {/* Cada generacion conserva su logo: Override con glitch,
-                  Runners blanco liso y Cazatesoros el wordmark en oro. */}
-              {genActual === 3 ? (
+                  Runners blanco liso, Cazatesoros en oro e Infinito con su
+                  wordmark iridiscente (ES/EN segun el idioma). */}
+              {genActual === 4 ? (
+                <img
+                  className="hero__title-logo hero__title-logo--infinito"
+                  src={logoInfinitoEn ? '/Infinito/infinito-en.webp' : '/Infinito/infinito-es.webp'}
+                  alt={logoInfinitoEn ? 'INFINITE' : 'INFINITO'}
+                  width="1024"
+                  height={logoInfinitoEn ? '181' : '190'}
+                  draggable="false"
+                />
+              ) : genActual === 3 ? (
                 <img
                   className="hero__title-logo"
                   src="/fortnite-dorado.webp"

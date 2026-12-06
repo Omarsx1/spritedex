@@ -1,5 +1,6 @@
 import { safeStorage } from '../utils/safeStorage.js';
 import { isCazatesorosActive, resolveSeasonalTheme } from './cazatesoros.js';
+import { isInfinitoActive } from './infinito.js';
 
 /**
  * Seasonal event configuration: Fortnitemares (Halloween).
@@ -77,6 +78,7 @@ export function isFortnitemaresActive(now = new Date()) {
   }
 
   return resolveSeasonalTheme({
+    infinitoActive: isInfinitoActive(),
     cazatesorosActive: isCazatesorosActive(),
     fortnitemaresActive: resolveSeasonalState({ now, isDev: IS_DEV_BUILD, search, storedOverride })
   }).fortnitemares;
@@ -91,6 +93,7 @@ export function applySeasonalTheme(active = isFortnitemaresActive()) {
   if (typeof document === 'undefined') return;
 
   const resolved = resolveSeasonalTheme({
+    infinitoActive: isInfinitoActive(),
     cazatesorosActive: isCazatesorosActive(),
     fortnitemaresActive: active
   }).fortnitemares;

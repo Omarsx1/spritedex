@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback, useDeferredValue, useRef, lazy, Suspense } from 'react';
 import { flushSync } from 'react-dom';
 import { applyCazatesorosTheme, resolveCazatesorosState, CAZATESOROS_STORAGE_KEY } from './config/cazatesoros';
+import { applyInfinitoTheme, resolveInfinitoState, INFINITO_STORAGE_KEY } from './config/infinito';
 import { FAMILY_NAMES_MAP, pickFamilyName } from './data/spritesData';
 import { t } from './i18n';
 import { leerVista, urlConVista } from './utils/vistaUrl.js';
@@ -10,6 +11,7 @@ import { enviarEspiritu } from './utils/sharedSprites';
 import { useSharedSprites } from './hooks/useSharedSprites';
 
 import { Header } from './components/Header';
+import { InfinitoIntro } from './components/InfinitoIntro';
 import { MobileNavbar } from './components/MobileNavbar';
 import { AjustesPage } from './components/AjustesPage';
 import { Navbar } from './components/Navbar';
@@ -124,7 +126,7 @@ const CLAVE_AVISO_RECLAMO = 'spritedex_claim_aviso_v1';
 // Retraso desde que se cumple la condicion: la modal no puede competir con el primer pintado.
 const AVISO_RECLAMO_RETRASO_MS = 2000;
 
-export function App() {
+function AppShell() {
   const isMobile = useIsMobile(600);
   const { sprites: dynamicSprites, refreshDynamicSprites } = useDynamicSprites();
   // Lector unico de la red de amigos para el badge del header: la pagina de Amigos y el
@@ -270,27 +272,41 @@ export function App() {
     []
   );
   const [activeGen, setActiveGen] = useState(() => {
-    // Con el tema de la temporada nueva y sin generacion en la URL, se abre en la
-    // 3ª generacion (Buscatesoros). Fuera de la temporada sigue mandando la 2ª.
+    // Con la temporada Infinito activa y sin generacion en la URL, se abre en la
+    // 4ª generacion. Si no, con Cazatesoros activo se abre en la 3ª. Fuera de
+    // temporada sigue mandando la vista por defecto.
     if (typeof window === 'undefined' || typeof document === 'undefined') return Number(vistaInicial.gen);
     const sinGenEnUrl = !/[?&]gen=/.test(window.location.search);
+    if (!sinGenEnUrl) return Number(vistaInicial.gen);
+    const temaInfinito = document.documentElement.classList.contains('theme-infinito');
+    if (temaInfinito) return 4;
     const temaNuevo = document.documentElement.classList.contains('theme-cazatesoros');
-    return sinGenEnUrl && temaNuevo ? 3 : Number(vistaInicial.gen);
+    return temaNuevo ? 3 : Number(vistaInicial.gen);
   });
-  // El diseno de temporada (papiro, nav bar, hero) solo viste la 3a generacion.
-  // Al cambiar de generacion se enciende o se apaga sin recargar.
+  // Cada temporada viste su generacion (Infinito la 4ª, Cazatesoros la 3ª). Al
+  // cambiar de generacion se enciende o se apaga sin recargar, y nunca conviven.
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    let storedOverride = null;
-    try { storedOverride = localStorage.getItem(CAZATESOROS_STORAGE_KEY); } catch { storedOverride = null; }
-    const habilitado = resolveCazatesorosState({
+    let storedCazatesoros = null;
+    let storedInfinito = null;
+    try {
+      storedCazatesoros = localStorage.getItem(CAZATESOROS_STORAGE_KEY);
+      storedInfinito = localStorage.getItem(INFINITO_STORAGE_KEY);
+    } catch { storedCazatesoros = null; storedInfinito = null; }
+    const infinito = resolveInfinitoState({
       isDev: Boolean(import.meta.env?.DEV),
       search: window.location.search,
-      storedOverride
-    });
-    applyCazatesorosTheme(habilitado && activeGen === 3);
+      storedOverride: storedInfinito
+    }) && activeGen === 4;
+    const cazatesoros = resolveCazatesorosState({
+      isDev: Boolean(import.meta.env?.DEV),
+      search: window.location.search,
+      storedOverride: storedCazatesoros
+    }) && activeGen === 3;
+    applyInfinitoTheme(infinito);
+    applyCazatesorosTheme(cazatesoros);
     // Cada generacion tiene su propio fondo: Runners (rejilla Blueprint),
-    // Override (arte Glitch) y Cazatesoros (escena tropical).
+    // Override (arte Glitch), Cazatesoros (escena tropical) e Infinito (galaxia).
     document.body.dataset.gen = String(activeGen);
   }, [activeGen]);
 
@@ -1694,6 +1710,15 @@ export function App() {
       />
 
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <>
+      <AppShell />
+      <InfinitoIntro />
+    </>
   );
 }
 

@@ -43,12 +43,14 @@ export function Navbar({
   // Debe verlo claro y tener a mano el camino para vincular su cuenta.
   const esAnonimo = Boolean(user?.is_anonymous);
 
-  // Las tres opciones del menu, con el nombre del tema y el color de cada generacion.
+  // Las opciones del menu, con el nombre del tema y el color de cada generacion.
   const opcionesGen = useMemo(() => {
     const gen1 = GENERATIONS.find((g) => g.id === 1);
     const gen2 = GENERATIONS.find((g) => g.id === 2);
     const gen3 = GENERATIONS.find((g) => g.id === 3);
+    const gen4 = GENERATIONS.find((g) => g.id === 4);
     return [
+      { id: 4, badge: '4', nombre: gen4?.title || 'Infinito', detalle: '4ª Generación', color: gen4?.badgeColor || '#8b5cf6' },
       { id: 3, badge: '3', nombre: gen3?.title || 'Buscatesoros', detalle: '3ª Generación', color: gen3?.badgeColor || '#f59e0b' },
       { id: 2, badge: '2', nombre: gen2?.title || 'Override', detalle: '2ª Generación', color: gen2?.badgeColor || '#ec4899' },
       { id: 1, badge: '1', nombre: gen1?.title || 'Runners', detalle: '1ª Generación', color: gen1?.badgeColor || '#3b82f6' },

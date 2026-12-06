@@ -1,0 +1,45 @@
+# Tema Infinito — nueva temporada (4ª generación)
+
+## Objective
+Launch the new Fortnite season interface, "Infinito", as the 4th sprite generation while keeping the Cazatesoros interface untouched on the 3rd generation. Add an epic entry transition: the screen cracks and shatters into a galactic portal. Branch: `feat/tema-infinito`. Delivery: work-unit commits on the feature branch; no push, PR, or deploy.
+
+## Specs
+
+- **S1.** Infinito is the 4th generation. `GENERATIONS` gains `{ id: 4, name: '4ª Generación', title: 'Infinito' }`, `GENERACIONES_VALIDAS` accepts `'4'`, and the generation menus offer it. The 4th-generation grid starts empty until its spirits exist.
+- **S2.** The current Cazatesoros season stays intact on generation 3: same theme, same assets, same behaviour. Selecting generation 3 must keep showing `theme-cazatesoros` exactly as today. Selecting generation 4 must never render the parchment, the island scene, or the Halloween forest.
+- **S3.** New pure config `src/config/infinito.js` owns the theme contract: class `theme-infinito`, storage key `spritedex_infinito_override`, resolver with the same precedence as the existing seasons (explicit `?infinito=0|1`, then stored override, then on), and launch flag. Production activates it because the season is live; `?infinito=0` stays as the emergency exit.
+- **S4.** `index.html` applies `theme-infinito` before the first paint (no flash) and ships a `.infinito-scene` layer before the React root, mirroring the config like the existing seasonal boot does.
+- **S5.** With no `gen` in the URL and the Infinito theme active, the app opens on generation 4. A `gen` in the URL always wins.
+- **S6.** The theme is a deep-space layer: nebula gradients, star field, violet/cyan glow, glass surfaces for the page, cards, navbar, filters, and mobile bar. Brand structure stays untouched: the SPRITEDEX line remains and generation 4 swaps the FORTNITE line for the supplied Infinito wordmark (S10), with only the seasonal accent colour changing.
+- **S7.** First entry per browser session shows an epic transition: the screen cracks, shatters into shards, and a galactic portal opens before revealing the interface. It runs only when the Infinito theme is active, never on generation 3, and respects `prefers-reduced-motion`, the app animation setting, and `?infinito-intro=0`. `sessionStorage` avoids replaying it in the same session.
+- **S8.** The transition never blocks the app after it ends, leaves no timers or listeners behind, and is `aria-hidden` (decorative only).
+- **S9.** Tests pin the new resolver, the generation contract, the boot mirror in `index.html`, and the unchanged Cazatesoros precedence. `npm test`, `npm run lint`, and `npm run build` stay green.
+- **S10.** Generation 4 renders the supplied Infinito wordmark instead of the FORTNITE text: `public/Infinito/infinito-es.webp` for Spanish/Portuguese and `public/Infinito/infinito-en.webp` for English. SPRITEDEX stays below it.
+- **S11.** The new season catalogue comes from fortnite.gg: 10 families (Nox, Specks, Stitchup, Fixem, Burdie, Durrry, Maddival, Cammo, Dirk, Fin), 21 spirits, variants Basic/Infinite/Out of Time, assigned to generation 4 with real art, thumbnails, Spanish/English catalogues and translated game text.
+- **S12.** The "¡N nuevos espíritus!" coachmark uses the Infinito glass palette (violet border, violet VER pill, violet arrow), not the previous gold/navy treatment.
+- **S13.** Modals adopt the reference recap-card style: deep-space glass, violet border and glow, rounded 24 px, violet inner panels, and violet primary actions. Cazatesoros modals keep their parchment style.
+
+## Tasks
+
+| ID | Specs | Route | Status | Commit |
+|----|-------|-------|--------|--------|
+| T1 | S1, S3, S9 | inline | done | — |
+| T2 | S2, S5, S9 | inline | done | — |
+| T3 | S4, S6, S9 | inline | done | — |
+| T4 | S7, S8, S9 | inline | done | — |
+| T5 | S10, S9 | inline | done | — |
+| T6 | S11, S9 | inline | done | — |
+| T7 | S12, S9 | inline | done | — |
+| T8 | S13, S9 | inline | done | — |
+
+## Log
+
+- **L1 (user, verbatim):** "Hola, bueno es una nueva temporada en fortnite por lo que vamos a dejar intacta la interfaz de esta temporada para que cuando quieran los usuarios ver esa temporada cazatesoros las vean con su estilo de esa temporada, y ahora vamos a crear la interfaz de la nueva temporada que ahora se llama Infinito, y quiero crear una transición epica para todos los usuarios que entren vean como que se quiebra la pantalla o van por un portal galactico."
+- **L2 (decision, 2026-12-06):** Scope confirmed with the user: Infinito is a new 4th generation with its own theme and menu entry. Cazatesoros stays untouched on generation 3. The 4th-generation grid starts empty until its spirits exist.
+- **L3 (user, verbatim):** "ahora en esta ruta tienes el logo para colocar arriba en lugar de Fortnite colocamos /Users/omarsalazar/Documents/Astro.nosync/spritedex/public/Infinito pero hay 2 versiones una para español y la otra para ingles"
+- **L4 (user, verbatim):** "ya puedes usar el script para extraer los espiritus nuevos"
+- **L5 (user, verbatim):** "[Image 1] corrige el estilo para que esté a corde a la nueva interfaz" (aviso de "¡21 Nuevos espíritus!").
+- **L6 (user, verbatim):** "[Image 1] ahora las modales deben tener este estilo" (tarjetas de resumen de SpriteHelp: cristal oscuro con degradado violeta, esquinas redondeadas y brillo).
+- **L7 (extraction):** `npm run sync-sprites` found season code 44, Chapter 8 Season 1 ("Fortnite Infinite" / Infinito), with 21 cards in 10 families. `PARENT_TO_FAMILY`, `GEN_4_FAMILIES`, variant maps and generation sorting were extended first; the sync wrote 21 generation-4 entries, downloaded their WebP art, and `build_locale_catalog`, `generate_fortnite_index` and `thumbs` completed the catalog. A duplicate `fossilmeal` family (Batman) was folded back into `batman` before the final sync.
+- **L8 (verification, 2026-12-06):** `npm test` 373/373 pass; `npm run lint` only pre-existing warnings; `npm run build` succeeds with 1110 prerendered pages. Headless Chrome at 1440×1000 and 390×844: generation 4 shows 21 cards, ES logo (`/Infinito/infinito-es.webp`) and EN logo (`/Infinito/infinito-en.webp`), the coachmark is violet, the detail modal uses the new glass shell, generation 3 still shows 59 cards with `theme-cazatesoros` and the gold logo, no console errors and no horizontal overflow.
+

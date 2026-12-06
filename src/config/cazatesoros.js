@@ -36,14 +36,17 @@ export function resolveCazatesorosState({ isDev = false, search = '', storedOver
 }
 
 /**
- * Which seasonal theme actually renders when both are requested.
- * Cazatesoros has priority, so Fortnitemares is suppressed while it is on.
+ * Which seasonal theme actually renders when more than one is requested.
+ * Order: Infinito (4ª generacion) > Cazatesoros (3ª) > Fortnitemares.
+ * The losing themes are suppressed, so two classes never fight over the chrome.
  */
-export function resolveSeasonalTheme({ cazatesorosActive = false, fortnitemaresActive = false } = {}) {
-  const cazatesoros = Boolean(cazatesorosActive);
+export function resolveSeasonalTheme({ infinitoActive = false, cazatesorosActive = false, fortnitemaresActive = false } = {}) {
+  const infinito = Boolean(infinitoActive);
+  const cazatesoros = Boolean(cazatesorosActive) && !infinito;
   return {
+    infinito,
     cazatesoros,
-    fortnitemares: Boolean(fortnitemaresActive) && !cazatesoros
+    fortnitemares: Boolean(fortnitemaresActive) && !infinito && !cazatesoros
   };
 }
 

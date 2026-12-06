@@ -74,6 +74,29 @@
           var host = location.hostname;
           var local = host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '' || /\.(local|localhost)$/.test(host);
           var params = new URLSearchParams(location.search);
+          var genPedida = params.get('gen');
+
+          // Espejo de src/config/infinito.js: la temporada nueva (4ª generacion)
+          // manda sobre las anteriores. Flag > override > encendido.
+          var inf = params.get('infinito');
+          var infOverride = null;
+          try { infOverride = localStorage.getItem('spritedex_infinito_override'); } catch (e) {}
+          var infActive;
+          if (inf === '0' || inf === 'false') infActive = false;
+          else if (inf === '1' || inf === 'true') infActive = true;
+          else if (infOverride === 'true') infActive = true;
+          else if (infOverride === 'false') infActive = false;
+          else infActive = true;
+
+          // El tema de Infinito vive en la 4ª generacion: si la vista pide otra
+          // generacion, se respeta el estilo propio de esa generacion.
+          if (genPedida && genPedida !== '4') infActive = false;
+
+          if (infActive) {
+            document.documentElement.classList.add('theme-infinito');
+            document.body.classList.add('theme-infinito');
+            return;
+          }
 
           // Espejo de src/config/cazatesoros.js: flag > override > encendido.
           // La temporada ya esta lanzada, asi que tambien manda en produccion.
@@ -87,9 +110,8 @@
           else if (czsOverride === 'false') czsActive = false;
           else czsActive = true;
 
-          // El diseno nuevo pertenece a la 3a generacion: si la vista pide otra
+          // El diseno de Cazatesoros pertenece a la 3a generacion: si la vista pide otra
           // generacion, se respeta su estilo propio.
-          var genPedida = params.get('gen');
           if (genPedida && genPedida !== '3') czsActive = false;
 
           if (czsActive) {
@@ -126,6 +148,9 @@
     <!-- Escena de la temporada Cazatesoros. El CSS decide si se ve; existe antes del
          primer pintado para que el hero no arranque sobre el fondo generico. -->
     <div class="czs-scene" aria-hidden="true"></div>
+    <!-- Escena de la temporada Infinito (4ª generacion). Igual que la anterior: existe
+         antes del primer pintado y el CSS decide si se ve. -->
+    <div class="infinito-scene" aria-hidden="true"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

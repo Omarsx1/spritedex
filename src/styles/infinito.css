@@ -1,0 +1,721 @@
+/* ==========================================================================
+   Tema Infinito (4ª generación) — capa visual de la temporada nueva.
+   Se activa con la clase html.theme-infinito (ver src/config/infinito.js).
+   No toca la marca: el wordmark FORTNITE, SPRITEDEX y su estructura se quedan.
+   Solo cambian el cielo, las superficies y la luz de la temporada.
+   ========================================================================== */
+
+html.theme-infinito {
+  --inf-void: #04020e;
+  --inf-void-soft: #0a0620;
+  --inf-violeta: #8b5cf6;
+  --inf-violeta-claro: #c4b5fd;
+  --inf-cian: #22d3ee;
+  --inf-rosa: #f472b6;
+  --inf-borde: rgba(139, 92, 246, 0.32);
+  --inf-borde-suave: rgba(139, 92, 246, 0.18);
+  --inf-cristal: rgba(12, 8, 30, 0.72);
+  --inf-cristal-hondo: rgba(5, 3, 16, 0.88);
+
+  background-color: var(--inf-void);
+}
+
+/* ==========================================================================
+   ESCENA: galaxia / portal
+   La capa existe en index.html antes del primer pintado.
+   ========================================================================== */
+
+.infinito-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 700ms ease;
+  background-color: var(--inf-void);
+  background-image:
+    radial-gradient(58% 46% at 18% 16%, rgba(124, 58, 237, 0.34) 0%, transparent 70%),
+    radial-gradient(48% 42% at 84% 24%, rgba(34, 211, 238, 0.20) 0%, transparent 68%),
+    radial-gradient(56% 48% at 62% 88%, rgba(244, 114, 182, 0.16) 0%, transparent 70%),
+    radial-gradient(70% 60% at 50% 50%, rgba(10, 6, 32, 0.10) 30%, rgba(4, 2, 14, 0.92) 100%);
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* Estrellas: tres capas de puntos con distinto tamaño y offset, muy tenues. */
+.infinito-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.72) 0 1px, transparent 1.4px),
+    radial-gradient(circle, rgba(196, 181, 253, 0.55) 0 1px, transparent 1.4px),
+    radial-gradient(circle, rgba(34, 211, 238, 0.42) 0 1px, transparent 1.6px);
+  background-size: 137px 137px, 211px 211px, 311px 311px;
+  background-position: 0 0, 63px 91px, 151px 37px;
+  opacity: 0.55;
+}
+
+/* Nebulosa en espiral, muy lenta y sin repintar el resto de la pagina. */
+.infinito-scene::after {
+  content: '';
+  position: absolute;
+  inset: -32%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 26deg,
+    rgba(139, 92, 246, 0.10) 62deg,
+    transparent 104deg 158deg,
+    rgba(34, 211, 238, 0.08) 196deg,
+    transparent 238deg 300deg,
+    rgba(244, 114, 182, 0.07) 330deg,
+    transparent 360deg
+  );
+  filter: blur(34px);
+  animation: inf-nebula-spin 120s linear infinite;
+  will-change: transform;
+}
+
+html.theme-infinito .infinito-scene {
+  opacity: 1;
+}
+
+@keyframes inf-nebula-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Ninguna escena de otra temporada puede asomar bajo la galaxia. */
+html.theme-infinito .czs-scene,
+html.theme-infinito .fnm-forest {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+/* La rejilla Blueprint y su aurora no pertenecen al vacio. */
+html.theme-infinito body::before {
+  opacity: 0;
+}
+
+html.theme-infinito body::after {
+  background:
+    radial-gradient(120% 82% at 50% 16%, rgba(90, 46, 190, 0.20) 0%, transparent 58%),
+    radial-gradient(90% 70% at 50% 50%, transparent 55%, rgba(2, 1, 8, 0.72) 100%);
+  animation: none;
+}
+
+/* El ruido de recortes de temporadas anteriores no aplica. */
+html.theme-infinito::after {
+  background-image: none;
+}
+
+/* ==========================================================================
+   SUPERFICIE PRINCIPAL: cristal del vacio
+   ========================================================================== */
+
+html.theme-infinito .main-content {
+  position: relative;
+  margin-top: 18px;
+  margin-bottom: 56px;
+  padding: 34px 40px 72px;
+  border: 1px solid var(--inf-borde-suave);
+  border-radius: 26px;
+  background:
+    linear-gradient(180deg, rgba(20, 12, 46, 0.78) 0%, rgba(7, 4, 22, 0.86) 100%);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.55),
+    0 0 70px rgba(124, 58, 237, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.theme-infinito .main-content::before,
+html.theme-infinito .main-content::after {
+  content: none;
+}
+
+@media (max-width: 768px) {
+  html.theme-infinito .main-content {
+    margin-top: 10px;
+    margin-bottom: 40px;
+    padding: 20px 14px 52px;
+    border-radius: 20px;
+  }
+}
+
+/* ==========================================================================
+   NAVBAR Y CONTROLES DE CABECERA
+   ========================================================================== */
+
+html.theme-infinito .app-navbar {
+  background: linear-gradient(180deg, rgba(14, 9, 34, 0.86) 0%, rgba(7, 4, 22, 0.78) 100%);
+  border: 1px solid var(--inf-borde-suave);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html.theme-infinito .lang-switch__disparador,
+html.theme-infinito .app-navbar__avatar,
+html.theme-infinito .app-navbar__menu-btn {
+  background: rgba(24, 15, 54, 0.72);
+  border-color: var(--inf-borde);
+  color: var(--inf-violeta-claro);
+}
+
+html.theme-infinito .lang-switch__disparador:hover,
+html.theme-infinito .app-navbar__avatar:hover,
+html.theme-infinito .app-navbar__menu-btn:hover,
+html.theme-infinito .app-navbar__menu-btn.is-active {
+  background: rgba(46, 28, 100, 0.85);
+  border-color: rgba(196, 181, 253, 0.55);
+  box-shadow: 0 0 22px rgba(139, 92, 246, 0.35);
+}
+
+html.theme-infinito .lang-switch__menu,
+html.theme-infinito .app-navbar__menu-dropdown,
+html.theme-infinito .app-navbar__dropdown {
+  background: linear-gradient(180deg, rgba(17, 11, 40, 0.98) 0%, rgba(8, 5, 24, 0.98) 100%);
+  border: 1px solid var(--inf-borde);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(139, 92, 246, 0.14);
+}
+
+html.theme-infinito .lang-switch__opcion,
+html.theme-infinito .app-navbar__menu-action-btn,
+html.theme-infinito .app-navbar__dropdown-item,
+html.theme-infinito .app-navbar__gen-option {
+  border-radius: 10px;
+}
+
+html.theme-infinito .lang-switch__opcion:hover,
+html.theme-infinito .app-navbar__menu-action-btn:hover,
+html.theme-infinito .app-navbar__dropdown-item:hover,
+html.theme-infinito .app-navbar__gen-option:hover {
+  background: rgba(139, 92, 246, 0.16);
+}
+
+html.theme-infinito .app-navbar__gen-option.selected {
+  background: rgba(139, 92, 246, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(196, 181, 253, 0.28);
+}
+
+html.theme-infinito .lang-switch__opcion[aria-current='true'] {
+  color: var(--inf-violeta-claro);
+}
+
+/* ==========================================================================
+   HERO: acento, halo del espiritu y acciones
+   ========================================================================== */
+
+html.theme-infinito .hero__title-line--accent {
+  color: var(--inf-violeta-claro);
+  text-shadow:
+    0 0 18px rgba(139, 92, 246, 0.55),
+    0 0 42px rgba(34, 211, 238, 0.25);
+}
+
+/* Wordmark propio de la temporada: la imagen ya trae su resplandor. */
+html.theme-infinito .hero__title-logo--infinito {
+  width: min(620px, 86vw);
+  height: auto;
+  filter:
+    drop-shadow(0 0 18px rgba(139, 92, 246, 0.45))
+    drop-shadow(0 0 42px rgba(34, 211, 238, 0.20));
+}
+
+@media (max-width: 768px) {
+  html.theme-infinito .hero__title-logo--infinito {
+    width: min(430px, 88vw);
+  }
+}
+
+@media (max-width: 480px) {
+  html.theme-infinito .hero__title-logo--infinito {
+    width: min(360px, 90vw);
+  }
+}
+
+html.theme-infinito .hero__showcase::before {
+  background:
+    radial-gradient(circle, rgba(139, 92, 246, 0.30) 0%, rgba(34, 211, 238, 0.12) 45%, transparent 70%);
+}
+
+html.theme-infinito .hero__stat-value {
+  color: var(--inf-violeta-claro);
+  text-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
+}
+
+html.theme-infinito .hero__stat-label,
+html.theme-infinito .hero__stat-of {
+  color: rgba(226, 232, 240, 0.78);
+}
+
+html.theme-infinito .hero__btn {
+  background: linear-gradient(180deg, rgba(44, 27, 96, 0.82) 0%, rgba(20, 12, 48, 0.9) 100%);
+  border-color: var(--inf-borde);
+  color: #ede9fe;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html.theme-infinito .hero__btn:hover {
+  border-color: rgba(196, 181, 253, 0.55);
+  box-shadow:
+    0 0 26px rgba(139, 92, 246, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.theme-infinito .hero__btn--accent,
+html.theme-infinito .hero__btn--primary {
+  background: linear-gradient(180deg, #7c3aed 0%, #4c1d95 100%);
+  border-color: rgba(196, 181, 253, 0.55);
+  color: #ffffff;
+}
+
+html.theme-infinito .hero__btn--cyan {
+  background: linear-gradient(180deg, #0891b2 0%, #164e63 100%);
+  border-color: rgba(103, 232, 249, 0.5);
+  color: #ecfeff;
+}
+
+/* ==========================================================================
+   BUSCADOR, FILTROS Y PILLS
+   ========================================================================== */
+
+html.theme-infinito .search-input-field,
+html.theme-infinito .filter-search-box .search-input-field {
+  background: rgba(18, 12, 42, 0.86);
+  border: 1px solid var(--inf-borde);
+  color: #f5f3ff;
+}
+
+html.theme-infinito .filter-pill-trigger,
+html.theme-infinito .filter-view-toggle {
+  background: rgba(20, 13, 46, 0.82);
+  border-color: var(--inf-borde-suave);
+  color: rgba(237, 233, 254, 0.9);
+}
+
+html.theme-infinito .filter-pill-trigger:hover,
+html.theme-infinito .filter-view-toggle:hover {
+  border-color: rgba(196, 181, 253, 0.45);
+}
+
+html.theme-infinito .filter-pill-trigger.has-selection {
+  border-color: rgba(196, 181, 253, 0.6);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.28);
+}
+
+html.theme-infinito .gen-pill-btn {
+  background: rgba(18, 12, 42, 0.72);
+  border-color: var(--inf-borde-suave);
+  color: rgba(237, 233, 254, 0.86);
+}
+
+html.theme-infinito .gen-pill-btn.active {
+  border-color: rgba(196, 181, 253, 0.6);
+  box-shadow: 0 0 22px rgba(139, 92, 246, 0.32);
+}
+
+/* ==========================================================================
+   FICHAS: cristal con filo violeta (la rareza sigue mandando en el color)
+   ========================================================================== */
+
+html.theme-infinito .sprite-card {
+  border-color: var(--inf-borde-suave);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+html.theme-infinito .sprite-card:not(.is-mastered) {
+  background-color: rgba(12, 8, 30, 0.9);
+}
+
+html.theme-infinito .sprite-card:hover {
+  border-color: rgba(196, 181, 253, 0.42);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.55),
+    0 0 30px rgba(139, 92, 246, 0.22);
+}
+
+/* ==========================================================================
+   BARRA DE PROGRESO MOVIL
+   ========================================================================== */
+
+html.theme-infinito .stats-bar__value {
+  color: var(--inf-violeta-claro);
+  text-shadow: 0 0 14px rgba(139, 92, 246, 0.4);
+}
+
+html.theme-infinito .stats-bar__track {
+  background: rgba(139, 92, 246, 0.18);
+}
+
+html.theme-infinito .stats-bar__fill--caught {
+  background: linear-gradient(90deg, #22d3ee, #8b5cf6);
+}
+
+html.theme-infinito .stats-bar__fill--mastered {
+  background: linear-gradient(90deg, #8b5cf6, #f472b6);
+}
+
+/* ==========================================================================
+   BARRA DE NAVEGACION MOVIL
+   ========================================================================== */
+
+html.theme-infinito .czs-navbar {
+  background: linear-gradient(180deg, rgba(14, 9, 34, 0.94) 0%, rgba(6, 3, 18, 0.96) 100%);
+  border-color: var(--inf-borde-suave);
+  box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.55);
+}
+
+html.theme-infinito .czs-navbar__item {
+  color: rgba(226, 232, 240, 0.72);
+}
+
+html.theme-infinito .czs-navbar__item.is-active {
+  color: var(--inf-violeta-claro);
+  background: rgba(139, 92, 246, 0.18);
+}
+
+/* ==========================================================================
+   AVISO DE NUEVOS ESPIRITUS: capsula de cristal violeta
+   ========================================================================== */
+
+html.theme-infinito .mobile-new-coachmark__content {
+  background: linear-gradient(180deg, rgba(30, 20, 64, 0.94) 0%, rgba(8, 5, 22, 0.97) 100%);
+  border-color: var(--inf-borde);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.5),
+    0 0 26px rgba(139, 92, 246, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html.theme-infinito .mobile-new-coachmark:hover .mobile-new-coachmark__content {
+  border-color: rgba(196, 181, 253, 0.55);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.58),
+    0 0 32px rgba(139, 92, 246, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.theme-infinito .mobile-new-coachmark__text {
+  color: #ede9fe;
+}
+
+html.theme-infinito .mobile-new-coachmark__action {
+  background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 16px rgba(139, 92, 246, 0.45);
+}
+
+html.theme-infinito .mobile-new-coachmark__close {
+  color: rgba(221, 214, 254, 0.62);
+}
+
+html.theme-infinito .mobile-new-coachmark__close:hover {
+  color: #ffffff;
+  background: rgba(139, 92, 246, 0.25);
+}
+
+html.theme-infinito .mobile-new-coachmark__arrow {
+  border-top-color: rgba(8, 5, 22, 0.97);
+}
+
+html.theme-infinito .mobile-new-coachmark__arrow::before {
+  border-top-color: var(--inf-borde);
+}
+
+/* ==========================================================================
+   MODALES: cristal del vacio, como las tarjetas de resumen de la temporada
+   ========================================================================== */
+
+html.theme-infinito .modal-overlay {
+  background:
+    radial-gradient(62% 52% at 50% 34%, rgba(90, 46, 190, 0.24) 0%, transparent 72%),
+    rgba(3, 1, 9, 0.86);
+}
+
+html.theme-infinito .modal-content,
+html.theme-infinito .modal-content-box,
+html.theme-infinito .sdm,
+html.theme-infinito .sdm-share-pro,
+html.theme-infinito .privacy-panel,
+html.theme-infinito .install-prompt-card {
+  background:
+    radial-gradient(95% 65% at 18% 0%, rgba(124, 58, 237, 0.30) 0%, transparent 62%),
+    linear-gradient(160deg, rgba(32, 22, 66, 0.96) 0%, rgba(8, 5, 24, 0.98) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.40);
+  border-radius: 24px;
+  color: #ede9fe;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.66),
+    0 0 70px rgba(124, 58, 237, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.theme-infinito .modal-content,
+html.theme-infinito .modal-content-box {
+  padding: 30px 28px 26px;
+}
+
+html.theme-infinito .sdm {
+  max-height: 90vh;
+}
+
+html.theme-infinito .sdm__hero {
+  border-radius: 23px 23px 0 0;
+}
+
+html.theme-infinito .sdm__hero-img-wrap {
+  background: rgba(10, 6, 28, 0.55);
+  border-color: rgba(196, 181, 253, 0.24);
+  border-radius: 20px;
+}
+
+html.theme-infinito .sdm__name {
+  color: #ffffff;
+}
+
+html.theme-infinito .sdm__meta {
+  color: rgba(221, 214, 254, 0.78);
+}
+
+html.theme-infinito .sdm__card,
+html.theme-infinito .auth-modal__status-card,
+html.theme-infinito .auth-modal__link-section,
+html.theme-infinito .auth-modal__local-notice,
+html.theme-infinito .privacy-panel__content {
+  background: rgba(28, 18, 60, 0.62);
+  border: 1px solid rgba(139, 92, 246, 0.26);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+html.theme-infinito .sdm__card-label,
+html.theme-infinito .sdm__progress-title {
+  color: #c4b5fd;
+}
+
+html.theme-infinito .sdm__card-text,
+html.theme-infinito .auth-modal__status-text,
+html.theme-infinito .auth-modal__link-desc,
+html.theme-infinito .privacy-panel__texto {
+  color: rgba(226, 232, 240, 0.88);
+}
+
+html.theme-infinito .sdm__close,
+html.theme-infinito .modal-close-btn,
+html.theme-infinito .modal-close-icon,
+html.theme-infinito .privacy-panel__close,
+html.theme-infinito .install-prompt-close {
+  background: rgba(24, 15, 54, 0.78);
+  border: 1px solid rgba(139, 92, 246, 0.38);
+  color: #ede9fe;
+}
+
+html.theme-infinito .sdm__close:hover,
+html.theme-infinito .modal-close-btn:hover,
+html.theme-infinito .modal-close-icon:hover,
+html.theme-infinito .privacy-panel__close:hover,
+html.theme-infinito .install-prompt-close:hover {
+  background: rgba(124, 58, 237, 0.45);
+  border-color: rgba(196, 181, 253, 0.6);
+  color: #ffffff;
+}
+
+html.theme-infinito .auth-modal__input,
+html.theme-infinito .auth-modal__code {
+  background: rgba(12, 8, 32, 0.82);
+  border: 1px solid rgba(139, 92, 246, 0.34);
+  color: #f5f3ff;
+}
+
+html.theme-infinito .auth-modal__input:focus {
+  border-color: rgba(196, 181, 253, 0.7);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+}
+
+html.theme-infinito .btn-primary,
+html.theme-infinito .auth-modal__btn-submit {
+  background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+  color: #ffffff;
+  border-color: rgba(196, 181, 253, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 0 20px rgba(139, 92, 246, 0.32);
+}
+
+html.theme-infinito .btn-secondary,
+html.theme-infinito .auth-modal__btn-signout {
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(139, 92, 246, 0.36);
+  color: #ddd6fe;
+}
+
+html.theme-infinito .sdm__progress-track {
+  background: rgba(139, 92, 246, 0.20);
+}
+
+html.theme-infinito .sdm__progress-fill {
+  background: linear-gradient(90deg, #22d3ee 0%, #8b5cf6 60%, #f472b6 100%);
+}
+
+/* ==========================================================================
+   TRANSICION DE ENTRADA: grieta, esquirlas y portal galactico
+   Capa decorativa; la monta y desmonta InfinitoIntro.
+   ========================================================================== */
+
+.infinito-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: auto;
+  overflow: hidden;
+  background-color: #030109;
+  background-image:
+    radial-gradient(42% 36% at 24% 22%, rgba(124, 58, 237, 0.20) 0%, transparent 70%),
+    radial-gradient(40% 34% at 78% 30%, rgba(34, 211, 238, 0.14) 0%, transparent 70%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 1px, transparent 1.3px);
+  background-size: auto, auto, 173px 173px;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.infinito-intro__cracks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.infinito-intro__crack {
+  stroke: rgba(221, 214, 254, 0.98);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 3px rgba(139, 92, 246, 0.98));
+}
+
+.infinito-intro__crack--hot {
+  stroke: rgba(165, 243, 252, 0.98);
+  stroke-width: 1.15;
+  filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.95));
+}
+
+/* Esquirlas: triangulos a pantalla completa que vuelan hacia afuera. */
+.infinito-intro__shard {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(140deg, rgba(30, 20, 62, 0.96) 0%, rgba(8, 5, 22, 0.99) 62%, rgba(50, 24, 90, 0.92) 100%);
+  box-shadow: inset 0 0 60px rgba(139, 92, 246, 0.16);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.infinito-intro__shard:nth-child(1) { clip-path: polygon(0 0, 34% 0, 18% 46%, 0 58%); }
+.infinito-intro__shard:nth-child(2) { clip-path: polygon(34% 0, 66% 0, 54% 38%, 18% 46%); }
+.infinito-intro__shard:nth-child(3) { clip-path: polygon(66% 0, 100% 0, 100% 42%, 54% 38%); }
+.infinito-intro__shard:nth-child(4) { clip-path: polygon(0 58%, 18% 46%, 46% 72%, 0 100%); }
+.infinito-intro__shard:nth-child(5) { clip-path: polygon(18% 46%, 54% 38%, 62% 68%, 46% 72%); }
+.infinito-intro__shard:nth-child(6) { clip-path: polygon(54% 38%, 100% 42%, 100% 78%, 62% 68%); }
+.infinito-intro__shard:nth-child(7) { clip-path: polygon(0 100%, 46% 72%, 62% 68%, 30% 100%); }
+.infinito-intro__shard:nth-child(8) { clip-path: polygon(62% 68%, 100% 78%, 100% 100%, 30% 100%); }
+
+/* Portal: anillos, nucleo y estrellas girando. */
+.infinito-intro__portal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(78vmin, 780px);
+  height: min(78vmin, 780px);
+  margin-left: calc(min(78vmin, 780px) / -2);
+  margin-top: calc(min(78vmin, 780px) / -2);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.2) rotate(-28deg);
+}
+
+.infinito-intro__portal::before,
+.infinito-intro__portal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.infinito-intro__portal::before {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(221, 214, 254, 0.92) 8%,
+    rgba(139, 92, 246, 0.78) 20%,
+    rgba(34, 211, 238, 0.46) 36%,
+    rgba(76, 29, 149, 0.42) 52%,
+    rgba(9, 5, 28, 0) 70%
+  );
+  /* Sin box-shadow: en capas transformadas Chrome pinta su caja como una banda
+     rectangular sobre el portal. El degradado ya trae el resplandor. */
+}
+
+.infinito-intro__portal::after {
+  inset: 8%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 18deg,
+    rgba(255, 255, 255, 0.85) 42deg,
+    transparent 74deg 152deg,
+    rgba(103, 232, 249, 0.8) 188deg,
+    transparent 222deg 306deg,
+    rgba(244, 114, 182, 0.7) 336deg,
+    transparent 360deg
+  );
+  filter: blur(2px);
+  animation: inf-intro-spin 3.4s linear infinite;
+}
+
+.infinito-intro__stars {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1.6px, transparent 2px),
+    radial-gradient(circle, rgba(196, 181, 253, 0.8) 0 1.4px, transparent 2px);
+  background-size: 74px 74px, 119px 119px;
+  background-position: 0 0, 37px 53px;
+  opacity: 0.5;
+  animation: inf-intro-spin 9s linear infinite reverse;
+}
+
+@keyframes inf-intro-spin {
+  to { transform: rotate(360deg); }
+}
+
+.infinito-intro__flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, rgba(196, 181, 253, 0.85) 22%, rgba(139, 92, 246, 0.35) 46%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.motion-disabled .infinito-intro,
+html.motion-disabled .infinito-intro * {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-infinito .infinito-scene::after,
+  html.theme-infinito .infinito-intro__portal::after,
+  html.theme-infinito .infinito-intro__stars {
+    animation: none;
+  }
+}

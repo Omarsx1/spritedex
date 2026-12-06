@@ -36,15 +36,26 @@ test('development defaults on and still honours the stored override', () => {
 test('Cazatesoros wins over Fortnitemares when both are requested', () => {
   assert.deepEqual(
     resolveSeasonalTheme({ cazatesorosActive: true, fortnitemaresActive: true }),
-    { cazatesoros: true, fortnitemares: false }
+    { infinito: false, cazatesoros: true, fortnitemares: false }
   );
   assert.deepEqual(
     resolveSeasonalTheme({ cazatesorosActive: false, fortnitemaresActive: true }),
-    { cazatesoros: false, fortnitemares: true }
+    { infinito: false, cazatesoros: false, fortnitemares: true }
   );
   assert.deepEqual(
     resolveSeasonalTheme({ cazatesorosActive: false, fortnitemaresActive: false }),
-    { cazatesoros: false, fortnitemares: false }
+    { infinito: false, cazatesoros: false, fortnitemares: false }
+  );
+});
+
+test('Infinito wins over every other season, and suppresses the two older themes', () => {
+  assert.deepEqual(
+    resolveSeasonalTheme({ infinitoActive: true, cazatesorosActive: true, fortnitemaresActive: true }),
+    { infinito: true, cazatesoros: false, fortnitemares: false }
+  );
+  assert.deepEqual(
+    resolveSeasonalTheme({ infinitoActive: true, cazatesorosActive: false, fortnitemaresActive: false }),
+    { infinito: true, cazatesoros: false, fortnitemares: false }
   );
 });
 

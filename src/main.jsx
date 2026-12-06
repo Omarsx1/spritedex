@@ -2,28 +2,41 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import './styles/cazatesoros.css'
+import './styles/infinito.css'
 import './styles/cofres.css'
 import App from './App.jsx'
 import { ErrorBoundary } from './components/ErrorBoundary.jsx'
 import { LanguageProvider } from './i18n'
 import { applyCazatesorosTheme, resolveCazatesorosState, CAZATESOROS_STORAGE_KEY } from './config/cazatesoros'
+import { applyInfinitoTheme, resolveInfinitoState, INFINITO_STORAGE_KEY } from './config/infinito'
 import { safeStorage } from './utils/safeStorage'
 
-// Vista previa del tema Cazatesoros: activa por defecto en desarrollo; ?cazatesoros=0 la apaga.
-// En produccion nunca se aplica. El arranque de index.html ya la enciende antes del primer
-// pintado; esto mantiene el mismo estado cuando el bundle corre fuera de un host local.
+// Arranque del tema de temporada fuera del HTML: la clase la pone index.html antes
+// del primer pintado, y esto mantiene el mismo estado si el bundle corre solo.
+// Cada tema viste su generacion: Infinito la 4ª, Cazatesoros la 3ª.
 if (import.meta.env.DEV) {
-  let storedOverride = null
+  const genPedida = new URLSearchParams(location.search).get('gen')
+  let storedCazatesoros = null
+  let storedInfinito = null
   try {
-    storedOverride = safeStorage.getItem(CAZATESOROS_STORAGE_KEY)
+    storedCazatesoros = safeStorage.getItem(CAZATESOROS_STORAGE_KEY)
+    storedInfinito = safeStorage.getItem(INFINITO_STORAGE_KEY)
   } catch {
-    storedOverride = null
+    storedCazatesoros = null
+    storedInfinito = null
   }
-  applyCazatesorosTheme(resolveCazatesorosState({
+  const infinito = resolveInfinitoState({
     isDev: true,
     search: location.search,
-    storedOverride
-  }))
+    storedOverride: storedInfinito
+  }) && (!genPedida || genPedida === '4')
+  const cazatesoros = resolveCazatesorosState({
+    isDev: true,
+    search: location.search,
+    storedOverride: storedCazatesoros
+  }) && (!genPedida || genPedida === '3')
+  applyInfinitoTheme(infinito)
+  applyCazatesorosTheme(cazatesoros && !infinito)
 }
 
 createRoot(document.getElementById('root')).render(

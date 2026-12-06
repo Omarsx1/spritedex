@@ -36,6 +36,12 @@ test('la generacion 0 (todas) es valida y no es lo mismo que 1', () => {
   assert.equal(leerVista('?gen=1').gen, '1');
 });
 
+test('la 4ª generacion (Infinito) es valida y sobrevive a la URL', () => {
+  assert.equal(leerVista('?gen=4').gen, '4');
+  assert.equal(escribirVista({ gen: '4' }), '?gen=4');
+  assert.equal(leerVista(escribirVista({ gen: '4' })).gen, '4');
+});
+
 test('escribe solo lo que se sale de lo por defecto', () => {
   assert.equal(escribirVista(VISTA_POR_DEFECTO), '');
   assert.equal(escribirVista({ gen: '2', tema: 'all', vista: 'grid' }), '');
