@@ -678,8 +678,8 @@ html.theme-infinito .auth-modal__btn-signout {
   position: relative;
   z-index: 1;
   filter:
-    drop-shadow(0 0 8px rgba(139, 92, 246, 0.95))
-    drop-shadow(0 0 18px rgba(34, 211, 238, 0.45));
+    drop-shadow(0 0 8px rgba(59, 130, 246, 0.95))
+    drop-shadow(0 0 20px rgba(236, 72, 153, 0.55));
 }
 
 .infinito-max-wrap {
@@ -699,9 +699,9 @@ html.theme-infinito .auth-modal__btn-signout {
   pointer-events: none;
   border-radius: 50%;
   background:
-    radial-gradient(ellipse at 28% 50%, rgba(103, 232, 249, 0.42) 0%, transparent 56%),
-    radial-gradient(ellipse at 72% 50%, rgba(249, 168, 212, 0.38) 0%, transparent 56%),
-    radial-gradient(ellipse at 50% 50%, rgba(139, 92, 246, 0.34) 0%, transparent 70%);
+    radial-gradient(ellipse at 26% 50%, rgba(37, 99, 235, 0.55) 0%, transparent 58%),
+    radial-gradient(ellipse at 74% 50%, rgba(236, 72, 153, 0.50) 0%, transparent 58%),
+    radial-gradient(ellipse at 50% 50%, rgba(124, 58, 237, 0.36) 0%, transparent 70%);
   filter: blur(7px);
 }
 
