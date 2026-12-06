@@ -30,6 +30,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **S23.** The transition centrepiece is the infinity itself, not a circular portal: broad, soft pearl-white bands draw with a blue → violet → pink iridescence, a wide blurred aura, pastel blue/violet/pink filaments, a subtle hot core, a central starburst, coloured orbs inside each loop and a star halo. Colours follow the Infinito wordmark rather than the saturated red/magenta key art, and the sequence fully unmounts at the end.
 - **S24.** On screens up to 768 px the transition keeps the same silhouette with fewer GPU layers: the extra filaments are hidden, the SVG keeps one drop-shadow instead of three, the aura/orb/stage blurs are reduced, the star halo stops spinning, and the shards drop their filters. The GSAP timeline also skips the hidden strand tweens.
 - **S25.** The internal pages follow the Infinito language: Amigos (violet tabs, radar panel, inputs and send button), Ajustes (violet glass blocks, lavender titles, violet primary rows) and Compartir (violet control groups, segmented buttons, dropdowns, preview frame and actions, with the gold house palette overridden).
+- **S26.** The desktop and mobile search bars use the Flow-style capsule: dark pill, 42/50 px height, search icon on the left, and an animated cyan → indigo → violet → pink conic border beam that speeds up on focus. Reduced-motion turns the beam static.
 
 ## Tasks
 
@@ -54,6 +55,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 | T17 | S24, S9 | inline | done | — |
 | T18 | S7, S9 | inline | done | — |
 | T19 | S25, S9 | inline | done | — |
+| T20 | S26, S9 | inline | done | — |
 
 ## Log
 
