@@ -107,7 +107,7 @@ html.theme-infinito::after {
 html.theme-infinito .filtros-fuera {
   width: 100%;
   max-width: 1200px;
-  margin: 0 auto 6px;
+  margin: 0 auto 44px;
   padding: 0 24px;
   position: relative;
   z-index: 30;
@@ -115,30 +115,18 @@ html.theme-infinito .filtros-fuera {
 
 html.theme-infinito .filtros-fuera .filter-bar-container {
   margin-top: 0;
-  margin-bottom: 10px;
+  margin-bottom: 0;
 }
 
 @media (max-width: 768px) {
   html.theme-infinito .filtros-fuera {
     padding: 0 12px;
-    margin-bottom: 2px;
+    margin-bottom: 26px;
   }
 
   html.theme-infinito .filtros-fuera .filter-bar-container {
-    margin-bottom: 4px;
+    margin-bottom: 0;
   }
-}
-
-html.theme-infinito .filtros-fuera::before {
-  content: '';
-  position: absolute;
-  inset: -22px -10px;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(45% 100% at 18% 50%, rgba(34, 211, 238, 0.20) 0%, transparent 70%),
-    radial-gradient(45% 100% at 82% 50%, rgba(217, 70, 239, 0.18) 0%, transparent 70%);
-  filter: blur(16px);
 }
 
 /* ==========================================================================
