@@ -22,7 +22,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **S15.** The Infinito detail modal follows the SpriteHelp recap reference more closely: cosmic blue/violet hero, lavender glass inner panels, translucent variant tiles, rounded 26 px shell, and soft bottom fade into the body.
 - **S16.** On generation 4 the filter bar sits above the card container and outside it: status pills, search and controls float over the galaxy, while the glass panel below holds only the cards. Cazatesoros keeps its filters inside the parchment.
 - **S17.** A mastered generation-4 spirit replaces the five stars with a galactic infinity icon (46 px grid, 30 px list, 52 px mobile) surrounded by a static cosmic aura. Colours follow the Infinito Magisterial reference: electric blue on the left loop, violet in the middle, vivid magenta on the right loop. No particles and no animation.
-- **S18.** Generation-4 level markers use celestial bodies instead of stars: star (1), shooting star (2), comet (3), spiral galaxy (4) and black hole (5). Active markers light up cyan, blue, violet, pink and rose respectively; inactive markers stay faint. Generations 1-3 keep their stars, Sonic rings and gems.
+- **S18.** Generation-4 level markers use celestial bodies instead of stars: star (1), shooting star (2), comet (3), spiral galaxy (4) and black hole (5). Each icon uses gradient fills, highlights and a coloured glow so it reads with volume rather than as line art; inactive markers stay faint. Generations 1-3 keep their stars, Sonic rings and gems.
 
 ## Tasks
 
@@ -68,6 +68,8 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **L18 (user, verbatim):** "ok en lugar de estrellas para marcar el nivel, puedes colocar astros? cometas estrellas fugaces, galaxias algo así"
 - **L18 (resolution):** `AstroNivel` renders five celestial markers for generation 4: star, shooting star, comet, spiral galaxy and black hole. The three star rows (grid, list, mobile spotlight) use them; active ones take the cosmic palette and inactive ones stay faint. Maxed cards still swap the whole row for the infinity icon.
 - **L19 (verification, 2026-12-06):** Headless Chrome at 2x shows 20 astro markers across mastered/partial cards, the expected active colours, no stray gold stars in generation 4, and no console errors. `npm test` and `npm run build` pass.
+- **L20 (user, verbatim):** "pero que se vean más realistas"
+- **L20 (resolution):** The five astros were rebuilt with radial/linear gradients, bright cores, shaded tails and accretion glow. Active markers keep their per-level glow; inactive markers fade to 24% opacity. Verified at 2x on partial cards: star, shooting star, comet, spiral galaxy and black hole all read with volume.
 - **L13 (verification, 2026-12-06):** `npm test` 358/358 pass and `npm run build` succeeds; headless Chrome confirms `fuera: true`, `dentro: false`, no overlap on generation 4, and generation 3 keeps `fuera: false`, `dentro: true`.
 - **L11 (verification, 2026-12-06):** After the cleanup and modal refinement, `npm test` 358/358 pass (15 cofre tests removed with their feature), `npm run lint` reports only pre-existing warnings, and `npm run build` succeeds with 1110 pages and 1117 sitemap URLs (no `/cofres`). Headless Chrome: navbar computed background transparent, zero cofre links/icons, the `/cofres` URL renders the catalogue without chest UI, and the detail modal reports the cosmic hero, lavender panels, and 26 px shell with no console errors.
 

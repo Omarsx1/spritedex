@@ -650,48 +650,40 @@ html.theme-infinito .auth-modal__btn-signout {
 }
 
 /* ==========================================================================
-   NIVELES INFINITO: astros en vez de estrellas
+   NIVELES INFINITO: astros con volumen en vez de estrellas
    ========================================================================== */
 
 .star-btn.is-astro,
 .star-btn-sm.is-astro {
-  color: rgba(196, 181, 253, 0.22);
+  color: inherit;
 }
 
-.star-btn.is-astro:hover,
-.star-btn-sm.is-astro:hover {
-  color: #e0e7ff;
-  transform: scale(1.25);
+.star-btn.is-astro svg,
+.star-btn-sm.is-astro svg {
+  opacity: 0.24;
+  transition: opacity 0.16s ease, transform 0.16s ease;
 }
+
+.star-btn.is-astro:hover svg,
+.star-btn-sm.is-astro:hover svg {
+  opacity: 0.62;
+  transform: scale(1.08);
+}
+
+.star-btn.is-astro.active svg,
+.star-btn-sm.is-astro.active svg {
+  opacity: 1;
+}
+
+.star-btn.is-astro.astro-1 { --astro-glow: rgba(125, 211, 252, 0.85); }
+.star-btn.is-astro.astro-2 { --astro-glow: rgba(96, 165, 250, 0.85); }
+.star-btn.is-astro.astro-3 { --astro-glow: rgba(103, 232, 249, 0.85); }
+.star-btn.is-astro.astro-4 { --astro-glow: rgba(216, 180, 254, 0.85); }
+.star-btn.is-astro.astro-5 { --astro-glow: rgba(240, 171, 252, 0.85); }
 
 .star-btn.is-astro.active,
 .star-btn-sm.is-astro.active {
-  filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.55));
-}
-
-.star-btn.is-astro.astro-1.active,
-.star-btn-sm.is-astro.astro-1.active {
-  color: #67e8f9;
-}
-
-.star-btn.is-astro.astro-2.active,
-.star-btn-sm.is-astro.astro-2.active {
-  color: #60a5fa;
-}
-
-.star-btn.is-astro.astro-3.active,
-.star-btn-sm.is-astro.astro-3.active {
-  color: #a78bfa;
-}
-
-.star-btn.is-astro.astro-4.active,
-.star-btn-sm.is-astro.astro-4.active {
-  color: #f472b6;
-}
-
-.star-btn.is-astro.astro-5.active,
-.star-btn-sm.is-astro.astro-5.active {
-  color: #f9a8d4;
+  filter: drop-shadow(0 0 5px var(--astro-glow, rgba(139, 92, 246, 0.7)));
 }
 
 /* ==========================================================================
