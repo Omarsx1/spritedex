@@ -4,6 +4,7 @@ import gsap from 'gsap';
 
 import { INFINITO_CLASS, INFINITO_INTRO_KEY } from '../config/infinito';
 import { leerAnimaciones } from '../utils/animaciones';
+import { safeStorage } from '../utils/safeStorage';
 
 // Esquirlas: ocho triangulos que cubren la pantalla y salen despedidos.
 const ESQUIRLAS = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -29,10 +30,11 @@ function introHabilitada() {
   const params = new URLSearchParams(window.location.search || '');
   if (params.get('infinito-intro') === '0') return false;
 
-  // Una sola vez por sesion: recargar no repite la cinematica.
+  // Una sola vez por navegador: localStorage sobrevive a recargas, pestanas
+  // nuevas y reinicios hasta que el usuario borre los datos del sitio.
   try {
-    if (sessionStorage.getItem(INFINITO_INTRO_KEY) === '1') return false;
-    sessionStorage.setItem(INFINITO_INTRO_KEY, '1');
+    if (safeStorage.getItem(INFINITO_INTRO_KEY) === '1') return false;
+    safeStorage.setItem(INFINITO_INTRO_KEY, '1');
   } catch {
     // Storage bloqueado: se permite una vez por montaje.
   }
