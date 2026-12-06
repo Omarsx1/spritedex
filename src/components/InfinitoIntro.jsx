@@ -89,6 +89,7 @@ export function InfinitoIntro() {
       const infinito = root.querySelector('.infinito-intro__infinity-stage');
       const trazos = root.querySelectorAll('.infinito-intro__infinity-trazo');
       const trazoCaliente = root.querySelector('.infinito-intro__infinity-hot');
+      const estallido = root.querySelector('.infinito-intro__infinity-burst');
       const flash = root.querySelector('.infinito-intro__flash');
       const ancho = window.innerWidth || 1200;
       const alto = window.innerHeight || 800;
@@ -106,6 +107,7 @@ export function InfinitoIntro() {
 
       gsap.set(esquirlas, { autoAlpha: 0 });
       gsap.set(infinito, { autoAlpha: 0 });
+      gsap.set(estallido, { autoAlpha: 0, scale: 0.3 });
       gsap.set(root, { autoAlpha: 0 });
 
       const lineaLuz = gsap.timeline({
@@ -147,6 +149,12 @@ export function InfinitoIntro() {
           [...trazos, trazoCaliente].filter(Boolean),
           { strokeDashoffset: 0, duration: 1.25, stagger: 0.1, ease: 'power2.inOut' },
           0.92
+        )
+        .fromTo(
+          estallido,
+          { autoAlpha: 0, scale: 0.3 },
+          { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'power2.out' },
+          1.05
         )
         .fromTo(
           flash,
@@ -191,19 +199,33 @@ export function InfinitoIntro() {
                 <feGaussianBlur stdDeviation="1.4" />
               </filter>
             </defs>
+            <path className="infinito-intro__infinity-glow" d={INFINITO_PATH} />
             <path
-              className="infinito-intro__infinity-glow"
+              className="infinito-intro__infinity-trazo infinito-intro__infinity-strand infinito-intro__infinity-strand--red"
               d={INFINITO_PATH}
+              transform="translate(0 0.55)"
             />
             <path
-              className="infinito-intro__infinity-trazo"
+              className="infinito-intro__infinity-trazo infinito-intro__infinity-strand infinito-intro__infinity-strand--pink"
               d={INFINITO_PATH}
+              transform="translate(0 0.28)"
             />
             <path
-              className="infinito-intro__infinity-hot"
+              className="infinito-intro__infinity-trazo infinito-intro__infinity-strand infinito-intro__infinity-strand--blue"
               d={INFINITO_PATH}
+              transform="translate(0 -0.28)"
             />
+            <path
+              className="infinito-intro__infinity-trazo infinito-intro__infinity-strand infinito-intro__infinity-strand--red"
+              d={INFINITO_PATH}
+              transform="translate(0 -0.55)"
+            />
+            <path className="infinito-intro__infinity-trazo" d={INFINITO_PATH} />
+            <path className="infinito-intro__infinity-hot" d={INFINITO_PATH} />
           </svg>
+          <span className="infinito-intro__infinity-orb infinito-intro__infinity-orb--left" aria-hidden="true" />
+          <span className="infinito-intro__infinity-orb infinito-intro__infinity-orb--right" aria-hidden="true" />
+          <span className="infinito-intro__infinity-burst" aria-hidden="true" />
         </div>
       </div>
       <svg

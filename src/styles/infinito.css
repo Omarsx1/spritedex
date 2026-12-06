@@ -944,11 +944,12 @@ html.motion-disabled .infinito-max {
   overflow: hidden;
   background-color: #030109;
   background-image:
-    radial-gradient(46% 40% at 28% 26%, rgba(124, 58, 237, 0.34) 0%, transparent 70%),
-    radial-gradient(40% 36% at 74% 66%, rgba(236, 72, 153, 0.24) 0%, transparent 72%),
-    radial-gradient(52% 46% at 50% 50%, rgba(34, 211, 238, 0.10) 0%, transparent 76%),
+    radial-gradient(48% 42% at 22% 18%, rgba(147, 51, 234, 0.48) 0%, transparent 70%),
+    radial-gradient(42% 38% at 82% 24%, rgba(236, 72, 153, 0.34) 0%, transparent 72%),
+    radial-gradient(46% 40% at 76% 82%, rgba(124, 58, 237, 0.38) 0%, transparent 72%),
+    radial-gradient(40% 36% at 24% 78%, rgba(59, 130, 246, 0.28) 0%, transparent 72%),
     url('/estrellas-infinito.svg');
-  background-size: auto, auto, auto, cover;
+  background-size: auto, auto, auto, auto, cover;
   background-repeat: no-repeat;
   visibility: hidden;
   opacity: 0;
@@ -1062,18 +1063,103 @@ html.motion-disabled .infinito-max {
 
 .infinito-intro__infinity-glow {
   stroke: rgba(139, 92, 246, 0.55);
-  stroke-width: 3.6;
-  filter: blur(7px);
+  stroke-width: 5;
+  filter: blur(9px);
 }
 
 .infinito-intro__infinity-trazo {
   stroke: url(#infinito-intro-grad);
-  stroke-width: 1.5;
+  stroke-width: 1.05;
+}
+
+.infinito-intro__infinity-strand {
+  stroke-width: 0.9;
+  filter: blur(0.35px);
+}
+
+.infinito-intro__infinity-strand--red {
+  stroke: #ff3b5c;
+  opacity: 0.55;
+}
+
+.infinito-intro__infinity-strand--pink {
+  stroke: #ff2d9b;
+  opacity: 0.78;
+}
+
+.infinito-intro__infinity-strand--blue {
+  stroke: #38bdf8;
+  opacity: 0.78;
 }
 
 .infinito-intro__infinity-hot {
-  stroke: rgba(255, 255, 255, 0.92);
-  stroke-width: 0.42;
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 0.34;
+}
+
+/* Interior de cada orbita: bruma azul y rosa, como los biomas del key art. */
+.infinito-intro__infinity-orb {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 30%;
+  height: 64%;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  filter: blur(18px);
+}
+
+.infinito-intro__infinity-orb--left {
+  left: 17%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.50) 0%, rgba(59, 130, 246, 0.22) 48%, transparent 72%);
+}
+
+.infinito-intro__infinity-orb--right {
+  right: 17%;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.46) 0%, rgba(168, 85, 247, 0.22) 48%, transparent 72%);
+}
+
+/* Estallido central: nucleo blanco con rayos. */
+.infinito-intro__infinity-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: 22%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: radial-gradient(circle, #ffffff 0 5%, #dbeafe 10%, rgba(147, 197, 253, 0.75) 22%, rgba(96, 165, 250, 0.30) 38%, transparent 64%);
+  mix-blend-mode: screen;
+  filter: blur(1px);
+}
+
+.infinito-intro__infinity-burst::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 8deg,
+    rgba(255, 255, 255, 0.55) 12deg,
+    transparent 18deg 42deg,
+    rgba(191, 219, 254, 0.40) 46deg,
+    transparent 52deg 88deg,
+    rgba(255, 255, 255, 0.45) 94deg,
+    transparent 100deg 128deg,
+    rgba(244, 114, 182, 0.35) 132deg,
+    transparent 138deg 180deg,
+    rgba(255, 255, 255, 0.35) 186deg,
+    transparent 192deg 230deg,
+    rgba(147, 197, 253, 0.35) 236deg,
+    transparent 242deg 290deg,
+    rgba(255, 255, 255, 0.40) 296deg,
+    transparent 302deg 360deg
+  );
+  mask-image: radial-gradient(circle, #000 0 32%, transparent 68%);
+  -webkit-mask-image: radial-gradient(circle, #000 0 32%, transparent 68%);
 }
 
 @keyframes inf-intro-spin {
