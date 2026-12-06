@@ -2,6 +2,7 @@ import React, { useState, useRef, useMemo, useCallback, useEffect, memo } from '
 import { fireConfetti } from '../utils/confetti';
 import { ChevronsLeft } from 'lucide-react';
 import { GemaNivel } from './icons/GemaNivel';
+import { InfinitoMax } from './icons/InfinitoMax';
 import { cofreMaxDe } from '../utils/cofreMax';
 import { Lock } from 'lucide-react';
 import { getSpriteCardStyle, getRarityInfo, pickName, tinteInterior, tinteDeTemporada } from '../data/spritesData';
@@ -454,6 +455,17 @@ function FamilySpotlightRow({
                   style={isFriendView ? { pointerEvents: 'none' } : {}}
                 >
                   <img src={cofreMaxDe(sprite.id)} alt={t('carta.maxeado')} width={48} height={48} decoding="async" />
+                </button>
+              ) : isOwned && isMastered && sprite.gen === 4 ? (
+                <button
+                  type="button"
+                  className="card-level-infinito ms-infinito"
+                  onClick={(e) => handleLevelClick(e, 4)}
+                  title={t('carta.bajarANivel', { n: 4 })}
+                  aria-label={t('carta.bajarANivel', { n: 4 })}
+                  style={isFriendView ? { pointerEvents: 'none' } : {}}
+                >
+                  <InfinitoMax size={40} />
                 </button>
               ) : isOwned ? (
                 <div

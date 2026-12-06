@@ -650,6 +650,82 @@ html.theme-infinito .auth-modal__btn-signout {
 }
 
 /* ==========================================================================
+   MAX INFINITO: el infinito galactico reemplaza las cinco estrellas
+   ========================================================================== */
+
+.card-level-infinito,
+.list-level-infinito {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  line-height: 0;
+  border-radius: 10px;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.card-level-infinito:hover,
+.list-level-infinito:hover {
+  transform: scale(1.08);
+}
+
+.infinito-max {
+  display: block;
+  position: relative;
+  z-index: 1;
+  filter:
+    drop-shadow(0 0 8px rgba(139, 92, 246, 0.95))
+    drop-shadow(0 0 18px rgba(34, 211, 238, 0.45));
+}
+
+.infinito-max-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+/* Polvo galactico: puntos de luz alrededor del infinito. */
+.infinito-max-dust {
+  position: absolute;
+  inset: -55% -42%;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 9% 32%, #ffffff 0 1px, transparent 1.7px),
+    radial-gradient(circle at 24% 9%, #a5f3fc 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 38% 78%, #c4b5fd 0 1.1px, transparent 1.8px),
+    radial-gradient(circle at 55% 12%, #ffffff 0 0.9px, transparent 1.6px),
+    radial-gradient(circle at 68% 88%, #f9a8d4 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 82% 26%, #a5f3fc 0 1px, transparent 1.7px),
+    radial-gradient(circle at 94% 62%, #ffffff 0 1.1px, transparent 1.8px),
+    radial-gradient(circle at 15% 82%, #f9a8d4 0 0.9px, transparent 1.6px);
+  opacity: 0.85;
+}
+
+/* Neblina suave detras del trazo. */
+.infinito-max-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -30% -18%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.34) 0%, rgba(34, 211, 238, 0.14) 45%, transparent 72%);
+  filter: blur(5px);
+}
+
+html.motion-disabled .infinito-max,
+html.motion-disabled .infinito-max-dust {
+  filter: none;
+}
+
+/* ==========================================================================
    TRANSICION DE ENTRADA: grieta, esquirlas y portal galactico
    Capa decorativa; la monta y desmonta InfinitoIntro.
    ========================================================================== */

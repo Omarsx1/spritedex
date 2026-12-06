@@ -2,6 +2,7 @@ import React, { memo } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import { Lock } from 'lucide-react';
 import { GemaNivel } from './icons/GemaNivel';
+import { InfinitoMax } from './icons/InfinitoMax';
 import { cofreMaxDe } from '../utils/cofreMax';
 import { RARITIES, getSpriteCardStyle, getRarityInfo, pickName, tinteDeTemporada } from '../data/spritesData';
 import { t } from '../i18n';
@@ -146,7 +147,17 @@ function SpriteCardBase({
           ) : (
             <>
               {isOwned && !isFriendView && (
-                (isMastered && sprite.gen === 3) ? (
+                (isMastered && sprite.gen === 4) ? (
+                  <button
+                    type="button"
+                    className="list-level-infinito"
+                    onClick={(e) => handleLevelClick(e, 4)}
+                    title={t('carta.bajarANivel', { n: 4 })}
+                    aria-label={t('carta.bajarANivel', { n: 4 })}
+                  >
+                    <InfinitoMax size={24} />
+                  </button>
+                ) : (isMastered && sprite.gen === 3) ? (
                   <button
                     type="button"
                     className="list-level-cofre"
@@ -313,6 +324,17 @@ function SpriteCardBase({
           <Lock size={13} />
           <span>{t('carta.noLanzado')}</span>
         </div>
+      ) : isOwned && isMastered && sprite.gen === 4 ? (
+        <button
+          type="button"
+          className="card-level-infinito"
+          onClick={(e) => handleLevelClick(e, 4)}
+          title={t('carta.bajarANivel', { n: 4 })}
+          aria-label={t('carta.bajarANivel', { n: 4 })}
+          style={isFriendView ? { pointerEvents: 'none' } : {}}
+        >
+          <InfinitoMax size={34} />
+        </button>
       ) : isOwned && isMastered && sprite.gen === 3 ? (
         <button
           type="button"
