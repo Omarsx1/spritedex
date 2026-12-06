@@ -21,7 +21,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **S14.** The Infinito navbar has no background bar: transparent surface, no border, shadow, or blur. The chest counter page, its route, its nav shortcut, the Pirate Token asset, and their tests are removed.
 - **S15.** The Infinito detail modal follows the SpriteHelp recap reference more closely: cosmic blue/violet hero, lavender glass inner panels, translucent variant tiles, rounded 26 px shell, and soft bottom fade into the body.
 - **S16.** On generation 4 the filter bar sits above the card container and outside it: status pills, search and controls float over the galaxy, while the glass panel below holds only the cards. Cazatesoros keeps its filters inside the parchment.
-- **S17.** A mastered generation-4 spirit replaces the five stars with a galactic infinity icon that radiates static star dust. The icon keeps the previous size and the dust does not animate.
+- **S17.** A mastered generation-4 spirit replaces the five stars with a galactic infinity icon (46 px grid, 30 px list, 52 px mobile) surrounded by a static cosmic aura. No particles and no animation.
 
 ## Tasks
 
@@ -58,6 +58,9 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **L12 (resolution):** Generation 4 renders the filter bar in a `.filtros-fuera` wrapper before `<main class="main-content">`; the glass panel starts below it. Generations 1-3 keep the filter bar inside their own surface. Desktop 1440 px: filters bottom 856.6, panel top 874.6, no overlap; mobile 390 px has no overflow.
 - **L14 (user, verbatim):** "regresa el tamaño al que estaba, pero el polvo galactico que no sea animado"
 - **L14 (resolution):** The infinity icon returns to its original sizes (34 px grid, 24 px list, 40 px mobile). The surrounding star dust stays visible but static; the pulse animation and its keyframes were removed.
+- **L15 (user, verbatim):** "[Image 1] mejor quita esos puntos y colocale un aura"
+- **L15 (resolution):** The dust particles were removed and replaced by a static radial aura with a faint halo ring. The user then asked to grow the icon a little more, so it now renders at 46 px grid, 30 px list and 52 px mobile.
+- **L16 (verification, 2026-12-06):** Headless Chrome shows zero dust nodes and the aura gradients active; the mastered Nox card renders the infinity with aura at the new sizes. `npm test` stays green and `npm run build` succeeds.
 - **L13 (verification, 2026-12-06):** `npm test` 358/358 pass and `npm run build` succeeds; headless Chrome confirms `fuera: true`, `dentro: false`, no overlap on generation 4, and generation 3 keeps `fuera: false`, `dentro: true`.
 - **L11 (verification, 2026-12-06):** After the cleanup and modal refinement, `npm test` 358/358 pass (15 cofre tests removed with their feature), `npm run lint` reports only pre-existing warnings, and `npm run build` succeeds with 1110 pages and 1117 sitemap URLs (no `/cofres`). Headless Chrome: navbar computed background transparent, zero cofre links/icons, the `/cofres` URL renders the catalogue without chest UI, and the detail modal reports the cosmic hero, lavender panels, and 26 px shell with no console errors.
 

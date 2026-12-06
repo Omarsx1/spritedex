@@ -690,38 +690,37 @@ html.theme-infinito .auth-modal__btn-signout {
   isolation: isolate;
 }
 
-/* Polvo galactico: puntos de luz alrededor del infinito. */
-.infinito-max-dust {
-  position: absolute;
-  inset: -55% -42%;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 9% 32%, #ffffff 0 1px, transparent 1.7px),
-    radial-gradient(circle at 24% 9%, #a5f3fc 0 1.2px, transparent 1.9px),
-    radial-gradient(circle at 38% 78%, #c4b5fd 0 1.1px, transparent 1.8px),
-    radial-gradient(circle at 55% 12%, #ffffff 0 0.9px, transparent 1.6px),
-    radial-gradient(circle at 68% 88%, #f9a8d4 0 1.2px, transparent 1.9px),
-    radial-gradient(circle at 82% 26%, #a5f3fc 0 1px, transparent 1.7px),
-    radial-gradient(circle at 94% 62%, #ffffff 0 1.1px, transparent 1.8px),
-    radial-gradient(circle at 15% 82%, #f9a8d4 0 0.9px, transparent 1.6px);
-  opacity: 0.85;
-}
-
-/* Neblina suave detras del trazo. */
+/* Aura galactica: halo suave alrededor del infinito, sin particulas. */
 .infinito-max-wrap::before {
   content: '';
   position: absolute;
-  inset: -30% -18%;
+  inset: -62% -34%;
   z-index: 0;
   pointer-events: none;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.34) 0%, rgba(34, 211, 238, 0.14) 45%, transparent 72%);
-  filter: blur(5px);
+  background:
+    radial-gradient(ellipse at 28% 50%, rgba(103, 232, 249, 0.42) 0%, transparent 56%),
+    radial-gradient(ellipse at 72% 50%, rgba(249, 168, 212, 0.38) 0%, transparent 56%),
+    radial-gradient(ellipse at 50% 50%, rgba(139, 92, 246, 0.34) 0%, transparent 70%);
+  filter: blur(7px);
 }
 
-html.motion-disabled .infinito-max,
-html.motion-disabled .infinito-max-dust {
+/* Filo tenue del aura, para que se lea como un halo y no como una mancha. */
+.infinito-max-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -24% -14%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 181, 253, 0.20);
+  box-shadow:
+    0 0 16px rgba(139, 92, 246, 0.28),
+    inset 0 0 12px rgba(103, 232, 249, 0.16);
+  filter: blur(2.5px);
+}
+
+html.motion-disabled .infinito-max {
   filter: none;
 }
 

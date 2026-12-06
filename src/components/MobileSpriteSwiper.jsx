@@ -465,7 +465,7 @@ function FamilySpotlightRow({
                   aria-label={t('carta.bajarANivel', { n: 4 })}
                   style={isFriendView ? { pointerEvents: 'none' } : {}}
                 >
-                  <InfinitoMax size={40} />
+                  <InfinitoMax size={52} />
                 </button>
               ) : isOwned ? (
                 <div

@@ -155,7 +155,7 @@ function SpriteCardBase({
                     title={t('carta.bajarANivel', { n: 4 })}
                     aria-label={t('carta.bajarANivel', { n: 4 })}
                   >
-                    <InfinitoMax size={24} />
+                    <InfinitoMax size={30} />
                   </button>
                 ) : (isMastered && sprite.gen === 3) ? (
                   <button
@@ -333,7 +333,7 @@ function SpriteCardBase({
           aria-label={t('carta.bajarANivel', { n: 4 })}
           style={isFriendView ? { pointerEvents: 'none' } : {}}
         >
-          <InfinitoMax size={34} />
+          <InfinitoMax size={46} />
         </button>
       ) : isOwned && isMastered && sprite.gen === 3 ? (
         <button

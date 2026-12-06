@@ -44,7 +44,6 @@ export function InfinitoMax({ size = 28, className = '' }) {
         <circle cx="44.5" cy="6.5" r="1.15" fill="#ffffff" opacity="0.92" />
         <circle cx="8" cy="23.5" r="0.85" fill="#a5f3fc" opacity="0.9" />
       </svg>
-      <span className="infinito-max-dust" />
     </span>
   );
 }
