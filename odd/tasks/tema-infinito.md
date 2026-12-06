@@ -28,7 +28,8 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **S21.** On generation 4 the mobile bottom bar shows the galactic infinity icon in the Inicio slot instead of the Cazatesoros skull. Generation 3 keeps the skull.
 - **S22.** Development builds show a temporary sparkle button in the top navbar (generation 4 only) that replays the Infinito transition on demand. It bypasses the once-per-session flag but still respects reduced motion and the animation setting. Production builds never render it.
 - **S23.** The transition centrepiece is the infinity itself, not a circular portal: broad, soft pearl-white bands draw with a blue → violet → pink iridescence, a wide blurred aura, pastel blue/violet/pink filaments, a subtle hot core, a central starburst, coloured orbs inside each loop and a star halo. Colours follow the Infinito wordmark rather than the saturated red/magenta key art, and the sequence fully unmounts at the end.
-- **S24.** On screens up to 768 px the transition keeps the same silhouette with fewer GPU layers: the extra filaments are hidden, the SVG keeps one drop-shadow instead of three, the aura/orb/stage blurs are reduced, the star halo stops spinning, and the shards/cracks drop their filters. The GSAP timeline also skips the hidden strand tweens.
+- **S24.** On screens up to 768 px the transition keeps the same silhouette with fewer GPU layers: the extra filaments are hidden, the SVG keeps one drop-shadow instead of three, the aura/orb/stage blurs are reduced, the star halo stops spinning, and the shards drop their filters. The GSAP timeline also skips the hidden strand tweens.
+- **S25.** The internal pages follow the Infinito language: Amigos (violet tabs, radar panel, inputs and send button), Ajustes (violet glass blocks, lavender titles, violet primary rows) and Compartir (violet control groups, segmented buttons, dropdowns, preview frame and actions, with the gold house palette overridden).
 
 ## Tasks
 
@@ -52,6 +53,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 | T16 | S23, S9 | inline | done | — |
 | T17 | S24, S9 | inline | done | — |
 | T18 | S7, S9 | inline | done | — |
+| T19 | S25, S9 | inline | done | — |
 
 ## Log
 
