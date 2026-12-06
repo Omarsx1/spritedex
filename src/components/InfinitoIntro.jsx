@@ -5,18 +5,6 @@ import gsap from 'gsap';
 import { INFINITO_CLASS, INFINITO_INTRO_KEY } from '../config/infinito';
 import { leerAnimaciones } from '../utils/animaciones';
 
-// La grieta se dibuja en un viewBox 0..100 estirado a pantalla completa.
-const GRIETAS = [
-  'M50 50 L44 32 L47 18 L41 4',
-  'M50 50 L62 38 L70 26 L84 18',
-  'M50 50 L68 56 L82 52 L98 60',
-  'M50 50 L58 68 L54 82 L64 98',
-  'M50 50 L36 62 L22 58 L4 66',
-  'M50 50 L32 42 L18 44 L2 34',
-  'M50 50 L52 34 L64 10',
-  'M50 50 L46 66 L28 84 L18 98'
-];
-
 // Esquirlas: ocho triangulos que cubren la pantalla y salen despedidos.
 const ESQUIRLAS = [0, 1, 2, 3, 4, 5, 6, 7];
 
@@ -78,15 +66,9 @@ export function InfinitoIntro() {
 
     const root = rootRef.current;
     const ctx = gsap.context(() => {
-      const grietas = root.querySelectorAll('.infinito-intro__crack');
-      grietas.forEach((trazo) => {
-        const largo = typeof trazo.getTotalLength === 'function' ? trazo.getTotalLength() : 160;
-        trazo.style.strokeDasharray = String(largo);
-        trazo.style.strokeDashoffset = String(largo);
-      });
-
       const esquirlas = root.querySelectorAll('.infinito-intro__shard');
       const infinito = root.querySelector('.infinito-intro__infinity-stage');
+      const chispa = root.querySelector('.infinito-intro__spark');
       const trazos = [...root.querySelectorAll('.infinito-intro__infinity-trazo')]
         .filter((trazo) => getComputedStyle(trazo).display !== 'none');
       const trazoCaliente = root.querySelector('.infinito-intro__infinity-hot');
@@ -108,6 +90,7 @@ export function InfinitoIntro() {
 
       gsap.set(esquirlas, { autoAlpha: 0 });
       gsap.set(infinito, { autoAlpha: 0 });
+      gsap.set(chispa, { autoAlpha: 0, scale: 0 });
       gsap.set(estallido, { autoAlpha: 0, scale: 0.3 });
       gsap.set(root, { autoAlpha: 0 });
 
@@ -117,7 +100,13 @@ export function InfinitoIntro() {
 
       lineaLuz
         .to(root, { autoAlpha: 1, duration: 0.12, ease: 'none' }, 0)
-        .to(grietas, { strokeDashoffset: 0, duration: 0.5, stagger: 0.035, ease: 'power2.out' }, 0.05)
+        .fromTo(
+          chispa,
+          { autoAlpha: 0, scale: 0 },
+          { autoAlpha: 1, scale: 1, duration: 0.35, ease: 'power2.out' },
+          0.12
+        )
+        .to(chispa, { scale: 7, autoAlpha: 0, duration: 0.32, ease: 'power2.in' }, 0.5)
         // El golpe: la pantalla entera vibra cuando la grieta llega al borde.
         .to(root, { x: 7, y: -6, duration: 0.055, repeat: 5, yoyo: true, ease: 'none' }, 0.62)
         .set(root, { x: 0, y: 0 })
@@ -179,6 +168,7 @@ export function InfinitoIntro() {
       {ESQUIRLAS.map((i) => (
         <span className="infinito-intro__shard" key={`esquirla-${i}`} />
       ))}
+      <span className="infinito-intro__spark" aria-hidden="true" />
       <div className="infinito-intro__infinity">
         <div className="infinito-intro__infinity-stage">
           <span className="infinito-intro__infinity-stars" aria-hidden="true" />
@@ -229,23 +219,6 @@ export function InfinitoIntro() {
           <span className="infinito-intro__infinity-burst" aria-hidden="true" />
         </div>
       </div>
-      <svg
-        className="infinito-intro__cracks"
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        focusable="false"
-      >
-        {GRIETAS.map((d, i) => (
-          <path
-            key={`grieta-${i}`}
-            className={
-              'infinito-intro__crack' + (i % 3 === 0 ? ' infinito-intro__crack--hot' : '')
-            }
-            d={d}
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-      </svg>
       <span className="infinito-intro__flash" />
     </div>,
     document.body
