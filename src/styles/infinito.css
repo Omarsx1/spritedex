@@ -641,16 +641,60 @@ html.theme-infinito .mobile-glass-search-pill {
   overflow: hidden;
   border-radius: 9999px;
   background:
-    radial-gradient(130% 160% at 50% -65%, rgba(255, 255, 255, 0.28) 0%, rgba(196, 181, 253, 0.14) 34%, transparent 64%),
-    radial-gradient(70% 130% at 10% 50%, rgba(103, 232, 249, 0.10) 0%, transparent 70%),
-    radial-gradient(70% 130% at 90% 50%, rgba(244, 114, 182, 0.10) 0%, transparent 70%),
+    radial-gradient(130% 160% at 50% -65%, rgba(255, 255, 255, 0.22) 0%, rgba(196, 181, 253, 0.10) 34%, transparent 64%),
     #171126;
   border: none;
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 22px 34px -22px rgba(224, 231, 255, 0.38),
-    inset 0 -18px 30px -26px rgba(139, 92, 246, 0.32);
+    inset 0 22px 34px -22px rgba(224, 231, 255, 0.35);
+}
+
+@keyframes inf-search-travel {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Aura interior que recorre la capsula, sin borde: un arco de color difuminado. */
+html.theme-infinito .filter-search-box::before,
+html.theme-infinito .mobile-glass-search-pill::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 230%;
+  aspect-ratio: 1;
+  z-index: -2;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 52%,
+    rgba(255, 50, 100, 0.20) 58%,
+    rgb(255, 50, 100) 66%,
+    rgb(40, 140, 255) 74%,
+    rgb(50, 200, 80) 81%,
+    rgb(255, 120, 40) 88%,
+    rgb(240, 50, 180) 94%,
+    transparent 100%
+  );
+  filter: blur(20px);
+  opacity: 0.55;
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: inf-search-travel 3.4s linear infinite;
+  will-change: transform;
+}
+
+/* Velo oscuro encima del aura: mantiene el texto legible sin tapar el brillo. */
+html.theme-infinito .filter-search-box::after,
+html.theme-infinito .mobile-glass-search-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(140% 180% at 50% -70%, rgba(255, 255, 255, 0.16) 0%, transparent 58%),
+    rgba(13, 9, 30, 0.28);
 }
 
 html.theme-infinito .filter-search-box {
@@ -659,13 +703,18 @@ html.theme-infinito .filter-search-box {
   gap: 10px;
 }
 
+html.theme-infinito .filter-search-box:focus-within::before,
+html.theme-infinito .mobile-glass-search-pill.is-focused::before {
+  animation-duration: 1.8s;
+  opacity: 0.75;
+}
+
 html.theme-infinito .filter-search-box:focus-within,
 html.theme-infinito .mobile-glass-search-pill.is-focused {
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.55),
     0 0 20px rgba(139, 92, 246, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 46px rgba(139, 92, 246, 0.12);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 html.theme-infinito .filter-search-box .search-icon {
@@ -716,6 +765,13 @@ html.theme-infinito .mobile-glass-search-input::placeholder {
 html.theme-infinito .mobile-glass-clear-btn {
   background: rgba(139, 92, 246, 0.18);
   color: #ede9fe;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-infinito .filter-search-box::before,
+  html.theme-infinito .mobile-glass-search-pill::before {
+    animation: none;
+  }
 }
 
 /* ==========================================================================
