@@ -17,6 +17,12 @@ export const GEN_3_FAMILIES = new Set([
   'piratecalamari', 'whitetiger', 'daffodilchurn', 'yortmelee'
 ]);
 
+// Familias que llegan con la temporada Infinito (Chapter 8 Season 1): 4ª generacion.
+export const GEN_4_FAMILIES = new Set([
+  'nox', 'bookwyrm', 'triage', 'motorhead', 'burdee',
+  'forageable', 'knight', 'commando', 'assassin', 'infinity'
+]);
+
 export const PARENT_TO_FAMILY = {
   water: 'water',
   earth: 'earth',
@@ -76,7 +82,20 @@ export const PARENT_TO_FAMILY = {
   piratecalamari: 'piratecalamari',
   whitetiger: 'whitetiger',
   daffodilchurn: 'daffodilchurn',
-  yortmelee: 'yortmelee'
+  yortmelee: 'yortmelee',
+  // Familias de la temporada Infinito (Chapter 8 Season 1).
+  nox: 'nox',
+  bookwyrm: 'bookwyrm',
+  triage: 'triage',
+  motorhead: 'motorhead',
+  burdee: 'burdee',
+  forageable: 'forageable',
+  knight: 'knight',
+  commando: 'commando',
+  assassin: 'assassin',
+  infinity: 'infinity',
+  // Codename de Batman que fortnite.gg usa en la temporada Infinito.
+  fossilmeal: 'batman'
 };
 
 export const VARIANT_TO_THEME = {
@@ -102,7 +121,11 @@ export const VARIANT_TO_THEME = {
   gem: 'Gem',
   quack: 'Quack',
   cursed: 'cursed',
-  jeweled: 'jeweled'
+  jeweled: 'jeweled',
+  i: 'Infinite',
+  infinite: 'Infinite',
+  specialevent: 'Out of Time',
+  'out of time': 'Out of Time'
 };
 
 
@@ -129,7 +152,11 @@ export const VARIANT_ORDER = [
 // La 3ª generación sigue el orden de Fortnite: Dorado al final.
 export const VARIANT_ORDER_GEN_3 = ['Basic', 'jeweled', 'cursed', 'Gold'];
 
+// La 4ª generación (Infinito): Básico, Infinito y el evento Fuera del Tiempo.
+export const VARIANT_ORDER_GEN_4 = ['Basic', 'Infinite', 'Out of Time'];
+
 export function ordenDeVariantes(familiaId) {
+  if (GEN_4_FAMILIES.has(familiaId)) return VARIANT_ORDER_GEN_4;
   return GEN_3_FAMILIES.has(familiaId) ? VARIANT_ORDER_GEN_3 : VARIANT_ORDER;
 }
 

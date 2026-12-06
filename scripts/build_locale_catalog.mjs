@@ -31,7 +31,7 @@ const FAMILIAS = {
   water: 'Water', earth: 'Earth', fire: 'Spitfire', air: 'Air', duck: 'Duck', ghost: 'Ghost',
   dream: 'Sleepy', demon: 'Demon', punk: 'Punk', king: 'King', zeropoint: 'ZeroPoint',
   theburntpeanut: 'BurntPeanut', fishy: 'Fishy', striker: 'Soccer', aura: 'Drifter', boss: 'Boss',
-  grim: 'Grim', seven: 'Seven', batman: 'Batman', pollo: 'CompanyStargazer', vini: 'CokeParmesan',
+  grim: 'Grim', seven: 'Seven', batman: 'FossilMeal', pollo: 'CompanyStargazer', vini: 'CokeParmesan',
   wick: 'FillerGrunt', peely: 'Peely', llama: 'Llama', ironmouse: 'PedicureAntacid',
   klombo: 'Klombo', crown: 'Crown', jackrabbit: 'CosmicThunderDoubleJump', sonic: 'NarrowFlea',
   shadow: 'ReloadOverTime', tails: 'NarrowFleaMonkey', killswitch: 'Killswitch', bush: 'BushRanger',
@@ -48,7 +48,11 @@ const FAMILIAS = {
   feedjet: 'FeedJet',
   // Anunciadas el 13 de noviembre de 2026.
   piratecalamari: 'PirateCalamari', whitetiger: 'WhiteTiger',
-  daffodilchurn: 'DaffodilChurn', yortmelee: 'YortMelee'
+  daffodilchurn: 'DaffodilChurn', yortmelee: 'YortMelee',
+  // Temporada Infinito (Chapter 8 Season 1).
+  nox: 'Nox', bookwyrm: 'Bookwyrm', triage: 'Triage', motorhead: 'Motorhead',
+  burdee: 'Burdee', forageable: 'Forageable', knight: 'Knight', commando: 'Commando',
+  assassin: 'Assassin', infinity: 'Infinity'
 };
 
 // tema de nuestro catalogo -> variante de la captura cruda, y su etiqueta en ingles
@@ -68,7 +72,10 @@ const VARIANTES = {
   Cube: { fuente: 'Cube', etiqueta: 'Cube' },
   // Temporada Buscatesoros: la fuente las llama Cursed / Jeweled.
   cursed: { fuente: 'Cursed', etiqueta: 'Cursed' },
-  jeweled: { fuente: 'Jeweled', etiqueta: 'Fortune' }
+  jeweled: { fuente: 'Jeweled', etiqueta: 'Fortune' },
+  // Temporada Infinito.
+  Infinite: { fuente: 'Infinite', etiqueta: 'Infinite' },
+  'Out of Time': { fuente: 'Out of Time', etiqueta: 'Out of Time' }
 };
 
 export function construirCatalogo() {

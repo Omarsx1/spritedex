@@ -3240,5 +3240,215 @@
     "gen": 3,
     "releaseDate": "2026-11-13T11:00:00.000Z",
     "lanzamientoManual": true
+  },
+  {
+    "id": "nox_basic",
+    "name": "Nox",
+    "theme": "Basic",
+    "rarity": "Legendary",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "nox_infinite",
+    "name": "Nox Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "nox_outoftime",
+    "name": "Nox Fuera del Tiempo",
+    "theme": "Out of Time",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "bookwyrm_basic",
+    "name": "Specks",
+    "theme": "Basic",
+    "rarity": "Rare",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "bookwyrm_infinite",
+    "name": "Specks Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "triage_basic",
+    "name": "Stitchup",
+    "theme": "Basic",
+    "rarity": "Rare",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "triage_infinite",
+    "name": "Stitchup Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "motorhead_basic",
+    "name": "Fixem",
+    "theme": "Basic",
+    "rarity": "Rare",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "motorhead_infinite",
+    "name": "Fixem Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "burdee_basic",
+    "name": "Burdie",
+    "theme": "Basic",
+    "rarity": "Epic",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "burdee_infinite",
+    "name": "Burdie Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "forageable_basic",
+    "name": "Durrry",
+    "theme": "Basic",
+    "rarity": "Epic",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "forageable_infinite",
+    "name": "Durrry Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "knight_basic",
+    "name": "Maddival",
+    "theme": "Basic",
+    "rarity": "Epic",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "knight_infinite",
+    "name": "Maddival Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "commando_basic",
+    "name": "Cammo",
+    "theme": "Basic",
+    "rarity": "Legendary",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "commando_infinite",
+    "name": "Cammo Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "assassin_basic",
+    "name": "Dirk",
+    "theme": "Basic",
+    "rarity": "Legendary",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "assassin_infinite",
+    "name": "Dirk Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "infinity_basic",
+    "name": "Fin",
+    "theme": "Basic",
+    "rarity": "Mythic",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "infinity_infinite",
+    "name": "Fin Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-06"
   }
 ]

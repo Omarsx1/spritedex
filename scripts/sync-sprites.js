@@ -6,6 +6,7 @@ import { archivoArteCanonico, ART_VECTORIAL } from '../src/data/spriteAssetMap.j
 import {
   GEN_1_FAMILIES,
   GEN_3_FAMILIES,
+  GEN_4_FAMILIES,
   PARENT_TO_FAMILY,
   VARIANT_TO_THEME,
   FAMILY_NAMES_ES,
@@ -104,6 +105,8 @@ const TRANSLATIONS = {
       '¡Esprinta más rápido con cada subida de nivel!',
     'Grants the ability to launch in the air and deploy the Bat Cape!':
       '¡Otorga la habilidad de impulsarte por el aire y desplegar la capa de Batman!',
+    'Gain ammo with each Level Up!':
+      '¡Gana munición con cada subida de nivel!',
     'Increases in power at each Level Up: 2 Shield -> 3 Shield -> 4 Shield -> 5 Shield -> 6 Shield per tick':
       'Aumenta su poder en cada subida de nivel: 2 de escudo -> 3 -> 4 -> 5 -> 6 de escudo por pulso.',
     'Required damage decreases at each Level Up: 150 Damage -> 125 Damage -> 100 Damage -> 75 Damage -> 50 Damage to trigger':
@@ -174,6 +177,7 @@ const TRANSLATIONS = {
     'Sometimes found sleeping in the storage crates': 'A veces se le encuentra durmiendo en cajas de almacenamiento',
     'Found in Relic Chests': 'Se encuentra en Cofres de Reliquia',
     'Claimed from defeating a powerful adversary': 'Se obtiene al derrotar a un adversario poderoso',
+    'Spotted in tests!': 'Visto en pruebas',
     'Distribuido por la isla de Fortnite': 'Distribuido por la isla de Fortnite'
   }
 };
@@ -528,7 +532,7 @@ async function syncSprites() {
         parent: c.parent,
         rarity: capitalize(c.rarity),
         variant: capitalize(resolvedTheme),
-        season: c.season === '42' ? 'C7 S4' : c.season === '41' ? 'C7 S3' : 'C7 S4',
+        season: c.season === '42' ? 'C7 S4' : c.season === '41' ? 'C7 S3' : c.season === '44' ? 'C8 S1' : 'C7 S4',
         unreleased: isUnreleased,
         image: safeImage,
         ability: details.ability || existing?.ability || 'Concede bonificaciones pasivas de combate y exploración.',
@@ -672,7 +676,9 @@ async function syncSprites() {
           isNew: !isCardUnreleased
         };
 
-        if (GEN_3_FAMILIES.has(familyId)) {
+        if (GEN_4_FAMILIES.has(familyId)) {
+          newEntry.gen = 4;
+        } else if (GEN_3_FAMILIES.has(familyId)) {
           newEntry.gen = 3;
         } else if (!isGen1) {
           newEntry.gen = 2;

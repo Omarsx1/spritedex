@@ -73,7 +73,18 @@ export const FAMILY_NAMES_MAP = {
   piratecalamari: 'Calamarín',
   whitetiger: 'Sir Óscar el Segundo',
   daffodilchurn: 'Mini Miku',
-  yortmelee: 'Zee'
+  yortmelee: 'Zee',
+  // Temporada Infinito (Chapter 8 Season 1). Se conservan los nombres propios.
+  nox: 'Nox',
+  bookwyrm: 'Specks',
+  triage: 'Stitchup',
+  motorhead: 'Fixem',
+  burdee: 'Burdie',
+  forageable: 'Durrry',
+  knight: 'Maddival',
+  commando: 'Cammo',
+  assassin: 'Dirk',
+  infinity: 'Fin'
 };
 
 export const THEME_NAMES_ES = {
@@ -98,5 +109,8 @@ export const THEME_NAMES_ES = {
   // Temporada Buscatesoros (Chapter 7 Season 4).
   cursed: 'Maldito',
   jeweled: 'Afortunado',
-  Fortune: 'Afortunado'
+  Fortune: 'Afortunado',
+  // Temporada Infinito (Chapter 8 Season 1).
+  Infinite: 'Infinito',
+  'Out of Time': 'Fuera del Tiempo'
 };

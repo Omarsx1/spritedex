@@ -3,9 +3,25 @@
     "en": "(Active - Aim in mid-air) Hover in mid-air with improved accuracy. Accuracy increases with every level up!",
     "pt-BR": "(Ativa - Mirar no ar) Flutua no ar com precisão aprimorada. A precisão aumenta a cada subida de nível!"
   },
+  "(Activa - Salto en el aire) Activa un ataque torbellino que daña y empuja a los enemigos cercanos. ¡El daño aumenta y el tiempo de recarga disminuye con cada subida de nivel!": {
+    "en": "(Active - Jump In Air) Triggers a whirlwind attack, damaging and knocking back nearby enemies. Damage increases and cooldown decreases with each Level Up!",
+    "pt-BR": "(Ativa - Pulo no ar) Ativa um ataque de redemoinho que causa dano e empurra os inimigos próximos. O dano aumenta e o tempo de recarga diminui a cada subida de nível!"
+  },
   "(Activa - Salto en el aire) Salto doble. ¡El tiempo de recarga entre saltos disminuye con cada subida de nivel!": {
     "en": "(Active - Jump In Air) Double Jump. Cooldown between jumps decreases with each Level Up!",
     "pt-BR": "(Ativa - Pulo no ar) Pulo duplo. O tempo de recarga entre pulos diminui a cada subida de nível!"
+  },
+  "(Activa - Salto en el aire) Spooky Dash te permite atravesar algunos objetos.": {
+    "en": "(Active - Jump In Air) Spooky Dash lets you phase through some objects.",
+    "pt-BR": "(Ativa - Pulo no ar) Spooky Dash permite atravessar alguns objetos."
+  },
+  "(Activa - Salto en el aire) ¡Flota con la ayuda de Tails!": {
+    "en": "(Active - Jump In Air) Hover with the help of Tails!",
+    "pt-BR": "(Ativa - Pulo no ar) Flutua com a ajuda do Tails!"
+  },
+  "(Activa) - Salta poco después de aterrizar para activar un Supersalto, si hay cargas disponibles.": {
+    "en": "(Active) - Jump shortly after landing to trigger a Super Jump, if charges are present.",
+    "pt-BR": "(Ativa) - Pular logo após pousar ativa um super pulo, se houver cargas disponíveis."
   },
   "1,250 Polvo Estelar": {
     "en": "1,250 Stardust",
@@ -34,6 +50,10 @@
   "2,000 Polvo Estelar": {
     "en": "2,000 Stardust",
     "pt-BR": "2.000 Poeira Estelar"
+  },
+  "2,100 Polvo Estelar": {
+    "en": "2,100 Stardust",
+    "pt-BR": "2.100 Poeira Estelar"
   },
   "2,250 Polvo Estelar": {
     "en": "2,250 Stardust",
@@ -95,6 +115,10 @@
     "en": "Applies Overdrive after taking a set amount of storm damage. Overdrive lasts longer with every level up!",
     "pt-BR": "Aplica Sobrecarga após receber certa quantidade de dano da tempestade. A duração da Sobrecarga aumenta a cada subida de nível!"
   },
+  "Aumenta el daño del pico y otorga un impulso de velocidad temporal cuando tu escudo se rompe.": {
+    "en": "Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks.",
+    "pt-BR": "Aumenta o dano da picareta e concede um impulso de velocidade temporário quando o seu escudo quebra."
+  },
   "Aumenta el daño en cada nivel: 30 -> 40 -> 60 -> 80 -> 120 de daño adicional.": {
     "en": "Increases damage per level: 30 -> 40 -> 60 -> 80 -> 120 extra damage.",
     "pt-BR": "Aumenta o dano a cada nível: 30 -> 40 -> 60 -> 80 -> 120 de dano adicional."
@@ -102,6 +126,10 @@
   "Aumenta en cada nivel: +25% nado / +10% mov. -> +50%/+20% -> +100%/+30% -> +150%/+40% -> +200% velocidad de nado / +50% velocidad de movimiento.": {
     "en": "Grows with every level: +25% swim / +10% move -> +50%/+20% -> +100%/+30% -> +150%/+40% -> +200% swim speed / +50% movement speed.",
     "pt-BR": "Aumenta a cada nível: +25% natação / +10% mov. -> +50%/+20% -> +100%/+30% -> +150%/+40% -> +200% velocidade de natação / +50% velocidade de movimento."
+  },
+  "Aumenta la efectividad de los objetos curativos.": {
+    "en": "Increases the effectiveness of healing items.",
+    "pt-BR": "Aumenta a eficácia dos itens de cura."
   },
   "Aumenta la efectividad de los objetos de curación consumibles. ¡La efectividad de curación aumenta con cada subida de nivel!": {
     "en": "Increases the effect of consumable healing items. Healing effectiveness increases with every level up!",
@@ -111,9 +139,25 @@
     "en": "Increases sprint speed and jump height. Jump height increases with every level up!",
     "pt-BR": "Aumenta a velocidade de sprint e a altura do pulo. A altura do pulo aumenta a cada subida de nível!"
   },
+  "Aumenta la velocidad de recarga, con una probabilidad de que al recargar devuelva munición.": {
+    "en": "Increases reload speed, with a chance that reloading refunds ammo.",
+    "pt-BR": "Aumenta a velocidade de recarga, com chance de que a recarga devolva munição."
+  },
   "Aumenta la velocidad y distancia del deslizamiento, otorgando un impulso al disparar deslizándote.": {
     "en": "Increases slide speed and distance, and gives a boost when shooting while sliding.",
     "pt-BR": "Aumenta a velocidade e a distância do deslize, concedendo um impulso ao atirar enquanto desliza."
+  },
+  "Aumenta las probabilidades de que aparezcan objetos de tus Hackeos de botín.": {
+    "en": "Increases chances of spawning items from your Loot Hacks.",
+    "pt-BR": "Aumenta as chances de aparecerem itens dos seus Hacks de saque."
+  },
+  "Aumenta las probabilidades de que aparezcan objetos de tus Hackeos de botín. (Activa - Salto en el aire) Spooky Dash te permite atravesar algunos objetos.": {
+    "en": "Increases chances of spawning items from your Loot Hacks. (Active - Jump In Air) Spooky Dash lets you phase through some objects.",
+    "pt-BR": "Aumenta as chances de aparecerem itens dos seus Hacks de saque. (Ativa - Pulo no ar) Spooky Dash permite atravessar alguns objetos."
+  },
+  "Aumenta las probabilidades de que aparezcan objetos de tus Hackeos de botín. ¡El porcentaje de salud recuperada aumenta con cada subida de nivel!": {
+    "en": "Increases chances of spawning items from your Loot Hacks. Health recovered percent increases with each Level Up!",
+    "pt-BR": "Aumenta as chances de aparecerem itens dos seus Hacks de saque. A porcentagem de saúde recuperada aumenta a cada subida de nível!"
   },
   "Aumenta su poder en cada nivel: 10 de curación -> 15 -> 20 -> 25 -> 30 de salud por eliminación.": {
     "en": "Grows stronger with every level: 10 healing -> 15 -> 20 -> 25 -> 30 health per elimination.",
@@ -191,6 +235,14 @@
     "en": "Sprinting briefly turns your slide destructive. Grows per level: 40 damage / 10% fire rate -> 45/20% -> 50/30% -> 55/40% -> 60 damage / 50% fire rate.",
     "pt-BR": "Usar sprint brevemente torna o deslize destrutivo. Aumenta por nível: 40 de dano / 10% de cadência -> 45/20% -> 50/30% -> 55/40% -> 60 de dano / 50% de cadência."
   },
+  "Gana cargas con el tiempo.": {
+    "en": "Gains charges over time.",
+    "pt-BR": "Ganha cargas com o tempo."
+  },
+  "Gana el triple (3x) de PE de bonificación por eliminaciones": {
+    "en": "Gain 3x bonus XP from eliminations",
+    "pt-BR": "Ganha o triplo (3x) de XP de bônus por eliminações"
+  },
   "Gana un 20% más de Polvo de Sprite al completar la extracción": {
     "en": "Earn 20% more Sprite Dust when you complete the extraction",
     "pt-BR": "Ganha 20% a mais de Poeira de Sprite ao concluir a extração"
@@ -198,10 +250,6 @@
   "Genera una Burbuja de Escudo Jr. al usar un objeto de curación en ti mismo. La duración aumenta por nivel: 6s -> 7s -> 8s -> 9s -> 10s.": {
     "en": "Spawns a Jr. Shield Bubble when you use a healing item on yourself. Duration grows per level: 6s -> 7s -> 8s -> 9s -> 10s.",
     "pt-BR": "Gera uma Bolha de Escudo Jr. ao usar um item de cura em si mesmo. A duração aumenta por nível: 6s -> 7s -> 8s -> 9s -> 10s."
-  },
-  "Gana cargas con el tiempo.": {
-    "en": "Gains charges over time.",
-    "pt-BR": "Ganha cargas com o tempo."
   },
   "Hackeo de botín: aumenta la calidad de los cofres y cajas de suministros cercanas.": {
     "en": "Loot hack: improves the quality of nearby chests and supply drops.",
@@ -231,6 +279,10 @@
     "en": "Get 30% more ammo when picking it up on the island",
     "pt-BR": "Obtém 30% a mais de munição ao coletá-la na ilha"
   },
+  "Otorga cargas de impulso de Punto Cero que se regeneran.": {
+    "en": "Grants regenerating Zero Point dash charges.",
+    "pt-BR": "Concede cargas de avanço do Ponto Zero que se regeneram."
+  },
   "Otorga invisibilidad (camuflaje) temporal al recargar. La duración aumenta por nivel: 3s -> 3.5s -> 4s -> 4.5s -> 5s.": {
     "en": "Grants temporary invisibility (camouflage) when reloading. Duration grows per level: 3s -> 3.5s -> 4s -> 4.5s -> 5s.",
     "pt-BR": "Concede invisibilidade (camuflagem) temporária ao recarregar. A duração aumenta por nível: 3s -> 3,5s -> 4s -> 4,5s -> 5s."
@@ -242,6 +294,14 @@
   "Otorga objetos aleatorios en cada nivel y solo sube de nivel al consumir objetos. ¡La calidad de los objetos aumenta con cada subida de nivel!": {
     "en": "Grants random items at every level and only levels up by consuming items. Item quality increases with every level up!",
     "pt-BR": "Concede itens aleatórios a cada nível e só sobe de nível ao consumir itens. A qualidade dos itens aumenta a cada subida de nível!"
+  },
+  "Otorga objetos aleatorios en cada nivel; solo sube de nivel al consumir objetos del mundo.": {
+    "en": "Grants random items at each level; only levels up when consuming items from the world.",
+    "pt-BR": "Concede itens aleatórios a cada nível; só sobe de nível ao consumir itens do mundo."
+  },
+  "Otorga recursos extra al recogerlos, y los compañeros que también lleven este espíritu equipado reciben recursos extra.": {
+    "en": "Grants extra resources on pickup, with Teammates who also have this Sprite equipped receiving some extra resources as well!",
+    "pt-BR": "Concede recursos extras ao coletá-los, e os companheiros que também estiverem com este espírito equipado recebem recursos extras também!"
   },
   "Otorga sobreescudo protector a lo largo del tiempo, aumentando la capacidad según el nivel.": {
     "en": "Grants a protective overshield over time, with its capacity growing per level.",
@@ -259,6 +319,18 @@
     "en": "Grants a random item at every level, and bursts with legendary loot at max level!",
     "pt-BR": "Concede um item aleatório a cada nível, explodindo em saque lendário ao atingir o nível máximo!"
   },
+  "Otorga un objeto aleatorio en cada nivel, ¡explotando con botín mítico al nivel máximo!": {
+    "en": "Grants a random item at each level, exploding with Mythic loot at Max Level.",
+    "pt-BR": "Concede um item aleatório a cada nível, explodindo em saque mítico no nível máximo!"
+  },
+  "Otorga una Burbuja de Amistad al hacer emotes con otros jugadores.": {
+    "en": "Grants a Friendship Bubble when emoting with other players.",
+    "pt-BR": "Concede uma Bolha da Amizade ao fazer emotes com outros jogadores."
+  },
+  "Otorga una probabilidad de generar botín extra en los cofres del tesoro y anula el daño por caída.": {
+    "en": "Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage.",
+    "pt-BR": "Concede chance de gerar saque extra em baús do tesouro e anula o dano de queda."
+  },
   "Permite realizar un supersalto al acumular cargas a lo largo del tiempo, emitiendo una onda de choque al aterrizar. ¡La fuerza del salto aumenta y la recarga disminuye por nivel!": {
     "en": "Lets you perform a super jump by building charges over time, sending out a shockwave on landing. Jump force increases and cooldown drops per level!",
     "pt-BR": "Permite dar um super pulo acumulando cargas ao longo do tempo, emitindo uma onda de choque ao pousar. A força do pulo aumenta e a recarga diminui por nível!"
@@ -271,9 +343,17 @@
     "en": "Restores some health or shield after taking damage, following a short delay. The amount healed increases with every level up!",
     "pt-BR": "Recupera um pouco de saúde ou escudo após receber dano, depois de um breve intervalo. A quantidade curada aumenta a cada subida de nível!"
   },
+  "Restaura salud con el tiempo cuando está en el agua.": {
+    "en": "Restores health over time when in water.",
+    "pt-BR": "Restaura saúde ao longo do tempo quando está na água."
+  },
   "Revela el siguiente círculo de la tormenta en el mapa y alerta de cambios climáticos.": {
     "en": "Reveals the next storm circle on the map and warns about weather changes.",
     "pt-BR": "Revela o próximo círculo da tempestade no mapa e avisa sobre mudanças climáticas."
+  },
+  "Saltar a un agujero de pesca lo pesca y otorga algo de botín extra.": {
+    "en": "Jumping into a fishing hole fishes it and gives some bonus loot.",
+    "pt-BR": "Pular em um buraco de pesca o pesca e concede um pouco de saque extra."
   },
   "Se encuentra en Cofres de Reliquia": {
     "en": "Found in Relic Chests",
@@ -295,6 +375,14 @@
     "en": "Only levels up by winning matches, and levels up faster with crowned victories. New variants unlock once mastered!",
     "pt-BR": "Só sobe de nível ao vencer partidas. Sobe de nível mais rápido com vitórias com coroa. Novas variantes são desbloqueadas ao dominá-lo!"
   },
+  "Te envuelve en un arbusto tras cierto tiempo; al nivel máximo obtienes un arbusto tras cada eliminación.": {
+    "en": "Wraps you in a bush after a while; at max level you get a bush after each elimination.",
+    "pt-BR": "Envolve o jogador em um arbusto após certo tempo; no nível máximo, obtém um arbusto após cada eliminação."
+  },
+  "Te otorga camuflaje durante un tiempo al recibir daño.": {
+    "en": "Grants cloak for a duration when you take damage.",
+    "pt-BR": "Concede camuflagem por um tempo ao receber dano."
+  },
   "Te otorga un arbusto tras cierta duración; obtén un arbusto al realizar una eliminación en el nivel máximo. ¡El tiempo de activación del arbusto disminuye con cada subida de nivel!": {
     "en": "Grants you a bush after a delay, and at max level you also get a bush on elimination. Bush cooldown decreases with every level up!",
     "pt-BR": "Concede um arbusto após certo tempo; obtém um arbusto ao realizar uma eliminação no nível máximo. O tempo de ativação do arbusto diminui a cada subida de nível!"
@@ -303,9 +391,33 @@
     "en": "Located near urban areas and cities",
     "pt-BR": "Localizado perto de áreas urbanas e cidades"
   },
+  "Visto en pruebas": {
+    "en": "Spotted in tests!",
+    "pt-BR": "Visto em testes"
+  },
+  "¡Aporrea botones! Todas las pulsaciones son válidas al introducir códigos de trucos en la isla": {
+    "en": "Button mash! All inputs are correct when entering cheat codes found in the world",
+    "pt-BR": "Apertar botões sem parar! Todos os toques são válidos ao digitar códigos de truque na ilha"
+  },
   "¡Aprieta los botones! Todos los códigos que encuentres en el mundo e ingreses son correctos.": {
     "en": "Button mash! Every code you find in the world and enter is a valid one.",
     "pt-BR": "Apertar botões sem parar! Todos os códigos que forem encontrados no mundo e inseridos estão corretos."
+  },
+  "¡Aumenta la duración de la sobremarcha con cada subida de nivel!": {
+    "en": "Increases Overdrive duration with each Level Up!",
+    "pt-BR": "A duração da Sobrecarga aumenta a cada subida de nível!"
+  },
+  "¡El porcentaje de salud recuperada aumenta con cada subida de nivel!": {
+    "en": "Health recovered percent increases with each Level Up!",
+    "pt-BR": "A porcentagem de saúde recuperada aumenta a cada subida de nível!"
+  },
+  "¡Esprinta más rápido con cada subida de nivel!": {
+    "en": "Sprint faster with each Level Up!",
+    "pt-BR": "Aumenta a velocidade de sprint a cada subida de nível!"
+  },
+  "¡Gana munición con cada subida de nivel!": {
+    "en": "Gain ammo with each Level Up!",
+    "pt-BR": "Ganhe munição a cada subida de nível!"
   },
   "¡Hay que ir rápido! ¡Esprinta más rápido con cada subida de nivel!": {
     "en": "Gotta go fast! Sprint faster with every level up!",
@@ -314,6 +426,10 @@
   "¡Mejora un objeto aleatorio en el inventario del jugador con cada subida de nivel!": {
     "en": "Upgrades a random item in the player's inventory with every level up!",
     "pt-BR": "Melhora um item aleatório no inventário do jogador a cada subida de nível!"
+  },
+  "¡Obtén el efecto Bofetada al nivel máximo!": {
+    "en": "Gain Slap at max level!",
+    "pt-BR": "Ganhe o efeito Tapa no nível máximo!"
   },
   "¡Obtén una carga de Roca de Choque al infligir suficiente daño a enemigos!": {
     "en": "Get a Shock Rock charge when you deal enough damage to enemies!",
@@ -330,109 +446,5 @@
   "¡Otorga la habilidad de realizar otro salto en el aire! ¡El tiempo de recarga entre saltos disminuye con cada subida de nivel!": {
     "en": "Lets you perform another jump in mid-air! The cooldown between jumps decreases with every level up!",
     "pt-BR": "Concede a habilidade de dar outro pulo no ar! O tempo de recarga entre pulos diminui a cada subida de nível!"
-  },
-  "(Activa - Salto en el aire) Spooky Dash te permite atravesar algunos objetos.": {
-    "en": "(Active - Jump In Air) Spooky Dash lets you phase through some objects.",
-    "pt-BR": "(Ativa - Pulo no ar) Spooky Dash permite atravessar alguns objetos."
-  },
-  "Aumenta las probabilidades de que aparezcan objetos de tus Hackeos de botín. (Activa - Salto en el aire) Spooky Dash te permite atravesar algunos objetos.": {
-    "en": "Increases chances of spawning items from your Loot Hacks. (Active - Jump In Air) Spooky Dash lets you phase through some objects.",
-    "pt-BR": "Aumenta as chances de aparecerem itens dos seus Hacks de saque. (Ativa - Pulo no ar) Spooky Dash permite atravessar alguns objetos."
-  },
-  "¡El porcentaje de salud recuperada aumenta con cada subida de nivel!": {
-    "en": "Health recovered percent increases with each Level Up!",
-    "pt-BR": "A porcentagem de saúde recuperada aumenta a cada subida de nível!"
-  },
-  "Gana el triple (3x) de PE de bonificación por eliminaciones": {
-    "en": "Gain 3x bonus XP from eliminations",
-    "pt-BR": "Ganha o triplo (3x) de XP de bônus por eliminações"
-  },
-  "Aumenta las probabilidades de que aparezcan objetos de tus Hackeos de botín. ¡El porcentaje de salud recuperada aumenta con cada subida de nivel!": {
-    "en": "Increases chances of spawning items from your Loot Hacks. Health recovered percent increases with each Level Up!",
-    "pt-BR": "Aumenta as chances de aparecerem itens dos seus Hacks de saque. A porcentagem de saúde recuperada aumenta a cada subida de nível!"
-  },
-  "Te otorga camuflaje durante un tiempo al recibir daño.": {
-    "en": "Grants cloak for a duration when you take damage.",
-    "pt-BR": "Concede camuflagem por um tempo ao receber dano."
-  },
-  "(Activa - Salto en el aire) Activa un ataque torbellino que daña y empuja a los enemigos cercanos. ¡El daño aumenta y el tiempo de recarga disminuye con cada subida de nivel!": {
-    "en": "(Active - Jump In Air) Triggers a whirlwind attack, damaging and knocking back nearby enemies. Damage increases and cooldown decreases with each Level Up!",
-    "pt-BR": "(Ativa - Pulo no ar) Ativa um ataque de redemoinho que causa dano e empurra os inimigos próximos. O dano aumenta e o tempo de recarga diminui a cada subida de nível!"
-  },
-  "(Activa) - Salta poco después de aterrizar para activar un Supersalto, si hay cargas disponibles.": {
-    "en": "(Active) - Jump shortly after landing to trigger a Super Jump, if charges are present.",
-    "pt-BR": "(Ativa) - Pular logo após pousar ativa um super pulo, se houver cargas disponíveis."
-  },
-  "(Activa - Salto en el aire) ¡Flota con la ayuda de Tails!": {
-    "en": "(Active - Jump In Air) Hover with the help of Tails!",
-    "pt-BR": "(Ativa - Pulo no ar) Flutua com a ajuda do Tails!"
-  },
-  "¡Aumenta la duración de la sobremarcha con cada subida de nivel!": {
-    "en": "Increases Overdrive duration with each Level Up!",
-    "pt-BR": "A duração da Sobrecarga aumenta a cada subida de nível!"
-  },
-  "Aumenta la efectividad de los objetos curativos.": {
-    "en": "Increases the effectiveness of healing items.",
-    "pt-BR": "Aumenta a eficácia dos itens de cura."
-  },
-  "Aumenta las probabilidades de que aparezcan objetos de tus Hackeos de botín.": {
-    "en": "Increases chances of spawning items from your Loot Hacks.",
-    "pt-BR": "Aumenta as chances de aparecerem itens dos seus Hacks de saque."
-  },
-  "¡Aporrea botones! Todas las pulsaciones son válidas al introducir códigos de trucos en la isla": {
-    "en": "Button mash! All inputs are correct when entering cheat codes found in the world",
-    "pt-BR": "Apertar botões sem parar! Todos os toques são válidos ao digitar códigos de truque na ilha"
-  },
-  "Te envuelve en un arbusto tras cierto tiempo; al nivel máximo obtienes un arbusto tras cada eliminación.": {
-    "en": "Wraps you in a bush after a while; at max level you get a bush after each elimination.",
-    "pt-BR": "Envolve o jogador em um arbusto após certo tempo; no nível máximo, obtém um arbusto após cada eliminação."
-  },
-  "¡Esprinta más rápido con cada subida de nivel!": {
-    "en": "Sprint faster with each Level Up!",
-    "pt-BR": "Aumenta a velocidade de sprint a cada subida de nível!"
-  },
-  "Otorga objetos aleatorios en cada nivel; solo sube de nivel al consumir objetos del mundo.": {
-    "en": "Grants random items at each level; only levels up when consuming items from the world.",
-    "pt-BR": "Concede itens aleatórios a cada nível; só sobe de nível ao consumir itens do mundo."
-  },
-  "Aumenta la velocidad de recarga, con una probabilidad de que al recargar devuelva munición.": {
-    "en": "Increases reload speed, with a chance that reloading refunds ammo.",
-    "pt-BR": "Aumenta a velocidade de recarga, com chance de que a recarga devolva munição."
-  },
-  "¡Obtén el efecto Bofetada al nivel máximo!": {
-    "en": "Gain Slap at max level!",
-    "pt-BR": "Ganhe o efeito Tapa no nível máximo!"
-  },
-  "Otorga una probabilidad de generar botín extra en los cofres del tesoro y anula el daño por caída.": {
-    "en": "Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage.",
-    "pt-BR": "Concede chance de gerar saque extra em baús do tesouro e anula o dano de queda."
-  },
-  "Restaura salud con el tiempo cuando está en el agua.": {
-    "en": "Restores health over time when in water.",
-    "pt-BR": "Restaura saúde ao longo do tempo quando está na água."
-  },
-  "Otorga un objeto aleatorio en cada nivel, ¡explotando con botín mítico al nivel máximo!": {
-    "en": "Grants a random item at each level, exploding with Mythic loot at Max Level.",
-    "pt-BR": "Concede um item aleatório a cada nível, explodindo em saque mítico no nível máximo!"
-  },
-  "Saltar a un agujero de pesca lo pesca y otorga algo de botín extra.": {
-    "en": "Jumping into a fishing hole fishes it and gives some bonus loot.",
-    "pt-BR": "Pular em um buraco de pesca o pesca e concede um pouco de saque extra."
-  },
-  "Otorga recursos extra al recogerlos, y los compañeros que también lleven este espíritu equipado reciben recursos extra.": {
-    "en": "Grants extra resources on pickup, with Teammates who also have this Sprite equipped receiving some extra resources as well!",
-    "pt-BR": "Concede recursos extras ao coletá-los, e os companheiros que também estiverem com este espírito equipado recebem recursos extras também!"
-  },
-  "Aumenta el daño del pico y otorga un impulso de velocidad temporal cuando tu escudo se rompe.": {
-    "en": "Grants increased Pickaxe damage, also gives a temporary speed boost when your Shield breaks.",
-    "pt-BR": "Aumenta o dano da picareta e concede um impulso de velocidade temporário quando o seu escudo quebra."
-  },
-  "Otorga una Burbuja de Amistad al hacer emotes con otros jugadores.": {
-    "en": "Grants a Friendship Bubble when emoting with other players.",
-    "pt-BR": "Concede uma Bolha da Amizade ao fazer emotes com outros jogadores."
-  },
-  "Otorga cargas de impulso de Punto Cero que se regeneran.": {
-    "en": "Grants regenerating Zero Point dash charges.",
-    "pt-BR": "Concede cargas de avanço do Ponto Zero que se regeneram."
   }
 }
