@@ -44,11 +44,11 @@ export function SpiritCatalogTable({
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const urlGen = urlParams.get('gen');
-      if (urlGen && ['1', '2', '3', 'all'].includes(urlGen)) return urlGen;
+      if (urlGen && ['1', '2', '3', '4', 'all'].includes(urlGen)) return urlGen;
       const savedGen = sessionStorage.getItem('spritedex_catalog_gen');
       if (savedGen) return savedGen;
     } catch {}
-    return '3';
+    return '4';
   });
 
   const [currentPage, setCurrentPage] = useState(() => {
@@ -66,6 +66,14 @@ export function SpiritCatalogTable({
   const [deletingId, setDeletingId] = useState(null);
 
   const query = (globalSearch || localSearch).trim().toLowerCase();
+
+  const genCounts = useMemo(() => ({
+    1: sprites.filter((s) => s.gen === 1).length,
+    2: sprites.filter((s) => s.gen === 2).length,
+    3: sprites.filter((s) => s.gen === 3).length,
+    4: sprites.filter((s) => s.gen === 4).length,
+    all: sprites.length,
+  }), [sprites]);
 
   const filteredSprites = useMemo(() => {
     return sprites.filter((s) => {
@@ -85,6 +93,7 @@ export function SpiritCatalogTable({
       if (genFilter === '1' && s.gen !== 1) return false;
       if (genFilter === '2' && s.gen !== 2) return false;
       if (genFilter === '3' && s.gen !== 3) return false;
+      if (genFilter === '4' && s.gen !== 4) return false;
 
       return true;
     });
@@ -243,10 +252,11 @@ export function SpiritCatalogTable({
             onChange={(e) => handleGenChange(e.target.value)}
             style={inputStyle}
           >
-            <option value="3">🎮 Temporada Actual (3ª Gen - 35 Espíritus)</option>
-            <option value="2">💠 2ª Generación (162 Espíritus)</option>
-            <option value="1">🌟 1ª Generación (117 Espíritus)</option>
-            <option value="all">📦 Todas las Generaciones (320 Espíritus)</option>
+            <option value="4">🌀 Temporada Actual (4ª Gen - {genCounts[4]} Espíritus)</option>
+            <option value="3">🎮 3ª Generación ({genCounts[3]} Espíritus)</option>
+            <option value="2">💠 2ª Generación ({genCounts[2]} Espíritus)</option>
+            <option value="1">🌟 1ª Generación ({genCounts[1]} Espíritus)</option>
+            <option value="all">📦 Todas las Generaciones ({genCounts.all} Espíritus)</option>
           </select>
 
           {/* Manage Families Button */}

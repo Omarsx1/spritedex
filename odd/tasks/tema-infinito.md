@@ -33,6 +33,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 - **S26.** The desktop and mobile search bars use the exact Flow `border-beam` package (`size="line"`, `colorVariant="colorful"`, `duration=3.1`, `theme="dark"`) inside a violet translucent capsule (not black): 42/50 px, backdrop blur, subtle violet inner edge, and the package's bottom-only travelling glow, breathe and spike animation.
 - **S27.** A maxed generation-4 card is visually distinct: `is-infinito-mastered` replaces the gold classic finish with cosmic violet glass, scattered star dots, a cyan → violet → pink aurora border, an outer violet glow, a violet MAX badge and the galactic infinity icon. The list row receives the same treatment. Generations 1-3 keep their existing maxed finishes.
 - **S28.** The app no longer plays sounds: the audio manager, its synthesizer, the two MP3 assets and every `sounds.*` call were removed. Toggles, levels, filters, backups and install actions are silent.
+- **S29.** The admin CMS counts generation 4: Usuarios & Cuentas defaults to the 4th generation, reads `?gen=4` and session state, and offers a 4ª Gen scope with its own 21-spirit pool, KPIs and progress. Catálogo de Espíritus exposes a 4ª Gen filter with dynamic counts for every generation and the full catalogue.
 
 ## Tasks
 
@@ -60,6 +61,7 @@ Launch the new Fortnite season interface, "Infinito", as the 4th sprite generati
 | T20 | S26, S9 | inline | done | — |
 | T21 | S27, S9 | inline | done | — |
 | T22 | S28, S9 | inline | done | — |
+| T23 | S29, S9 | inline | done | — |
 
 ## Log
 
