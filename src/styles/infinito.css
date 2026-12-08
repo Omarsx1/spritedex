@@ -870,6 +870,20 @@ html.theme-infinito .ajustes-copy {
 }
 
 /* Compartir: controles y acciones en la paleta de la temporada */
+/* La vista de compartir (/compartir) no es una modal: su envoltorio no es tarjeta. La regla
+   genérica de los modales (html.theme-infinito .sdm-share-pro, más especifica que la del
+   layout .spage .sdm-share-pro) le devolvía fondo, borde y sombra, y como el layout le pone
+   padding: 0, los ajustes y la lona quedaban pegados al borde de una caja que no debía
+   existir. Misma receta que en Fortnitemares: el envoltorio se anula y cada pieza conserva
+   su tarjeta. */
+html.theme-infinito .spage .sdm-share-pro {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 html.theme-infinito .sdm-share-pro__controls {
   background: rgba(20, 13, 46, 0.72);
   border-color: rgba(139, 92, 246, 0.28);
@@ -927,8 +941,11 @@ html.theme-infinito .sdm-share-pro__preview-wrap {
 }
 
 html.theme-infinito .sdm-share-pro__canvas-host {
-  background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
-  color: #ffffff;
+  /* El degradado violeta era el marco de la modal vieja. En la vista la lona se pinta
+     sobre su propio panel, y ese fondo solo dejaba dos franjas encendidas a los lados
+     del retrato. Al quitarlo, el lienzo flota sobre el panel y el arte manda. */
+  background: none;
+  color: #f1eefe;
 }
 
 html.theme-infinito .sdm-share-pro__empty,
