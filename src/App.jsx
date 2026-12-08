@@ -38,6 +38,7 @@ import { debeRefrescarAlVolver, mismoEstado } from './utils/syncPolicy';
 import { estadoAlTocarNivel } from './utils/niveles';
 import { setSyncSession, queueCloudSync, clearCloudSync, flushCloudSync } from './utils/pendingSync';
 import { safeStorage } from './utils/safeStorage';
+import { CLAVE_COLECCION, migrarColeccionLocal } from './utils/coleccionLocal.js';
 import { iniciarCalentador } from './utils/spritePrefetch';
 import { pausarAnimacionesFueraDePantalla } from './utils/pausaAnimaciones';
 import { claveAvisoNovedades } from './utils/novedadesAviso';
@@ -110,7 +111,8 @@ function aplicarSeoGuia(lang) {
   if (robots) robots.remove();
 }
 
-const LOCAL_STORAGE_KEY = 'fortnite_sprites_pokedex_v3';
+// Clave canonica del progreso local y su migracion desde el nombre viejo del proyecto.
+const LOCAL_STORAGE_KEY = CLAVE_COLECCION;
 const LOCAL_STATE_UPDATED_KEY = 'spritedex_state_updated_at_v1';
 // Copia recuperable del progreso. Un invitado que cierra sesion pierde el acceso a su
 // cuenta anonima (documentacion de Supabase), asi que borrar la copia local equivale a
@@ -198,6 +200,9 @@ function AppShell() {
 
 
   const [userState, setUserState] = useState(() => {
+    // La coleccion guardada con el nombre viejo pasa al nombre canonico antes de leerla:
+    // sin esto, quien ya la tenia guardada abriria con la coleccion vacia.
+    migrarColeccionLocal();
     try {
       const saved = safeStorage.getItem(LOCAL_STORAGE_KEY);
       return saved ? JSON.parse(saved) : {};

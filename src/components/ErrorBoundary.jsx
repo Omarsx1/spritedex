@@ -28,9 +28,9 @@ export class ErrorBoundary extends React.Component {
   };
 
   handleResetAndReload = () => {
-    try {
-      localStorage.removeItem('fortnite_sprites_pokedex_v3_temp');
-    } catch {}
+    // Ya no hay clave temporal que limpiar: el progreso vive en la clave canonica y la
+    // migracion desde el nombre viejo la deja en un solo sitio. Recargar es todo lo que
+    // hace falta.
     window.location.reload();
   };
 

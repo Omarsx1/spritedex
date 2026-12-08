@@ -83,6 +83,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
+// La clave del progreso vive en un solo sitio: el script siembra la MISMA que lee la app.
+import { CLAVE_COLECCION } from '../src/utils/coleccionLocal.js';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(SCRIPT_DIR, '..');
@@ -1641,12 +1643,12 @@ async function runOnce(cfg, baseUrl, runIndex) {
       const orden = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src/data/share_sprites_order.json'), 'utf8'));
       const estado = {};
       orden.forEach((id, i) => { estado[id] = { owned: true, level: i % 2 === 0 ? 5 : 3 }; });
-      await page.evaluateOnNewDocument((semilla) => {
+      await page.evaluateOnNewDocument((semilla, clave) => {
         try {
           localStorage.setItem('spritedex_lang', 'es');
-          localStorage.setItem('fortnite_sprites_pokedex_v3', JSON.stringify(semilla));
+          localStorage.setItem(clave, JSON.stringify(semilla));
         } catch { /* almacenamiento restringido: se mide la pagina vacia, no se rompe */ }
-      }, estado);
+      }, estado, CLAVE_COLECCION);
     }
 
     await page.goto(baseUrl, { waitUntil: 'load' });
