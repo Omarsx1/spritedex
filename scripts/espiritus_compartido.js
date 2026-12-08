@@ -89,6 +89,10 @@ export const PARENT_TO_FAMILY = {
   triage: 'triage',
   motorhead: 'motorhead',
   burdee: 'burdee',
+  // fortnite.gg escribe el parent "Burdie" (con i) para el Infinito de esta familia.
+  // Sin este mapeo el sync creaba una familia nueva con nombre mal escrito y un
+  // duplicado de burdee_infinite cada vez que corria.
+  burdie: 'burdee',
   forageable: 'forageable',
   knight: 'knight',
   commando: 'commando',
