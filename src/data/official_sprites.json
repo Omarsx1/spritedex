@@ -3450,5 +3450,17 @@
     "isNew": true,
     "gen": 4,
     "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "burdie_infinite",
+    "name": "Burdie Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "nameEn": "Infinite Burdie",
+    "releaseDate": "2026-12-05T08:00:00.000Z",
+    "artSource": "spritehelp",
+    "gen": 2
   }
 ]
