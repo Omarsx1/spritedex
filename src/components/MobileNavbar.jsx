@@ -14,7 +14,8 @@ export function MobileNavbar({
   solicitudesNuevas = 0,
   onOpenCompareModal,
   onOpenShareModal,
-  onOpenAjustes
+  onOpenAjustes,
+  onOpenInicio
 }) {
   // Reserva el alto de la barra al final del documento.
   useEffect(() => {
@@ -38,16 +39,26 @@ export function MobileNavbar({
   const ariaActual = (destino) => (esActiva(destino) ? 'page' : undefined);
 
   // En el inicio, "Inicio" no navega: subir al principio es lo que el usuario
-  // espera. Recargar queda para el logo de la cabecera. En las demas rutas el
-  // enlace sigue llevando al inicio.
+  // espera. Desde otra pagina vuelve al inicio como una vista mas (pushState +
+  // View Transition), sin recargar la app: antes era un enlace normal y cada
+  // vuelta al inicio costaba una recarga completa, con toda la coleccion
+  // leyendose otra vez. El href se queda para abrir en otra pestaña y para
+  // cuando la barra se use sin callback (pruebas aisladas).
   function handleInicioClick(event) {
     if (typeof window === 'undefined') return;
+    // Clic con modificador o boton secundario: manda el navegador (nueva pestaña).
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const actual = sinBarra(window.location.pathname);
     const destino = sinBarra(new URL(rutaInicio, window.location.origin).pathname);
-    if (actual !== destino) return;
+    if (actual === destino) {
+      event.preventDefault();
+      const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: sinMovimiento ? 'auto' : 'smooth' });
+      return;
+    }
+    if (!onOpenInicio) return;
     event.preventDefault();
-    const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: sinMovimiento ? 'auto' : 'smooth' });
+    onOpenInicio();
   }
 
   if (typeof document === 'undefined') return null;

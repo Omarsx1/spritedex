@@ -4,7 +4,7 @@ import { applyCazatesorosTheme, resolveCazatesorosState, CAZATESOROS_STORAGE_KEY
 import { applyInfinitoTheme, resolveInfinitoState, INFINITO_STORAGE_KEY } from './config/infinito';
 import { FAMILY_NAMES_MAP, pickFamilyName } from './data/spritesData';
 import { t } from './i18n';
-import { leerVista, urlConVista } from './utils/vistaUrl.js';
+import { leerVista, urlConVista, generacionDeclarada } from './utils/vistaUrl.js';
 import { leerAnimaciones, aplicarAnimaciones } from './utils/animaciones';
 import { prioridadVariante } from './utils/ordenVariantes';
 import { enviarEspiritu } from './utils/sharedSprites';
@@ -352,25 +352,6 @@ function AppShell() {
     const actual = window.location.pathname + window.location.search + window.location.hash;
     if (destino !== actual) window.history.replaceState(window.history.state, '', destino);
   }, [activeGen, searchQuery, baseFilter, spriteFilter, statusFilter, sortBy, showUnreleased, viewMode]);
-
-  // Atras y adelante del navegador: se pinta la vista que pide la URL, no la que habia en
-  // memoria. Sin esto, volver atras cambiaba la direccion pero dejaba los filtros viejos.
-  useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
-    const alCambiarRuta = () => {
-      const vista = leerVista(window.location.search);
-      setActiveGen(Number(vista.gen));
-      setSearchQuery(vista.q);
-      setBaseFilter(vista.tema);
-      setSpriteFilter(vista.familia);
-      setStatusFilter(vista.estado);
-      setSortBy(vista.orden);
-      setShowUnreleased(vista.lanzados === '1');
-      setViewMode(vista.vista);
-    };
-    window.addEventListener('popstate', alCambiarRuta);
-    return () => window.removeEventListener('popstate', alCambiarRuta);
-  }, []);
 
   // Modals
   const [selectedSprite, setSelectedSprite] = useState(null);
@@ -1176,13 +1157,33 @@ function AppShell() {
   // hogar del radar de amigos: la modal antigua ya no existe.
   // La ruta de la app se lee SIN el prefijo de idioma: /en/amigos y /amigos son la misma pantalla.
 
+  // Atras y adelante del navegador: se pintan la ruta y la vista que pide la URL, no las que
+  // habia en memoria. Un solo listener para las dos cosas: antes eran dos, y uno se olvidaba
+  // de /ajustes (volver atras dejaba la hoja de ajustes abierta encima del inicio).
+  //
+  // La generacion solo se adopta si la URL la declara. Las rutas internas se empujan limpias
+  // (/amigos, /compartir, /ajustes), sin `?gen=`, y leerVista cae a su valor por defecto (la
+  // 2ª generacion): volver atras repintaba la app entera con el tema de Override, que es de
+  // otra temporada. Sin `gen` en la URL, manda la generacion que ya esta en pantalla.
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     const alVolver = () => {
+      const search = window.location.search;
+      const vista = leerVista(search);
+      const genDeclarada = generacionDeclarada(search);
+      if (genDeclarada !== null) setActiveGen(genDeclarada);
+      setSearchQuery(vista.q);
+      setBaseFilter(vista.tema);
+      setSpriteFilter(vista.familia);
+      setStatusFilter(vista.estado);
+      setSortBy(vista.orden);
+      setShowUnreleased(vista.lanzados === '1');
+      setViewMode(vista.vista);
       const ruta = rutaSinIdioma(window.location.pathname);
       setEnAmigos(ruta.indexOf('/amigos') === 0);
       setEnCompartir(ruta.indexOf('/compartir') === 0);
       setEnGuia(esRutaGuia(ruta));
+      setEnAjustes(ruta.indexOf('/ajustes') === 0);
     };
     window.addEventListener('popstate', alVolver);
     return () => window.removeEventListener('popstate', alVolver);
@@ -1356,6 +1357,7 @@ function AppShell() {
           onOpenCompareModal={() => irA('/amigos')}
           onOpenShareModal={() => irA('/compartir')}
           onOpenAjustes={() => irA('/ajustes')}
+          onOpenInicio={() => irA('/')}
         />
       </div>
     );
@@ -1429,6 +1431,7 @@ function AppShell() {
           onOpenCompareModal={() => irA('/amigos')}
           onOpenShareModal={() => irA('/compartir')}
           onOpenAjustes={() => irA('/ajustes')}
+          onOpenInicio={() => irA('/')}
         />
       </div>
     );
@@ -1451,6 +1454,7 @@ function AppShell() {
           onOpenCompareModal={() => irA('/amigos')}
           onOpenShareModal={() => irA('/compartir')}
           onOpenAjustes={() => irA('/ajustes')}
+          onOpenInicio={() => irA('/')}
         />
       </div>
     );
@@ -1471,6 +1475,7 @@ function AppShell() {
           onOpenCompareModal={() => irA('/amigos')}
           onOpenShareModal={() => irA('/compartir')}
           onOpenAjustes={() => irA('/ajustes')}
+          onOpenInicio={() => irA('/')}
         />
       </div>
     );
@@ -1719,6 +1724,7 @@ function AppShell() {
         onOpenCompareModal={() => irA('/amigos')}
         onOpenShareModal={() => irA('/compartir')}
         onOpenAjustes={() => irA('/ajustes')}
+        onOpenInicio={() => irA('/')}
       />
 
     </div>

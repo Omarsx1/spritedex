@@ -2,7 +2,7 @@
 // fijan el contrato de ida y vuelta, incluido lo que NO se debe pisar (friend, studio, perf).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { leerVista, escribirVista, VISTA_POR_DEFECTO } from '../src/utils/vistaUrl.js';
+import { leerVista, escribirVista, generacionDeclarada, VISTA_POR_DEFECTO } from '../src/utils/vistaUrl.js';
 
 test('sin parametros devuelve la vista por defecto', () => {
   assert.deepEqual(leerVista(''), VISTA_POR_DEFECTO);
@@ -70,5 +70,16 @@ test('ida y vuelta: lo escrito se lee igual', () => {
 test('la busqueda con espacios y acentos sobrevive al viaje', () => {
   const escrito = escribirVista({ q: 'impulso aterrador' });
   assert.equal(leerVista(escrito).q, 'impulso aterrador');
+});
+
+test('generacionDeclarada distingue "no dice nada" de "dice la 2ª"', () => {
+  // Sin gen no hay opinion: al volver atras manda la generacion que ya esta en pantalla.
+  assert.equal(generacionDeclarada(''), null);
+  assert.equal(generacionDeclarada('?'), null);
+  assert.equal(generacionDeclarada('?friend=ABC'), null);
+  // Declarada, se adopta tal cual (incluida la 2ª, que es la que antes se colaba sola).
+  assert.equal(generacionDeclarada('?gen=2'), 2);
+  assert.equal(generacionDeclarada('?gen=4'), 4);
+  assert.equal(generacionDeclarada('?friend=ABC&gen=0'), 0);
 });
 

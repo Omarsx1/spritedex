@@ -62,6 +62,20 @@ export function leerVista(search = '') {
   return normalizarVista(entrada);
 }
 
+/**
+ * La generacion que la URL DECLARA, o null si no declara ninguna.
+ *
+ * Importa al volver atras. Las rutas internas se empujan limpias (/amigos, /compartir), sin
+ * `?gen=`, y leerVista cae a su valor por defecto: la 2ª generacion. Adoptar ese valor al
+ * volver atras repintaba la app con el tema de Override, que es de otra temporada. Sin
+ * `gen` en la URL no hay opinion que adoptar: manda la generacion que ya esta en pantalla.
+ */
+export function generacionDeclarada(search = '') {
+  const cadena = texto(search);
+  if (!/[?&]gen=/.test(cadena)) return null;
+  return Number(leerVista(cadena).gen);
+}
+
 // Devuelve la cadena de query (?a=1&b=2) lista para pegar al pathname. Solo escribe lo que se
 // sale de lo por defecto, para que la URL no se llene de ruido.
 export function escribirVista(vista = {}, search = '') {
