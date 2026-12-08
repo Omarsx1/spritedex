@@ -14,7 +14,7 @@ import {
   subscribeSeasonalState
 } from '../src/config/seasonalEvent.js';
 import { HALLOWEEN_COLORS, isBatSwarmActive, batBurstFor } from '../src/utils/confetti.js';
-import { rutaFondoPlantilla, rutaFondoRespaldo } from '../src/utils/canvasExporter.js';
+import { rutaFondoPlantilla, rutaFondoRespaldo, resolverFondoPlantilla } from '../src/utils/canvasExporter.js';
 import { createBatSwarm, fireFlyingBats } from '../src/utils/batSwarm.js';
 
 const INSIDE = new Date('2026-10-15T12:00:00-05:00');
@@ -161,25 +161,42 @@ test('maxear dispara mas murcielagos que atrapar', () => {
   assert.equal(batBurstFor({ maxeo: false }).count, alAtrapar.count, 'solo maxear cambia');
 });
 
-test('la plantilla de compartir usa el fondo de temporada', () => {
-  const RealDate = Date;
+test('el fondo de la lona depende del tema resuelto, no del DOM', () => {
+  // La misma bandera que decide la tinta y el HUD alimenta el fondo: por eso la funcion
+  // acepta el tema resuelto y no vuelve a preguntar al documento.
+  assert.equal(resolverFondoPlantilla('checklist', true), '/Infinito/share_bg.webp');
+  assert.equal(resolverFondoPlantilla('square', true), '/Infinito/share_bg.webp');
+  assert.equal(resolverFondoPlantilla('checklist', false), '/vertical_3gen.webp');
+  assert.equal(resolverFondoPlantilla('square', false), '/cuadrado_3gen.webp');
+});
+
+test('la plantilla de compartir usa el arte de la temporada', () => {
   const RealWindow = globalThis.window;
-  const conFecha = (iso) => class extends RealDate {
-    constructor(...args) { super(...(args.length ? args : [iso])); }
-    static now() { return new RealDate(iso).getTime(); }
-  };
+  const RealDocument = globalThis.document;
 
   globalThis.window = { location: { search: '' } };
+  globalThis.document = undefined;
   try {
-    // La plantilla usa el arte de la 3a generacion, por formato.
+    // Fuera de Infinito, la 3a generacion sigue con su arte por formato.
     assert.equal(rutaFondoPlantilla('square'), '/cuadrado_3gen.webp', 'el cuadrado usa su arte');
     assert.equal(rutaFondoPlantilla('checklist'), '/vertical_3gen.webp', 'el vertical usa el suyo');
     assert.equal(rutaFondoPlantilla(), '/vertical_3gen.webp', 'por defecto, vertical');
     assert.equal(rutaFondoRespaldo('square'), '/vertical_3gen.webp', 'respaldo del cuadrado');
     assert.equal(rutaFondoRespaldo('checklist'), '/cuadrado_3gen.webp', 'respaldo del vertical');
   } finally {
-    globalThis.Date = RealDate;
     if (RealWindow === undefined) delete globalThis.window;
     else globalThis.window = RealWindow;
+  }
+
+  // Con el tema Infinito encendido manda su arte: uno solo para los dos formatos,
+  // porque se dibuja en modo cover.
+  globalThis.document = { documentElement: { classList: { contains: (clase) => clase === 'theme-infinito' } } };
+  try {
+    assert.equal(rutaFondoPlantilla('square'), '/Infinito/share_bg.webp');
+    assert.equal(rutaFondoPlantilla('checklist'), '/Infinito/share_bg.webp');
+    assert.equal(rutaFondoPlantilla(), '/Infinito/share_bg.webp');
+  } finally {
+    if (RealDocument === undefined) delete globalThis.document;
+    else globalThis.document = RealDocument;
   }
 });

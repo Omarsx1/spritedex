@@ -2,10 +2,11 @@
 // Inspirado en el diseño 'CHAPTER 7 | SEASON 4: OVERRIDE' de Fortnite
 // Extension explicita: Vite resuelve igual, y asi el modulo tambien carga en Node
 // (el runner de pruebas nativo no completa extensiones).
-import { t } from '../i18n/texto.js';
+import { t, getLang } from '../i18n/texto.js';
 import { pickName } from './spriteName.js';
 import { rutaAssetEspiritu } from './spriteAssets.js';
 import { isFortnitemaresActive } from '../config/seasonalEvent.js';
+import { isInfinitoActive } from '../config/infinito.js';
 import { DOMINIO_PUBLICO, HOST_PUBLICO } from './dominioPublico.js';
 
 // Dominio del pie de la captura. La migracion ya termino: la firma derecha apunta SIEMPRE
@@ -29,19 +30,38 @@ export function textoParaQR(url = dominioParaCompartir()) {
 }
 
 /**
- * Fondo de la plantilla de compartir: la 3a generacion tiene su propio arte por
- * formato. Vertical usa vertical_3gen.webp y el cuadrado cuadrado_3gen.webp. Si
- * esa imagen no cargara, se cae al otro formato y luego al fondo clasico: la
- * plantilla nunca se queda sin fondo.
+ * Fondo de la plantilla de compartir. En Infinito (4ª temporada) manda su propio
+ * arte, uno solo para los dos formatos porque se dibuja en modo cover. Fuera de
+ * la temporada queda la 3ª generacion, con un arte por formato: vertical_3gen.webp
+ * y cuadrado_3gen.webp. Si la imagen no cargara, se cae al otro formato y luego al
+ * fondo clasico: la plantilla nunca se queda sin fondo.
  */
 // Tinta de la lona sobre el mapa claro de la 3a generacion.
 export const TINTA_LONA = '#0f2b63';
+// Sobre el arte oscuro de Infinito esa tinta se perderia: el texto va en claro y el
+// acento del pie usa el cyan de la temporada.
+export const TINTA_INFINITO = '#eef1ff';
+export const ACENTO_INFINITO = '#00F0E8';
 
+export const FONDO_INFINITO = '/Infinito/share_bg.webp';
 export const FONDO_VERTICAL_3GEN = '/vertical_3gen.webp';
 export const FONDO_CUADRADO_3GEN = '/cuadrado_3gen.webp';
 
-export function rutaFondoPlantilla(format = 'checklist') {
+// Logo de Infinito: dos versiones del wordmark, como en el hero. El español sirve
+// tambien al portugues, igual que en Header.
+export function rutaLogoInfinito(lang = getLang()) {
+  return lang === 'en' ? '/Infinito/infinito-en.webp' : '/Infinito/infinito-es.webp';
+}
+
+// Fondo para un tema resuelto: la funcion pura que comparten la clave de cache y el dibujo,
+// para que los dos no puedan discrepar.
+export function resolverFondoPlantilla(format = 'checklist', esInfinito = isInfinitoActive()) {
+  if (esInfinito) return FONDO_INFINITO;
   return format === 'square' ? FONDO_CUADRADO_3GEN : FONDO_VERTICAL_3GEN;
+}
+
+export function rutaFondoPlantilla(format = 'checklist') {
+  return resolverFondoPlantilla(format);
 }
 
 export function rutaFondoRespaldo(format = 'checklist') {
@@ -85,7 +105,7 @@ export const DEFAULT_EXPORT_FORMAT = 'checklist';
 export const DEFAULT_EXPORT_BG_STYLE = 'glitch_override';
 
 // Clave canónica unificada para caché de plantillas de canvas (0ms instantáneo y sin colisiones entre filtros)
-export function getCanvasCacheKey(format = DEFAULT_EXPORT_FORMAT, bgStyle = DEFAULT_EXPORT_BG_STYLE, count = 0, ownedCount = 0, spritesList = [], userState = {}, usuario = '', alcance = 'all', generalOwned = null, generalTotal = null) {
+export function getCanvasCacheKey(format = DEFAULT_EXPORT_FORMAT, bgStyle = DEFAULT_EXPORT_BG_STYLE, count = 0, ownedCount = 0, spritesList = [], userState = {}, usuario = '', alcance = 'all', generalOwned = null, generalTotal = null, esInfinito = isInfinitoActive()) {
   let hash = 0;
   if (Array.isArray(spritesList) && spritesList.length > 0) {
     for (let i = 0; i < spritesList.length; i++) {
@@ -152,7 +172,17 @@ export function getCanvasCacheKey(format = DEFAULT_EXPORT_FORMAT, bgStyle = DEFA
   // v70: la plantilla estrena el arte de la 3a generacion por formato y el velo baja al
   // 45%. La ruta del fondo entra en la clave: un cambio de fondo invalida lo cacheado.
   // v71: cabecera estilo poster (FORTNITE en azul marino), velo al 22% y textos en tinta.
-  return `v85_${format}_${bgStyle}_${rutaFondoPlantilla(format)}_${count}_${ownedCount}_${alcance || 'all'}_${generalOwned ?? 'x'}/${generalTotal ?? 'x'}_${usuario || 'sin'}__${hash}`;
+  // v86: temporada Infinito: fondo propio, wordmark ES/EN en el encabezado, tinta clara y
+  // HUD de cristal violeta. El idioma entra en la clave porque el logo cambia con el: una
+  // captura guardada en español no vale cuando la app esta en ingles.
+  // v87: faldones de contraste en el encabezado y el pie, contorno oscuro en los nombres y
+  // el tema se resuelve UNA vez por captura. Un pase intermedio de v86 quedo guardado con
+  // el arte nuevo y la tinta vieja: esa clave no se puede reutilizar.
+  // v88: el HUD de Infinito pasa a una capsula limpia con barra fina cyan→violeta (sin
+  // placas en las esquinas ni lingote dorado). Cada cambio de dibujo sube esta version:
+  // la clave es lo unico que impide servir una captura vieja desde Cache Storage.
+  // v89: atrapado pasa al verde de la app (el oro es de maxeado) y el % del HUD al cyan.
+  return `v89_${getLang()}_${format}_${bgStyle}_${resolverFondoPlantilla(format, esInfinito)}_${count}_${ownedCount}_${alcance || 'all'}_${generalOwned ?? 'x'}/${generalTotal ?? 'x'}_${usuario || 'sin'}__${hash}`;
 }
 
 // Helper to pre-load image for canvas drawing with instantaneous in-memory caching
@@ -588,7 +618,11 @@ export async function generateSpritedexCardImage({
   const effectiveBgStyle = bgStyle || (useBackgroundTemplate ? 'glitch_override' : 'dark_matrix');
   const ownedCount = spritesList.filter(s => userState[s.id]?.owned).length;
   const firma = String(usuario || '').trim();
-  const cacheKey = getCanvasCacheKey(format, effectiveBgStyle, spritesList.length, ownedCount, spritesList, userState, firma, alcance, progresoGeneral?.owned ?? null, progresoGeneral?.total ?? null);
+  // El tema se resuelve UNA vez y de aqui salen la clave, el fondo y el dibujo. Antes el
+  // fondo preguntaba al DOM por su cuenta: una captura con el arte nuevo y la tinta vieja
+  // era posible si el tema cambiaba entre una lectura y la otra.
+  const esInfinito = isInfinitoActive();
+  const cacheKey = getCanvasCacheKey(format, effectiveBgStyle, spritesList.length, ownedCount, spritesList, userState, firma, alcance, progresoGeneral?.owned ?? null, progresoGeneral?.total ?? null, esInfinito);
 
   // 1. Devolución instantánea a 0ms si la plantilla ya fue generada previamente
   if (globalCanvasCache.has(cacheKey)) {
@@ -604,8 +638,8 @@ export async function generateSpritedexCardImage({
 
   const loadedImagesMap = {};
 
-  // Fondo de la plantilla: arte de la 3a generacion segun el formato.
-  const fondo = rutaFondoPlantilla(format);
+  // Fondo de la plantilla: el arte de Infinito o el de la 3a generacion segun el formato.
+  const fondo = resolverFondoPlantilla(format, esInfinito);
   const bgImgPromise = loadImage(fondo).then((img) => {
     if (img) return img;
     // Si falta el del formato, se prueba el otro y por ultimo el clasico.
@@ -614,6 +648,8 @@ export async function generateSpritedexCardImage({
 
   // En temporada el encabezado usa el logo real de Fortnitemares (el mismo SVG del hero).
   const logoMaresPromise = isFortnitemaresActive() ? loadImage('/fortnitemares.svg') : Promise.resolve(null);
+  // En Infinito, el wordmark del hero (ES/EN segun el idioma).
+  const logoInfinitoPromise = esInfinito ? loadImage(rutaLogoInfinito()) : Promise.resolve(null);
 
   // Con alguien esperando (modal abierto) se piden todas de golpe porque el objetivo
   // es que la captura salga ya. En segundo plano se piden de a pocas: el precálculo
@@ -640,6 +676,9 @@ export async function generateSpritedexCardImage({
     logoMaresPromise.then((img) => {
       if (img) loadedImagesMap['__logo_mares__'] = img;
     }),
+    logoInfinitoPromise.then((img) => {
+      if (img) loadedImagesMap['__logo_infinito__'] = img;
+    }),
     // La corona se pide siempre, aunque no haya ningun espiritu maxeado: pesa menos de
     // 1 KB y asi la ficha no se queda sin ella porque la peticion llegue tarde.
     loadImage(CORONA_MAESTRIA, true).then((img) => {
@@ -653,6 +692,7 @@ export async function generateSpritedexCardImage({
     userState,
     format,
     bgStyle: effectiveBgStyle,
+    esInfinito,
     loadedImagesMap,
     usuario: firma,
     alcance,
@@ -958,6 +998,7 @@ async function renderGlitchOverrideTemplate({
   userState,
   format,
   bgStyle,
+  esInfinito: temaInfinito = false,
   loadedImagesMap,
   usuario = '',
   alcance = 'all',
@@ -994,6 +1035,9 @@ async function renderGlitchOverrideTemplate({
   let cellH;
   // En temporada el encabezado lleva el logo real de Fortnitemares, que necesita mas alto.
   const enTemporada = isFortnitemaresActive();
+  // Infinito también cambia el encabezado: wordmark del hero en vez del título de texto.
+  // Llega resuelto desde generateSpritedexCardImage: la misma bandera decide el fondo.
+  const esInfinito = temaInfinito && !enTemporada;
   let headerH = enTemporada ? 265 : 195;
   const paddingX = 36;
 
@@ -1116,6 +1160,23 @@ async function renderGlitchOverrideTemplate({
     headerH = Math.max(headerH, altoNecesario);
   }
 
+  // Infinito: la linea de generacion arriba y debajo el wordmark del hero. La reserva usa
+  // los MISMOS huecos que el dibujo (linea, logo, hueco de capsula vacio, HUD y margen),
+  // para que el logo nunca pise la barra de progreso ni la primera fila.
+  let logoInfinitoListo = null;
+  if (esInfinito) {
+    const u = Math.min(1.15, anchoDiseno / 1200);
+    const fuenteLogo = loadedImagesMap['__logo_infinito__'];
+    const logoW = Math.min(Math.round(anchoDiseno * 0.58), width - paddingX * 2);
+    const proporcion = fuenteLogo?.naturalWidth
+      ? fuenteLogo.naturalHeight / fuenteLogo.naturalWidth
+      : 0.185;
+    const logoH = Math.round(logoW * proporcion);
+    const altoNecesario = Math.round(36 * u) + Math.round(12 * u) + logoH + Math.round(18 * u) + Math.round(16 * u) + Math.round(36 * u) + 16;
+    headerH = Math.max(headerH, altoNecesario);
+    if (fuenteLogo) logoInfinitoListo = { capa: fuenteLogo, w: logoW, ratio: proporcion };
+  }
+
   // El HUD de pocas fichas ocupa mas alto y se separa de la capsula: se reserva ese extra
   // en el encabezado para que la primera fila no se le venga encima.
   if (hudGrande) {
@@ -1159,6 +1220,21 @@ async function renderGlitchOverrideTemplate({
   const bgImg = loadedImagesMap['__bg_override__'];
   drawCyberMatrixBackground(ctx, width, height, bgStyle, bgImg);
 
+  // El arte de Infinito tiene destellos casi blancos en los bordes y, sobre ellos, ni el
+  // blanco ni el cyan del texto se leen. El centro del arte queda intacto: el encabezado y
+  // el pie reciben un faldon oscuro que sostiene su texto, como en un poster.
+  if (esInfinito) {
+    const faldon = ctx.createLinearGradient(0, 0, 0, height);
+    const finCabecera = Math.min(0.5, Math.max(0.12, headerH / height));
+    const inicioPie = Math.max(0.5, 1 - Math.max(0.18, footerH / height) * 1.35);
+    faldon.addColorStop(0, 'rgba(5, 7, 22, 0.78)');
+    faldon.addColorStop(finCabecera, 'rgba(5, 7, 22, 0)');
+    faldon.addColorStop(inicioPie, 'rgba(5, 7, 22, 0)');
+    faldon.addColorStop(1, 'rgba(5, 7, 22, 0.88)');
+    ctx.fillStyle = faldon;
+    ctx.fillRect(0, 0, width, height);
+  }
+
   await cederTurno();
 
   // 2. HEADER SECTION (GLITCH OVERRIDE STYLE)
@@ -1169,6 +1245,8 @@ async function renderGlitchOverrideTemplate({
   // solo cambian los textos y el acento, para que la lona siga siendo reconocible.
   const acentoCabecera = enTemporada ? '#e879f9' : '#00F0E8';
   const acentoCabeceraRgba = enTemporada ? 'rgba(232, 121, 249, 0.7)' : 'rgba(0, 240, 232, 0.7)';
+  // Tinta del encabezado: azul marino sobre el mapa claro, clara sobre el arte de Infinito.
+  const tintaCabecera = esInfinito ? TINTA_INFINITO : TINTA_LONA;
 
   // En temporada el titulo es el logo de Fortnitemares (el mismo arte del hero). Si la
   // imagen no cargara, se cae al titulo de texto para no dejar el encabezado vacio.
@@ -1214,21 +1292,51 @@ async function renderGlitchOverrideTemplate({
     ctx.restore();
     // La capsula se ancla al borde visible de las letras, no al lienzo del SVG.
     titleY = logoY + logoMaresListo.borde;
+  } else if (logoInfinitoListo) {
+    // Temporada Infinito: la linea de generacion arriba y debajo el wordmark real del hero
+    // (ES/EN segun el idioma). El arte ya viene claro e iridiscente, asi que se dibuja tal
+    // cual: no necesita mascara ni degradado, solo la sombra violeta que lo separa del fondo.
+    ctx.font = `900 ${Math.round(15 * Math.min(1.2, scale))}px "Outfit", "Inter", "Arial Black", sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.letterSpacing = '3px';
+    ctx.shadowColor = 'rgba(4, 6, 20, 0.75)';
+    ctx.shadowBlur = 0;
+    const topTextY = Math.round(36 * Math.min(1.15, scale));
+    ctx.fillStyle = TINTA_INFINITO;
+    ctx.fillText(t('lona.arribaInfinito'), width / 2, topTextY);
+
+    // El logo se limita al ancho del lienzo final: con 2-3 fichas el vertical se estrecha.
+    const logoW = Math.min(logoInfinitoListo.w, width - paddingX * 2);
+    const logoH = Math.round(logoW * logoInfinitoListo.ratio);
+    const logoX = (width - logoW) / 2;
+    const logoY = topTextY + Math.round(12 * Math.min(1.15, scale));
+    ctx.save();
+    ctx.shadowColor = 'rgba(167, 139, 250, 0.38)';
+    ctx.shadowBlur = Math.round(16 * Math.min(1.2, scale)) * EXPORT_SCALE;
+    ctx.drawImage(logoInfinitoListo.capa, logoX, logoY, logoW, logoH);
+    ctx.restore();
+    titleY = logoY + logoH;
   } else {
     // Linea pequena: temporada y generacion.
     ctx.font = `900 ${Math.round(15 * Math.min(1.2, scale))}px "Outfit", "Inter", "Arial Black", sans-serif`;
-    ctx.fillStyle = TINTA_LONA;
+    ctx.fillStyle = tintaCabecera;
     ctx.textAlign = 'center';
     ctx.letterSpacing = '3px';
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.25)';
+    ctx.shadowColor = esInfinito ? 'rgba(4, 6, 20, 0.75)' : 'rgba(0, 0, 0, 0.25)';
     ctx.shadowBlur = 0;
     const topTextY = Math.round(36 * Math.min(1.15, scale));
-    ctx.fillText(enTemporada ? t('lona.arribaMares') : t('lona.arriba'), width / 2, topTextY);
+    ctx.fillText(
+      enTemporada ? t('lona.arribaMares') : esInfinito ? t('lona.arribaInfinito') : t('lona.arriba'),
+      width / 2,
+      topTextY
+    );
 
     // Lockup en una sola linea: FORTNITE CAZATESOROS, ajustado al ancho.
     const titleText = enTemporada
       ? t('lona.tituloMares')
-      : `${t('lona.titulo')} ${t('lona.temporada')}`;
+      : esInfinito
+        ? t('lona.tituloInfinito')
+        : `${t('lona.titulo')} ${t('lona.temporada')}`;
     const baseTitleFontSize = isSquare ? (cols >= 8 ? 62 : 70) : 78;
     let titleFontSize = Math.round(baseTitleFontSize * Math.min(1.22, Math.max(0.9, scale)));
     ctx.font = `900 ${titleFontSize}px "Burbank Big Condensed", "Impact", "Arial Black", sans-serif`;
@@ -1243,9 +1351,9 @@ async function renderGlitchOverrideTemplate({
     titleY = topTextY + Math.round(titleFontSize * 0.92);
 
     // Sombra corta y dura: el wordmark se despega del mapa sin brillos neon.
-    ctx.fillStyle = 'rgba(8, 20, 48, 0.28)';
+    ctx.fillStyle = esInfinito ? 'rgba(4, 6, 20, 0.6)' : 'rgba(8, 20, 48, 0.28)';
     ctx.fillText(titleText, width / 2 + 2, titleY + 3);
-    ctx.fillStyle = TINTA_LONA;
+    ctx.fillStyle = tintaCabecera;
     ctx.fillText(titleText, width / 2, titleY);
     ctx.shadowBlur = 0;
   }
@@ -1297,57 +1405,105 @@ async function renderGlitchOverrideTemplate({
   const hudPadX = Math.round(14 * factorHud);
 
   // HUD de madera, como el buscador de la pagina: marco de madera, panel de
-  // papiro dentro y esquinas metalicas con su clavo.
+  // papiro dentro y esquinas metalicas con su clavo. En Infinito la app convierte esos
+  // bloques de papiro en cristal violeta, asi que la lona hace lo mismo pero mas limpia:
+  // una sola capsula, sin placas en las esquinas, y una barra fina con degradado
+  // cyan→violeta en vez del lingote dorado de la temporada pasada.
+  const hudPaleta = esInfinito ? {
+    marco: ['#2b1a52', '#1a0f38', '#120a24'],
+    marcoBorde: 'rgba(167, 139, 250, 0.45)',
+    filoLuz: 'rgba(233, 213, 255, 0.22)',
+    panel: ['rgba(48, 30, 92, 0.92)', 'rgba(15, 9, 34, 0.94)'],
+    panelBorde: 'rgba(139, 92, 246, 0.32)',
+    inset: 0,
+    placas: false,
+    numero: '#f5f3ff',
+    etiqueta: '#c4b5fd',
+    progreso: '#7dd3fc',
+    riel: 'rgba(10, 6, 26, 0.85)',
+    rielBorde: 'rgba(167, 139, 250, 0.30)',
+    marcas: null,
+    barra: ['#22d3ee', '#818cf8', '#a855f7'],
+    barH: 6,
+    brillo: 'rgba(255, 255, 255, 0.22)',
+    remate: null,
+    glow: 'rgba(139, 92, 246, 0.55)'
+  } : {
+    marco: ['#7c532d', '#5f3b1e', '#452814'],
+    marcoBorde: 'rgba(30, 16, 6, 0.85)',
+    filoLuz: 'rgba(255, 226, 170, 0.28)',
+    panel: ['#f1dfb4', '#dcc08c'],
+    panelBorde: 'rgba(120, 82, 38, 0.55)',
+    inset: 5,
+    placas: true,
+    placa: ['#eddfb9', '#bda474', '#5d4823'],
+    placaBorde: 'rgba(70, 48, 18, 0.8)',
+    clavo: '#fff6e2',
+    numero: '#33200d',
+    etiqueta: '#6b4a2a',
+    progreso: '#8a5316',
+    riel: 'rgba(74, 42, 16, 0.22)',
+    rielBorde: 'rgba(74, 42, 16, 0.35)',
+    marcas: 'rgba(74, 42, 16, 0.25)',
+    barra: ['#a76a1f', '#e0a83c', '#f5c542'],
+    barH: 8,
+    brillo: 'rgba(255, 246, 214, 0.35)',
+    remate: 'rgba(255, 255, 255, 0.95)',
+    glow: null
+  };
+
   roundRect(ctx, hudX, hudY, hudW, hudH, 6);
   const maderaHud = ctx.createLinearGradient(hudX, hudY, hudX, hudY + hudH);
-  maderaHud.addColorStop(0, '#7c532d');
-  maderaHud.addColorStop(0.45, '#5f3b1e');
-  maderaHud.addColorStop(1, '#452814');
+  maderaHud.addColorStop(0, hudPaleta.marco[0]);
+  maderaHud.addColorStop(0.45, hudPaleta.marco[1]);
+  maderaHud.addColorStop(1, hudPaleta.marco[2]);
   ctx.fillStyle = maderaHud;
   ctx.fill();
-  ctx.strokeStyle = 'rgba(30, 16, 6, 0.85)';
+  ctx.strokeStyle = hudPaleta.marcoBorde;
   ctx.lineWidth = 1;
   ctx.stroke();
   // Filo de luz arriba.
-  ctx.fillStyle = 'rgba(255, 226, 170, 0.28)';
+  ctx.fillStyle = hudPaleta.filoLuz;
   ctx.fillRect(hudX + 3, hudY + 1, hudW - 6, 1);
 
-  // Panel de papiro.
-  const panelInset = Math.max(4, Math.round(5 * factorHud));
+  // Panel de papiro (o de cristal violeta, en Infinito).
+  const panelInset = hudPaleta.inset === 0 ? 0 : Math.max(4, Math.round(hudPaleta.inset * factorHud));
   const panelX = hudX + panelInset;
   const panelY = hudY + panelInset;
   const panelW = hudW - panelInset * 2;
   const panelH = hudH - panelInset * 2;
   roundRect(ctx, panelX, panelY, panelW, panelH, 3);
   const papelHud = ctx.createLinearGradient(panelX, panelY, panelX, panelY + panelH);
-  papelHud.addColorStop(0, '#f1dfb4');
-  papelHud.addColorStop(1, '#dcc08c');
+  papelHud.addColorStop(0, hudPaleta.panel[0]);
+  papelHud.addColorStop(1, hudPaleta.panel[1]);
   ctx.fillStyle = papelHud;
   ctx.fill();
-  ctx.strokeStyle = 'rgba(120, 82, 38, 0.55)';
+  ctx.strokeStyle = hudPaleta.panelBorde;
   ctx.lineWidth = 1;
   ctx.stroke();
 
-  // Esquinas metalicas con clavo.
-  const placa = Math.max(7, Math.round(9 * factorHud));
-  const clavos = [
-    [hudX, hudY], [hudX + hudW - placa, hudY],
-    [hudX, hudY + hudH - placa], [hudX + hudW - placa, hudY + hudH - placa]
-  ];
-  for (const [px, py] of clavos) {
-    const metal = ctx.createLinearGradient(px, py, px + placa, py + placa);
-    metal.addColorStop(0, '#eddfb9');
-    metal.addColorStop(0.4, '#bda474');
-    metal.addColorStop(1, '#5d4823');
-    ctx.fillStyle = metal;
-    ctx.fillRect(px, py, placa, placa);
-    ctx.fillStyle = '#fff6e2';
-    ctx.beginPath();
-    ctx.arc(px + placa / 2, py + placa / 2, Math.max(1, placa * 0.16), 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(70, 48, 18, 0.8)';
-    ctx.lineWidth = 0.8;
-    ctx.stroke();
+  // Esquinas metalicas con clavo (solo en la madera: en Infinito sobran).
+  if (hudPaleta.placas) {
+    const placa = Math.max(7, Math.round(9 * factorHud));
+    const clavos = [
+      [hudX, hudY], [hudX + hudW - placa, hudY],
+      [hudX, hudY + hudH - placa], [hudX + hudW - placa, hudY + hudH - placa]
+    ];
+    for (const [px, py] of clavos) {
+      const metal = ctx.createLinearGradient(px, py, px + placa, py + placa);
+      metal.addColorStop(0, hudPaleta.placa[0]);
+      metal.addColorStop(0.4, hudPaleta.placa[1]);
+      metal.addColorStop(1, hudPaleta.placa[2]);
+      ctx.fillStyle = metal;
+      ctx.fillRect(px, py, placa, placa);
+      ctx.fillStyle = hudPaleta.clavo;
+      ctx.beginPath();
+      ctx.arc(px + placa / 2, py + placa / 2, Math.max(1, placa * 0.16), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = hudPaleta.placaBorde;
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
   }
 
   // HUD Text: numero + etiqueta del alcance. En "Atrapados"/"Faltantes" el numero es el
@@ -1361,36 +1517,39 @@ async function renderGlitchOverrideTemplate({
   ctx.textAlign = 'left';
   // Numero en blanco y etiqueta clara: el alcance es informacion, no decoracion.
   ctx.font = `900 ${Math.round(13 * hudS)}px "Outfit", "Inter", sans-serif`;
-  ctx.fillStyle = '#33200d';
+  ctx.fillStyle = hudPaleta.numero;
   const numeroHudW = ctx.measureText(numeroHud).width;
   ctx.fillText(numeroHud, hudX + hudPadX, hudTextY);
   ctx.font = `700 ${Math.round(11 * hudS)}px "Outfit", "Inter", sans-serif`;
-  ctx.fillStyle = '#6b4a2a';
+  ctx.fillStyle = hudPaleta.etiqueta;
   ctx.fillText(etiquetaHud, hudX + hudPadX + numeroHudW + Math.round(4 * factorHud), hudTextY);
 
   ctx.textAlign = 'right';
   ctx.font = `900 ${Math.round(11 * hudS)}px "Outfit", "Inter", sans-serif`;
-  ctx.fillStyle = '#8a5316';
+  ctx.fillStyle = hudPaleta.progreso;
   ctx.fillText(usaGeneral ? t('lona.progresoGeneral', { pct: pctBarra }) : t('lona.progreso', { pct: pctBarra }), hudX + hudW - hudPadX, hudTextY);
 
-  // Barra neon del HUD: riel con borde, marcas de cuarto y remate encendido en el avance.
+  // Barra del HUD: riel con borde, marcas de cuarto y remate encendido en el avance.
   const barX = hudX + hudPadX;
-  const barH = Math.round(8 * hudS);
+  const barH = Math.round(hudPaleta.barH * hudS);
   const barY = hudY + hudH - barH - Math.round(5 * factorHud);
   const barW = hudW - hudPadX * 2;
   const barRadio = barH / 2;
 
   roundRect(ctx, barX, barY, barW, barH, barRadio);
-  ctx.fillStyle = 'rgba(74, 42, 16, 0.22)';
+  ctx.fillStyle = hudPaleta.riel;
   ctx.fill();
-  ctx.strokeStyle = 'rgba(74, 42, 16, 0.35)';
+  ctx.strokeStyle = hudPaleta.rielBorde;
   ctx.lineWidth = 1;
   ctx.stroke();
 
-  // Marcas de 25/50/75: el riel se lee como medidor y no como una linea vacia.
-  ctx.fillStyle = 'rgba(74, 42, 16, 0.25)';
-  for (const cuarto of [0.25, 0.5, 0.75]) {
-    ctx.fillRect(Math.round(barX + barW * cuarto), Math.round(barY + barH * 0.3), 1, Math.round(barH * 0.4));
+  // Marcas de 25/50/75: el riel se lee como medidor y no como una linea vacia. En Infinito
+  // se quitan: la capsula ya es limpia y las marcas la ensuciaban.
+  if (hudPaleta.marcas) {
+    ctx.fillStyle = hudPaleta.marcas;
+    for (const cuarto of [0.25, 0.5, 0.75]) {
+      ctx.fillRect(Math.round(barX + barW * cuarto), Math.round(barY + barH * 0.3), 1, Math.round(barH * 0.4));
+    }
   }
 
   const avance = Math.min(100, Math.max(0, pctBarra));
@@ -1401,26 +1560,35 @@ async function renderGlitchOverrideTemplate({
     // no cuanto mide el relleno (antes, al 20%, el arcoiris entero cabia en ese 20% y la
     // barra parecia completa; ahora la punta solo llega al cian cerca del final).
     const grad = ctx.createLinearGradient(barX, barY, barX + barW, barY);
-    grad.addColorStop(0, '#a76a1f');
-    grad.addColorStop(0.6, '#e0a83c');
-    grad.addColorStop(1, '#f5c542');
+    grad.addColorStop(0, hudPaleta.barra[0]);
+    grad.addColorStop(0.6, hudPaleta.barra[1]);
+    grad.addColorStop(1, hudPaleta.barra[2]);
+    ctx.save();
+    // En Infinito el relleno enciende su propio resplandor violeta: se lee como neon.
+    if (hudPaleta.glow) {
+      ctx.shadowColor = hudPaleta.glow;
+      ctx.shadowBlur = 8 * EXPORT_SCALE;
+    }
     ctx.fillStyle = grad;
     ctx.fill();
+    ctx.restore();
 
     // Brillo superior: le da volumen de cristal al relleno sin ensuciar el color.
     const brilloW = fillW - barH;
     if (brilloW > 2) {
-      ctx.fillStyle = 'rgba(255, 246, 214, 0.35)';
+      ctx.fillStyle = hudPaleta.brillo;
       ctx.fillRect(barX + barRadio, barY + Math.max(1, Math.round(barH * 0.18)), brilloW, Math.max(1, Math.round(barH * 0.2)));
     }
 
     // Remate luminoso: el borde del avance queda encendido, como el cabezal del medidor.
-    ctx.save();
-    ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
-    ctx.shadowBlur = 7 * EXPORT_SCALE;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-    ctx.fillRect(barX + fillW - 1.5, barY + 1, 2, barH - 2);
-    ctx.restore();
+    if (hudPaleta.remate) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
+      ctx.shadowBlur = 7 * EXPORT_SCALE;
+      ctx.fillStyle = hudPaleta.remate;
+      ctx.fillRect(barX + fillW - 1.5, barY + 1, 2, barH - 2);
+      ctx.restore();
+    }
   }
 
   ctx.restore();
@@ -1691,6 +1859,22 @@ async function renderGlitchOverrideTemplate({
     const lineHeight = tamanoNombre * NOMBRE_LINE_RATIO;
     const bloqueTop = bandaTop + Math.max(0, (bandaAlto - medidaNombre.alto) / 2);
     const primeraLineaY = bloqueTop + medidaNombre.ascendente;
+    // En Infinito el nombre lleva contorno oscuro, igual que la etiqueta de estado: es lo
+    // que lo mantiene legible sobre los destellos casi blancos del arte, donde el blanco
+    // solo se perderia. Sobre el fondo oscuro el contorno no se nota.
+    if (esInfinito) {
+      ctx.save();
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.lineJoin = 'round';
+      ctx.miterLimit = 2;
+      ctx.lineWidth = Math.max(2, tamanoNombre * 0.14);
+      ctx.strokeStyle = 'rgba(4, 6, 20, 0.55)';
+      for (let f = 0; f < nameFit.lines.length; f += 1) {
+        ctx.strokeText(nameFit.lines[f], cardX + cardW / 2, primeraLineaY + f * lineHeight);
+      }
+      ctx.restore();
+    }
     for (let f = 0; f < nameFit.lines.length; f += 1) {
       ctx.fillText(nameFit.lines[f], cardX + cardW / 2, primeraLineaY + f * lineHeight);
     }
@@ -1708,8 +1892,12 @@ async function renderGlitchOverrideTemplate({
     // - MAXEADO ya no cambia el color del texto: lo dice la CORONA sobre el espiritu, igual
     //   que en la rejilla de la app.
     // Paleta de la temporada, oscurecida: sobre el papiro claro el oro y el oxido
-    // claros se perdian. Ambos tienen que leerse de un vistazo.
-    const estadoColor = isOwned ? '#6f4700' : '#6b1a10';
+    // claros se perdian. Ambos tienen que leerse de un vistazo. Sobre el arte oscuro
+    // de Infinito se invierte: versiones claras con contorno oscuro, y el verde de
+    // atrapado (el mismo de la app) en vez del oro, que en la app es de maxeado.
+    const estadoColor = isOwned
+      ? (esInfinito ? '#4ade80' : '#6f4700')
+      : (esInfinito ? '#ff6b6b' : '#6b1a10');
     const estadoTexto = isOwned ? t('lona.hackeado') : t('lona.faltante');
     // El texto va por debajo del centro de la banda: centrado quedaba a 5px de la linea
     // y se leia pegada a ella.
@@ -1739,15 +1927,18 @@ async function renderGlitchOverrideTemplate({
       cardW - 24,
       anchoTextoEstado + Math.max(18, badgeH * 1.1)
     );
-    ctx.fillStyle = isOwned ? 'rgba(111, 71, 0, 0.85)' : 'rgba(107, 26, 16, 0.8)';
+    ctx.fillStyle = esInfinito
+      ? (isOwned ? 'rgba(74, 222, 128, 0.55)' : 'rgba(255, 107, 107, 0.5)')
+      : (isOwned ? 'rgba(111, 71, 0, 0.85)' : 'rgba(107, 26, 16, 0.8)');
     ctx.fillRect(centroFicha - anchoLinea / 2, badgeY, anchoLinea, 1);
 
     // Filo de crema antes del relleno: sobre el papiro claro el estado oscuro se
-    // separa del mapa, y sobre la franja azul tambien se lee.
+    // separa del mapa, y sobre la franja azul tambien se lee. En Infinito el filo es al
+    // reves: contorno oscuro para despegar el texto claro de los destellos del arte.
     ctx.lineJoin = 'round';
     ctx.miterLimit = 2;
-    ctx.strokeStyle = 'rgba(253, 246, 227, 0.45)';
-    ctx.lineWidth = Math.max(1.2, tamanoEstado * 0.12);
+    ctx.strokeStyle = esInfinito ? 'rgba(6, 8, 24, 0.82)' : 'rgba(253, 246, 227, 0.45)';
+    ctx.lineWidth = Math.max(1.2, tamanoEstado * 0.14);
     ctx.strokeText(estadoTexto, centroFicha, estadoY);
     ctx.fillStyle = estadoColor;
     ctx.fillText(estadoTexto, centroFicha, estadoY);
@@ -1785,25 +1976,31 @@ async function renderGlitchOverrideTemplate({
   if (usuario) {
     ctx.textAlign = 'left';
     ctx.font = `800 ${tamanioPie}px "Outfit", "Inter", sans-serif`;
-    // La firma tambien va en tinta sobre el mapa claro; en Fortnitemares, blanca.
-    ctx.fillStyle = enTemporada ? '#ffffff' : '#0f2b63';
-    ctx.shadowColor = enTemporada ? 'rgba(0, 240, 232, 0.45)' : 'rgba(255, 255, 255, 0.4)';
+    // La firma tambien va en tinta sobre el mapa claro; en Fortnitemares e Infinito,
+    // en claro, porque el arte de esas temporadas es oscuro.
+    ctx.fillStyle = enTemporada ? '#ffffff' : esInfinito ? TINTA_INFINITO : TINTA_LONA;
+    ctx.shadowColor = enTemporada
+      ? 'rgba(0, 240, 232, 0.45)'
+      : esInfinito
+        ? 'rgba(4, 6, 20, 0.75)'
+        : 'rgba(255, 255, 255, 0.4)';
     ctx.shadowBlur = 10 * EXPORT_SCALE;
     ctx.fillText(textoFirma, footerPadX, baseFilaY);
   }
-  // El dominio va en cyan y sin sombra: es el acento del pie y el unico texto que invita a
-  // visitar el sitio. Alineado a la derecha, misma base y misma talla adaptada que la firma.
+  // El dominio va en el acento de la temporada (o en negro sobre el mapa claro): es el
+  // unico texto que invita a visitar el sitio. Alineado a la derecha, misma base y misma
+  // talla adaptada que la firma.
   ctx.textAlign = 'right';
   ctx.font = `900 ${tamanioPie}px "Outfit", "Inter", sans-serif`;
   ctx.letterSpacing = '0.5px';
-  // El dominio va en negro sobre el fondo claro; en Fortnitemares sigue en cyan.
+  // El dominio va en negro sobre el fondo claro; en Fortnitemares e Infinito, en cyan.
   // Sin filo ni resplandor: el texto se sostiene solo.
   ctx.shadowBlur = 0;
-  if (enTemporada) {
+  if (enTemporada || esInfinito) {
     ctx.shadowColor = 'rgba(0, 240, 232, 0.45)';
     ctx.shadowBlur = 10 * EXPORT_SCALE;
   }
-  ctx.fillStyle = enTemporada ? '#00F0E8' : '#000000';
+  ctx.fillStyle = enTemporada || esInfinito ? ACENTO_INFINITO : '#000000';
   ctx.fillText(hostPie, width - footerPadX, baseFilaY);
   ctx.restore();
 

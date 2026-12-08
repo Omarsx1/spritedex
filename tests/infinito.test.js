@@ -52,3 +52,12 @@ test('the hero uses the Spanish and English Infinito wordmarks on generation 4',
   assert.match(header, /\/Infinito\/infinito-en\.webp/);
   assert.match(header, /\/Infinito\/infinito-es\.webp/);
 });
+
+test('the share template paints the Infinito art and wordmark', () => {
+  assert.ok(existsSync(new URL('../public/Infinito/share_bg.webp', import.meta.url)));
+
+  const exporter = readFileSync(new URL('../src/utils/canvasExporter.js', import.meta.url), 'utf8');
+  assert.match(exporter, /\/Infinito\/share_bg\.webp/, 'el fondo de la lona');
+  assert.match(exporter, /\/Infinito\/infinito-en\.webp/, 'el wordmark ingles');
+  assert.match(exporter, /\/Infinito\/infinito-es\.webp/, 'el wordmark español');
+});

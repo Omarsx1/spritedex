@@ -2,7 +2,8 @@
 // Corren con el runner que ya trae Node (pnpm test), sin dependencias nuevas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getCanvasCacheKey, DEFAULT_EXPORT_FORMAT, DEFAULT_EXPORT_BG_STYLE } from '../src/utils/canvasExporter.js';
+import { getCanvasCacheKey, rutaLogoInfinito, DEFAULT_EXPORT_FORMAT, DEFAULT_EXPORT_BG_STYLE } from '../src/utils/canvasExporter.js';
+import { fijarIdiomaEnMemoria } from '../src/i18n/texto.js';
 
 const sprites = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
 const clave = (estado, extra = {}) => getCanvasCacheKey(
@@ -45,6 +46,28 @@ test('la lista parcial invalida la clave por alcance y progreso general', () => 
 
 test('la clave lleva marca de version para poder invalidar todo de golpe', () => {
   assert.match(clave({}), /^v\d+_/);
+});
+
+test('cambiar el idioma invalida la clave: el wordmark va en ES o EN', () => {
+  const enEspanol = clave({});
+  const anterior = fijarIdiomaEnMemoria('en');
+  try {
+    assert.notEqual(enEspanol, clave({}), 'la captura en ingles no puede reutilizar la española');
+  } finally {
+    fijarIdiomaEnMemoria(anterior);
+  }
+});
+
+test('el logo de Infinito tiene version por idioma', () => {
+  const anterior = fijarIdiomaEnMemoria('en');
+  try {
+    assert.equal(rutaLogoInfinito(), '/Infinito/infinito-en.webp');
+    assert.equal(rutaLogoInfinito('es'), '/Infinito/infinito-es.webp');
+    // El portugues usa el mismo wordmark que el español, igual que en el hero.
+    assert.equal(rutaLogoInfinito('pt-BR'), '/Infinito/infinito-es.webp');
+  } finally {
+    fijarIdiomaEnMemoria(anterior);
+  }
 });
 
 test('el contrato por defecto no cambia por accidente', () => {
