@@ -487,6 +487,150 @@ html::after {
   transform: scale(0.96);
 }
 
+/* --- Coachmark unico de generaciones (ancorado al boton hamburguesa) --- */
+.gen-hint {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: min(268px, calc(100vw - 32px));
+  padding: 12px 12px 11px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(18, 22, 34, 0.98), rgba(10, 13, 22, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  z-index: 110;
+  animation: genHintIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gen-hint__arrow {
+  position: absolute;
+  top: -6px;
+  right: 11px;
+  width: 12px;
+  height: 12px;
+  background: rgba(18, 22, 34, 0.98);
+  border-left: 1px solid rgba(255, 255, 255, 0.13);
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  transform: rotate(45deg);
+}
+
+.gen-hint__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gen-hint__icon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(0, 240, 232, 0.12);
+  border: 1px solid rgba(0, 240, 232, 0.28);
+  color: var(--nav-accent, #00f0e8);
+}
+
+.gen-hint__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #f1f5f9;
+}
+
+.gen-hint__close {
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: rgba(203, 213, 225, 0.6);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.gen-hint__close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.gen-hint__text {
+  margin: 8px 0 10px;
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  line-height: 1.42;
+  color: rgba(203, 213, 225, 0.86);
+}
+
+.gen-hint__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gen-hint__gens {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gen-hint__gen {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 900;
+  color: #04121c;
+  background: linear-gradient(180deg, rgb(var(--gen-rgb)), rgba(var(--gen-rgb), 0.72));
+}
+
+.gen-hint__cta {
+  padding: 6px 11px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 240, 232, 0.35);
+  background: rgba(0, 240, 232, 0.14);
+  color: var(--nav-accent, #00f0e8);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.gen-hint__cta:hover {
+  background: rgba(0, 240, 232, 0.22);
+  border-color: rgba(0, 240, 232, 0.55);
+  transform: translateY(-1px);
+}
+
+@keyframes genHintIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* --- Hamburger Menu Dropdown --- */
 .app-navbar__menu-dropdown {
   position: absolute;

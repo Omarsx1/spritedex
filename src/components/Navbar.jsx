@@ -7,6 +7,12 @@ import { usuarioDeSesion, esCorreoSintetico } from '../utils/usuario';
 import { GENERATIONS } from '../data/spritesData';
 import { t, conIdioma, getLang } from '../i18n';
 import { RUTA_GUIA } from '../utils/rutaGuia.js';
+import { safeStorage } from '../utils/safeStorage';
+
+// Aviso unico que senala el menu hamburguesa como puerta a las demas generaciones.
+// Vive por navegador para no repetirse tras la primera vez.
+const CLAVE_HINT_GENERACIONES = 'spritedex_hint_generaciones_v1';
+const RETRASO_HINT_GENERACIONES_MS = 3200;
 
 // Un clic normal: boton izquierdo, sin modificadores y sin target. Cualquier otra cosa
 // (cmd/ctrl-clic, clic central, "abrir en pestaña nueva") deja que el navegador siga el href
@@ -29,6 +35,7 @@ const rgbDe = (hex) => {
 export function Navbar({
   user,
   activeGen = 2,
+  mostrarHintGeneraciones = false,
   onGenChange,
   onNavegar,
   onOpenAuthModal,
@@ -37,6 +44,7 @@ export function Navbar({
 }) {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isNavMenuOpen, setIsNavMenuOpen] = useState(false);
+  const [showGenHint, setShowGenHint] = useState(false);
 
   // Sesion anonima (acceso rapido 1-clic): su progreso solo vive en este dispositivo.
   // Debe verlo claro y tener a mano el camino para vincular su cuenta.
@@ -108,6 +116,41 @@ export function Navbar({
     if (user && user.email && !esCorreoSintetico(user.email)) return user.email;
     return '';
   }, [user]);
+
+  // Aviso unico de generaciones: espera a que termine la intro de Infinito y otros
+  // avisos de primer arranque, se marca como visto al mostrarse y se retira al
+  // interactuar con el menu o fuera de el.
+  useEffect(() => {
+    if (!mostrarHintGeneraciones || isNavMenuOpen || isUserMenuOpen) {
+      setShowGenHint(false);
+      return undefined;
+    }
+    if (safeStorage.getItem(CLAVE_HINT_GENERACIONES)) return undefined;
+    const timer = setTimeout(() => {
+      if (document.querySelector('.privacy-panel-overlay, .install-prompt-overlay')) return;
+      setShowGenHint(true);
+      safeStorage.setItem(CLAVE_HINT_GENERACIONES, '1');
+    }, RETRASO_HINT_GENERACIONES_MS);
+    return () => clearTimeout(timer);
+  }, [mostrarHintGeneraciones, isNavMenuOpen, isUserMenuOpen]);
+
+  useEffect(() => {
+    if (!showGenHint) return undefined;
+    const cerrarFuera = (event) => {
+      if (navMenuRef.current && !navMenuRef.current.contains(event.target)) {
+        setShowGenHint(false);
+      }
+    };
+    const cerrarEscape = (event) => {
+      if (event.key === 'Escape') setShowGenHint(false);
+    };
+    document.addEventListener('mousedown', cerrarFuera);
+    document.addEventListener('keydown', cerrarEscape);
+    return () => {
+      document.removeEventListener('mousedown', cerrarFuera);
+      document.removeEventListener('keydown', cerrarEscape);
+    };
+  }, [showGenHint]);
 
   // Click outside listener to close dropdowns
   useEffect(() => {
@@ -326,6 +369,52 @@ export function Navbar({
           >
             {isNavMenuOpen ? <X size={17} strokeWidth={2.4} /> : <Menu size={17} strokeWidth={2.4} />}
           </button>
+
+          {/* Coachmark unico: senala el menu como puerta a las otras generaciones */}
+          {showGenHint && !isNavMenuOpen && (
+            <div className="gen-hint" role="status" aria-live="polite">
+              <span className="gen-hint__arrow" aria-hidden="true" />
+              <div className="gen-hint__head">
+                <span className="gen-hint__icon" aria-hidden="true">
+                  <Layers size={14} />
+                </span>
+                <p className="gen-hint__title">{t('nav.hintGeneracionesTitulo')}</p>
+                <button
+                  type="button"
+                  className="gen-hint__close"
+                  onClick={() => setShowGenHint(false)}
+                  aria-label={t('nav.hintGeneracionesCerrar')}
+                >
+                  <X size={13} />
+                </button>
+              </div>
+              <p className="gen-hint__text">{t('nav.hintGeneracionesTexto')}</p>
+              <div className="gen-hint__foot">
+                <div className="gen-hint__gens" aria-hidden="true">
+                  {opcionesGen.slice(0, 4).map((op) => (
+                    <span
+                      key={op.id}
+                      className="gen-hint__gen"
+                      style={{ '--gen-rgb': rgbDe(op.color) }}
+                    >
+                      {op.badge}
+                    </span>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="gen-hint__cta"
+                  onClick={() => {
+                    setShowGenHint(false);
+                    setIsNavMenuOpen(true);
+                    setIsUserMenuOpen(false);
+                  }}
+                >
+                  {t('nav.hintGeneracionesCta')}
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Menú Desplegable Hamburguesa */}
           {isNavMenuOpen && (

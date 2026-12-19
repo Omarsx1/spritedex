@@ -1297,6 +1297,7 @@ function AppShell() {
     <Navbar
       user={user}
       activeGen={activeGen}
+      mostrarHintGeneraciones={!enAjustes && !enGuia && activeGen === 4}
       onGenChange={(newGen) => {
         setActiveGen(newGen);
         setBaseFilter('all');
