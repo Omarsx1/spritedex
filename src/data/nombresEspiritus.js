@@ -84,7 +84,11 @@ export const FAMILY_NAMES_MAP = {
   knight: 'Maddival',
   commando: 'Cammo',
   assassin: 'Dirk',
-  infinity: 'Fin'
+  infinity: 'Fin',
+  habanero: 'Pepp',
+  cheer: 'Chiri',
+  snowman: 'Snowbud',
+  glitch: 'Glitch'
 };
 
 export const THEME_NAMES_ES = {
@@ -112,5 +116,6 @@ export const THEME_NAMES_ES = {
   Fortune: 'Afortunado',
   // Temporada Infinito (Chapter 8 Season 1).
   Infinite: 'Infinito',
-  'Out of Time': 'Fuera del Tiempo'
+  'Out of Time': 'Fuera del Tiempo',
+  Frozen: 'Congelado'
 };

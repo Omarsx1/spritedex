@@ -20,7 +20,8 @@ export const GEN_3_FAMILIES = new Set([
 // Familias que llegan con la temporada Infinito (Chapter 8 Season 1): 4ª generacion.
 export const GEN_4_FAMILIES = new Set([
   'nox', 'bookwyrm', 'triage', 'motorhead', 'burdee',
-  'forageable', 'knight', 'commando', 'assassin', 'infinity'
+  'forageable', 'knight', 'commando', 'assassin', 'infinity',
+  'habanero', 'cheer', 'snowman', 'glitch'
 ]);
 
 export const PARENT_TO_FAMILY = {
@@ -98,6 +99,10 @@ export const PARENT_TO_FAMILY = {
   commando: 'commando',
   assassin: 'assassin',
   infinity: 'infinity',
+  habanero: 'habanero',
+  cheer: 'cheer',
+  snowman: 'snowman',
+  glitch: 'glitch',
   // Codename de Batman que fortnite.gg usa en la temporada Infinito.
   fossilmeal: 'batman'
 };
@@ -129,7 +134,8 @@ export const VARIANT_TO_THEME = {
   i: 'Infinite',
   infinite: 'Infinite',
   specialevent: 'Out of Time',
-  'out of time': 'Out of Time'
+  'out of time': 'Out of Time',
+  frozen: 'Frozen'
 };
 
 
@@ -156,8 +162,8 @@ export const VARIANT_ORDER = [
 // La 3ª generación sigue el orden de Fortnite: Dorado al final.
 export const VARIANT_ORDER_GEN_3 = ['Basic', 'jeweled', 'cursed', 'Gold'];
 
-// La 4ª generación (Infinito): Básico, Infinito y el evento Fuera del Tiempo.
-export const VARIANT_ORDER_GEN_4 = ['Basic', 'Infinite', 'Out of Time'];
+// La 4ª generación (Infinito): Básico, Congelado, Infinito y el evento Fuera del Tiempo.
+export const VARIANT_ORDER_GEN_4 = ['Basic', 'Frozen', 'Infinite', 'Out of Time'];
 
 export function ordenDeVariantes(familiaId) {
   if (GEN_4_FAMILIES.has(familiaId)) return VARIANT_ORDER_GEN_4;

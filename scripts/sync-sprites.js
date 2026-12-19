@@ -103,6 +103,8 @@ const TRANSLATIONS = {
       'Otorga objetos aleatorios en cada nivel; solo sube de nivel al consumir objetos del mundo.',
     'Sprint faster with each Level Up!':
       '¡Esprinta más rápido con cada subida de nivel!',
+    'Speed increases with each Level Up!':
+      '¡Aumenta la velocidad con cada subida de nivel!',
     'Grants the ability to launch in the air and deploy the Bat Cape!':
       '¡Otorga la habilidad de impulsarte por el aire y desplegar la capa de Batman!',
     'Gain ammo with each Level Up!':
@@ -164,7 +166,9 @@ const TRANSLATIONS = {
     'Gain the Overdrive effect when you Mantle, Hurdle, or Wall Scramble.':
       'Obtén el efecto Sobremarcha al trepar, saltar obstáculos o escalar muros',
     'Gain a Shock Rock charge when you deal enough damage to enemies!':
-      '¡Obtén una carga de Roca de Choque al infligir suficiente daño a enemigos!'
+      '¡Obtén una carga de Roca de Choque al infligir suficiente daño a enemigos!',
+    'Gain ammo with each Level Up!':
+      '¡Gana munición con cada subida de nivel!'
   },
   locations: {
     'Spotted near high and mountainous areas': 'Avistado cerca de zonas altas y montañosas',

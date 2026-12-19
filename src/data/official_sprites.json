@@ -3252,6 +3252,16 @@
     "releaseDate": "2026-12-06"
   },
   {
+    "id": "nox_frozen",
+    "name": "Nox Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-19"
+  },
+  {
     "id": "nox_infinite",
     "name": "Nox Infinito",
     "theme": "Infinite",
@@ -3282,6 +3292,15 @@
     "releaseDate": "2026-12-06"
   },
   {
+    "id": "bookwyrm_frozen",
+    "name": "Specks Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": true,
+    "isNew": false,
+    "gen": 4
+  },
+  {
     "id": "bookwyrm_infinite",
     "name": "Specks Infinito",
     "theme": "Infinite",
@@ -3300,6 +3319,15 @@
     "isNew": false,
     "gen": 4,
     "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "triage_frozen",
+    "name": "Stitchup Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": true,
+    "isNew": false,
+    "gen": 4
   },
   {
     "id": "triage_infinite",
@@ -3322,6 +3350,15 @@
     "releaseDate": "2026-12-06"
   },
   {
+    "id": "motorhead_frozen",
+    "name": "Fixem Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": true,
+    "isNew": false,
+    "gen": 4
+  },
+  {
     "id": "motorhead_infinite",
     "name": "Fixem Infinito",
     "theme": "Infinite",
@@ -3340,6 +3377,15 @@
     "isNew": false,
     "gen": 4,
     "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "burdee_frozen",
+    "name": "Burdie Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": true,
+    "isNew": false,
+    "gen": 4
   },
   {
     "id": "burdee_infinite",
@@ -3362,6 +3408,15 @@
     "releaseDate": "2026-12-06"
   },
   {
+    "id": "forageable_frozen",
+    "name": "Durrry Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": true,
+    "isNew": false,
+    "gen": 4
+  },
+  {
     "id": "forageable_infinite",
     "name": "Durrry Infinito",
     "theme": "Infinite",
@@ -3380,6 +3435,15 @@
     "isNew": false,
     "gen": 4,
     "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "knight_frozen",
+    "name": "Maddival Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": true,
+    "isNew": false,
+    "gen": 4
   },
   {
     "id": "knight_infinite",
@@ -3402,6 +3466,15 @@
     "releaseDate": "2026-12-06"
   },
   {
+    "id": "commando_frozen",
+    "name": "Cammo Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": true,
+    "isNew": false,
+    "gen": 4
+  },
+  {
     "id": "commando_infinite",
     "name": "Cammo Infinito",
     "theme": "Infinite",
@@ -3420,6 +3493,15 @@
     "isNew": false,
     "gen": 4,
     "releaseDate": "2026-12-06"
+  },
+  {
+    "id": "assassin_frozen",
+    "name": "Dirk Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": true,
+    "isNew": false,
+    "gen": 4
   },
   {
     "id": "assassin_infinite",
@@ -3442,6 +3524,15 @@
     "releaseDate": "2026-12-06"
   },
   {
+    "id": "infinity_frozen",
+    "name": "Fin Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": true,
+    "isNew": false,
+    "gen": 4
+  },
+  {
     "id": "infinity_infinite",
     "name": "Fin Infinito",
     "theme": "Infinite",
@@ -3452,15 +3543,119 @@
     "releaseDate": "2026-12-06"
   },
   {
-    "id": "burdie_infinite",
-    "name": "Burdie Infinito",
+    "id": "habanero_basic",
+    "name": "Pepp",
+    "theme": "Basic",
+    "rarity": "Rare",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-19"
+  },
+  {
+    "id": "habanero_frozen",
+    "name": "Pepp Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": true,
+    "isNew": false,
+    "gen": 4
+  },
+  {
+    "id": "habanero_infinite",
+    "name": "Pepp Infinito",
     "theme": "Infinite",
     "rarity": "Special",
     "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-19"
+  },
+  {
+    "id": "cheer_basic",
+    "name": "Chiri",
+    "theme": "Basic",
+    "rarity": "Epic",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-19"
+  },
+  {
+    "id": "cheer_frozen",
+    "name": "Chiri Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": true,
     "isNew": false,
-    "nameEn": "Infinite Burdie",
-    "releaseDate": "2026-12-05T08:00:00.000Z",
-    "artSource": "spritehelp",
-    "gen": 2
+    "gen": 4
+  },
+  {
+    "id": "cheer_infinite",
+    "name": "Chiri Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-19"
+  },
+  {
+    "id": "snowman_basic",
+    "name": "Snowbud",
+    "theme": "Basic",
+    "rarity": "Legendary",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-19"
+  },
+  {
+    "id": "snowman_frozen",
+    "name": "Snowbud Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": true,
+    "isNew": false,
+    "gen": 4
+  },
+  {
+    "id": "snowman_infinite",
+    "name": "Snowbud Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-19"
+  },
+  {
+    "id": "glitch_basic",
+    "name": "Glitch",
+    "theme": "Basic",
+    "rarity": "Mythic",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-19"
+  },
+  {
+    "id": "glitch_frozen",
+    "name": "Glitch Congelado",
+    "theme": "Frozen",
+    "rarity": "Special",
+    "unreleased": true,
+    "isNew": false,
+    "gen": 4
+  },
+  {
+    "id": "glitch_infinite",
+    "name": "Glitch Infinito",
+    "theme": "Infinite",
+    "rarity": "Special",
+    "unreleased": false,
+    "isNew": true,
+    "gen": 4,
+    "releaseDate": "2026-12-19"
   }
 ]

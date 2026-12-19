@@ -135,7 +135,8 @@ export const THEME_STYLES = {
   jeweled: { bg: 'linear-gradient(180deg, #0f5132 0%, #08231a 100%)', border: '#34d399' },
   // Temporada Infinito.
   Infinite: { bg: 'linear-gradient(180deg, #4c1d95 0%, #0b1a3a 100%)', border: '#a78bfa' },
-  'Out of Time': { bg: 'linear-gradient(180deg, #831843 0%, #1e1b4b 100%)', border: '#f472b6' }
+  'Out of Time': { bg: 'linear-gradient(180deg, #831843 0%, #1e1b4b 100%)', border: '#f472b6' },
+  Frozen: { bg: 'linear-gradient(180deg, #0c4a6e 0%, #1b1c23 100%)', border: '#38bdf8' }
 };
 
 export const ELEMENTAL_STYLES = {
@@ -292,11 +293,12 @@ export const THEME_NAMES_EN = {
   cursed: 'Cursed',
   jeweled: 'Fortune',
   Infinite: 'Infinite',
-  'Out of Time': 'Out of Time'
+  'Out of Time': 'Out of Time',
+  Frozen: 'Frozen'
 };
 
 export { VARIANT_ORDER } from '../utils/ordenVariantes.js';
-export const THEMES_LIST = ['Basic', 'Gold', 'Cheatmaster', 'Quack', 'Loot Hacker', 'Bounty Hunter', 'Trick or Treat', 'Candy', 'Galaxy', 'Cube', 'Holofoil', 'Gem', 'jeweled', 'cursed', 'Infinite', 'Out of Time'];
+export const THEMES_LIST = ['Basic', 'Gold', 'Cheatmaster', 'Quack', 'Loot Hacker', 'Bounty Hunter', 'Trick or Treat', 'Candy', 'Galaxy', 'Cube', 'Holofoil', 'Gem', 'jeweled', 'cursed', 'Frozen', 'Infinite', 'Out of Time'];
 
 export { FAMILY_NAMES_MAP } from './nombresEspiritus.js';
 

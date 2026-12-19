@@ -27,7 +27,7 @@ export const VARIANT_ORDER = [
 export const VARIANT_ORDER_GEN_3 = ['Basic', 'jeweled', 'cursed', 'Gold'];
 
 // Orden de la temporada Infinito (4ª generación).
-export const VARIANT_ORDER_GEN_4 = ['Basic', 'Infinite', 'Out of Time'];
+export const VARIANT_ORDER_GEN_4 = ['Basic', 'Frozen', 'Infinite', 'Out of Time'];
 
 const VARIANT_ALIASES = { Base: 'Basic', 'Cheat Master': 'Cheatmaster', LootHacker: 'Loot Hacker' };
 

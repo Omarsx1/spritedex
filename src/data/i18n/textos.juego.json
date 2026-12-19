@@ -23,6 +23,18 @@
     "en": "(Active) - Jump shortly after landing to trigger a Super Jump, if charges are present.",
     "pt-BR": "(Ativa) - Pular logo após pousar ativa um super pulo, se houver cargas disponíveis."
   },
+  "1,000 Polvo Estelar": {
+    "en": "1,000 Stardust",
+    "pt-BR": "1.000 Poeira Estelar"
+  },
+  "1,050 Polvo Estelar": {
+    "en": "1,050 Stardust",
+    "pt-BR": "1.050 Poeira Estelar"
+  },
+  "1,200 Polvo Estelar": {
+    "en": "1,200 Stardust",
+    "pt-BR": "1.200 Poeira Estelar"
+  },
   "1,250 Polvo Estelar": {
     "en": "1,250 Stardust",
     "pt-BR": "1.250 Poeira Estelar"
@@ -86,6 +98,22 @@
   "6,750 Polvo Estelar": {
     "en": "6,750 Stardust",
     "pt-BR": "6.750 Poeira Estelar"
+  },
+  "625 Polvo Estelar": {
+    "en": "625 Stardust",
+    "pt-BR": "625 Poeira Estelar"
+  },
+  "750 Polvo Estelar": {
+    "en": "750 Stardust",
+    "pt-BR": "750 Poeira Estelar"
+  },
+  "875 Polvo Estelar": {
+    "en": "875 Stardust",
+    "pt-BR": "875 Poeira Estelar"
+  },
+  "900 Polvo Estelar": {
+    "en": "900 Stardust",
+    "pt-BR": "900 Poeira Estelar"
   },
   "A veces se le encuentra durmiendo en cajas de almacenamiento": {
     "en": "Sometimes found sleeping in storage boxes",
@@ -406,6 +434,10 @@
   "¡Aumenta la duración de la sobremarcha con cada subida de nivel!": {
     "en": "Increases Overdrive duration with each Level Up!",
     "pt-BR": "A duração da Sobrecarga aumenta a cada subida de nível!"
+  },
+  "¡Aumenta la velocidad con cada subida de nivel!": {
+    "en": "Speed increases with each Level Up!",
+    "pt-BR": "Aumenta a velocidade a cada subida de nível!"
   },
   "¡El porcentaje de salud recuperada aumenta con cada subida de nivel!": {
     "en": "Health recovered percent increases with each Level Up!",

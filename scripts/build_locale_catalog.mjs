@@ -52,7 +52,8 @@ const FAMILIAS = {
   // Temporada Infinito (Chapter 8 Season 1).
   nox: 'Nox', bookwyrm: 'Bookwyrm', triage: 'Triage', motorhead: 'Motorhead',
   burdee: 'Burdee', forageable: 'Forageable', knight: 'Knight', commando: 'Commando',
-  assassin: 'Assassin', infinity: 'Infinity'
+  assassin: 'Assassin', infinity: 'Infinity',
+  habanero: 'Habanero', cheer: 'Cheer', snowman: 'Snowman', glitch: 'Glitch'
 };
 
 // tema de nuestro catalogo -> variante de la captura cruda, y su etiqueta en ingles
@@ -75,7 +76,8 @@ const VARIANTES = {
   jeweled: { fuente: 'Jeweled', etiqueta: 'Fortune' },
   // Temporada Infinito.
   Infinite: { fuente: 'Infinite', etiqueta: 'Infinite' },
-  'Out of Time': { fuente: 'Out of Time', etiqueta: 'Out of Time' }
+  'Out of Time': { fuente: 'Out of Time', etiqueta: 'Out of Time' },
+  Frozen: { fuente: 'Frozen', etiqueta: 'Frozen' }
 };
 
 export function construirCatalogo() {
@@ -93,7 +95,11 @@ export function construirCatalogo() {
   });
 
   // Nombre del juego: se prefiere "name" y, si algun dia faltara, el "fullName" sin sufijo.
-  const sinSufijo = (item) => String(item.name || item.fullName || '').replace(/\s*Sprite\s*$/i, '').trim();
+  // La fuente escribe alguna variante en minuscula ("frozen Pepp"): el nombre visible va capitalizado.
+  const sinSufijo = (item) => {
+    const nombre = String(item.name || item.fullName || '').replace(/\s*Sprite\s*$/i, '').trim();
+    return nombre ? nombre.charAt(0).toUpperCase() + nombre.slice(1) : nombre;
+  };
 
   // Etiqueta de familia en ingles: la entrada Basic de esa familia.
   const etiquetasFuente = {};
