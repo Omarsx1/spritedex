@@ -3257,7 +3257,7 @@
     "theme": "Frozen",
     "rarity": "Special",
     "unreleased": false,
-    "isNew": true,
+    "isNew": false,
     "gen": 4,
     "releaseDate": "2026-12-19"
   },
@@ -3557,7 +3557,7 @@
     "theme": "Basic",
     "rarity": "Rare",
     "unreleased": false,
-    "isNew": true,
+    "isNew": false,
     "gen": 4,
     "releaseDate": "2026-12-19"
   },
@@ -3577,7 +3577,7 @@
     "theme": "Infinite",
     "rarity": "Special",
     "unreleased": false,
-    "isNew": true,
+    "isNew": false,
     "gen": 4,
     "releaseDate": "2026-12-19"
   },
@@ -3587,7 +3587,7 @@
     "theme": "Basic",
     "rarity": "Epic",
     "unreleased": false,
-    "isNew": true,
+    "isNew": false,
     "gen": 4,
     "releaseDate": "2026-12-19"
   },
@@ -3607,7 +3607,7 @@
     "theme": "Infinite",
     "rarity": "Special",
     "unreleased": false,
-    "isNew": true,
+    "isNew": false,
     "gen": 4,
     "releaseDate": "2026-12-19"
   },
@@ -3617,7 +3617,7 @@
     "theme": "Basic",
     "rarity": "Legendary",
     "unreleased": false,
-    "isNew": true,
+    "isNew": false,
     "gen": 4,
     "releaseDate": "2026-12-19"
   },
@@ -3637,7 +3637,7 @@
     "theme": "Infinite",
     "rarity": "Special",
     "unreleased": false,
-    "isNew": true,
+    "isNew": false,
     "gen": 4,
     "releaseDate": "2026-12-19"
   },
@@ -3647,7 +3647,7 @@
     "theme": "Basic",
     "rarity": "Mythic",
     "unreleased": false,
-    "isNew": true,
+    "isNew": false,
     "gen": 4,
     "releaseDate": "2026-12-19"
   },
@@ -3667,7 +3667,7 @@
     "theme": "Infinite",
     "rarity": "Special",
     "unreleased": false,
-    "isNew": true,
+    "isNew": false,
     "gen": 4,
     "releaseDate": "2026-12-19"
   }
